@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edf5ff">
-<title>Trip Pocket Cloud v52</title>
+<meta name="theme-color" content="#ffffff">
+<title>Trip Pocket</title>
 <style>
 :root{
   --bg:#f5f9ff;--card:#fff;--ink:#14243b;--muted:#718197;--line:#dce9f8;
@@ -20,16 +20,16 @@ button{cursor:pointer}
 a{color:inherit}
 .app{max-width:580px;margin:0 auto;min-height:100vh;padding:0 16px 104px}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(245,249,255,.88);backdrop-filter:blur(18px);padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:20px;font-weight:900;letter-spacing:-.045em;color:var(--navy)}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
 .iconbtn{border:1px solid #d6e6fa;background:white;width:42px;height:42px;border-radius:14px;box-shadow:var(--shadow)}
 .hero{padding:22px 4px 18px}
-.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--blue);font-weight:900}
-h1{margin:7px 0 8px;font-size:32px;line-height:1.12;letter-spacing:-.055em}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:700}
+h1{margin:7px 0 8px;font-size:32px;line-height:1.12;letter-spacing:-.025em}
 .hero p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
 .card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:17px;margin-bottom:13px}
 .trip-card{padding:0;overflow:hidden}
 .trip-cover{height:132px;background:radial-gradient(circle at 80% 0%,rgba(255,255,255,.38),transparent 32%),linear-gradient(135deg,#3176de,#68adff);padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
-.trip-dest{font-size:28px;font-weight:900;letter-spacing:-.055em}
+.trip-dest{font-size:28px;font-weight:700;letter-spacing:-.025em}
 .trip-body{padding:17px}
 .row{display:flex;gap:10px;align-items:center}
 .between{justify-content:space-between}
@@ -37,12 +37,12 @@ h1{margin:7px 0 8px;font-size:32px;line-height:1.12;letter-spacing:-.055em}
 .muted{color:var(--muted)}
 .small{font-size:12px}
 .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.pill,.badge{display:inline-flex;align-items:center;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:850}
+.pill,.badge{display:inline-flex;align-items:center;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700}
 .pill{background:var(--blue4);border:1px solid #d8eaff;color:#426487}
 .badge{padding:5px 8px;background:#e8f2ff;color:#386898}
 .badge.res{background:#f3eefe;color:#6e4ea1}
 .badge.pool{background:#eaf7f0;color:#317a56}
-.primary,.secondary,.ghost,.danger{border:0;border-radius:14px;padding:12px 14px;font-weight:850}
+.primary,.secondary,.ghost,.danger{border:0;border-radius:14px;padding:12px 14px;font-weight:700}
 .primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;box-shadow:0 8px 18px rgba(35,104,216,.2)}
 .secondary{background:var(--blue3);color:var(--navy)}
 .ghost{background:#edf4fc;color:var(--ink)}
@@ -51,7 +51,7 @@ h1{margin:7px 0 8px;font-size:32px;line-height:1.12;letter-spacing:-.055em}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(calc(100% - 32px),548px);z-index:30}
 .empty{text-align:center;padding:34px 18px;color:var(--muted)}
 .empty .big{font-size:40px;margin-bottom:8px}
-label{display:block;font-size:13px;font-weight:850;margin:0 0 7px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 7px}
 .field{margin-bottom:14px}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:13px 14px;color:var(--ink);outline:none;font-size:16px}
 input:focus,select:focus,textarea:focus{border-color:#82b2ef;box-shadow:0 0 0 3px rgba(79,143,240,.14)}
@@ -64,55 +64,55 @@ textarea{min-height:86px;resize:vertical}
 .sheet{background:var(--bg);width:min(100%,580px);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom));animation:up .2s ease}
 @keyframes up{from{transform:translateY(35px);opacity:.4}to{transform:none;opacity:1}}
 .handle{width:42px;height:5px;background:#c3d4e9;border-radius:999px;margin:3px auto 16px}
-.sheet h2{font-size:23px;letter-spacing:-.04em;margin:0 0 18px}
+.sheet h2{font-size:23px;letter-spacing:-.025em;margin:0 0 18px}
 .triphead{padding:10px 0 8px}
-.back{border:0;background:none;padding:8px 4px;font-size:15px;font-weight:850;color:var(--navy)}
-.triptitle{font-size:30px;font-weight:900;letter-spacing:-.055em;margin:11px 0 6px}
+.back{border:0;background:none;padding:8px 4px;font-size:15px;font-weight:700;color:var(--navy)}
+.triptitle{font-size:30px;font-weight:700;letter-spacing:-.025em;margin:11px 0 6px}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:66px;z-index:22;background:rgba(245,249,255,.96);padding:8px 0 13px;backdrop-filter:blur(12px)}
-.tab{border:0;background:#e7f0fb;border-radius:13px;padding:10px 3px;font-size:11px;font-weight:850;color:#6d8096}
+.tab{border:0;background:#e7f0fb;border-radius:13px;padding:10px 3px;font-size:12px;font-weight:700;color:#6d8096}
 .tab.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 7px 16px rgba(35,104,216,.18)}
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:18px 2px 10px}
 .section-title h3{margin:0;font-size:20px;letter-spacing:-.035em}
-.addmini{border:0;background:var(--blue3);color:var(--navy);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:850}
+.addmini{border:0;background:var(--blue3);color:var(--navy);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700}
 .item{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
 .item h4{margin:0 0 5px;font-size:16px;letter-spacing:-.025em}
 .itemline{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.45}
 .actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
-.actions a,.actions button{flex:1;min-width:90px;text-align:center;text-decoration:none;border:0;background:#edf5ff;color:var(--navy);border-radius:11px;padding:9px;font-size:12px;font-weight:850}
+.actions a,.actions button{flex:1;min-width:90px;text-align:center;text-decoration:none;border:0;background:#edf5ff;color:var(--navy);border-radius:11px;padding:9px;font-size:12px;font-weight:700}
 .api-note,.info-note,.warn-note{padding:12px 13px;border-radius:14px;font-size:12px;line-height:1.55;margin-bottom:14px}
 .api-note,.info-note{background:#eef6ff;border:1px solid #d2e7ff}
 .warn-note{background:var(--warnbg);border:1px solid #f2ddb8;color:#7d5925}
 .inline-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
 .home-hero{background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.35),transparent 28%),linear-gradient(135deg,#2468d6,#58a2ff);color:white;border:none}
 .home-hero .muted{color:rgba(255,255,255,.82)}
-.home-date{font-size:12px;font-weight:850;letter-spacing:.06em}
-.home-main{font-size:25px;font-weight:900;letter-spacing:-.045em;margin-top:6px}
+.home-date{font-size:12px;font-weight:700;letter-spacing:.06em}
+.home-main{font-size:25px;font-weight:700;letter-spacing:-.025em;margin-top:6px}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini-card{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:112px}
 .mini-card.clickable{cursor:pointer}
-.mini-card .kicker{font-size:11px;color:var(--blue);font-weight:900;margin-bottom:6px}
-.mini-card .main{font-size:15px;font-weight:900;line-height:1.35}
+.mini-card .kicker{font-size:12px;color:var(--blue);font-weight:700;margin-bottom:6px}
+.mini-card .main{font-size:15px;font-weight:700;line-height:1.35}
 .mini-card .sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}
 .pool-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .pool-card{position:relative}
-.pool-card .pool-title{font-weight:900;font-size:16px}
+.pool-card .pool-title{font-weight:700;font-size:16px}
 .pool-card .pool-meta{font-size:12px;color:var(--muted);margin-top:5px}
 .cluster{border:1px solid #cfe2fa;background:#fbfdff;border-radius:20px;padding:14px;margin-bottom:13px}
 .cluster-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
-.cluster-name{font-size:17px;font-weight:900}
+.cluster-name{font-size:17px;font-weight:700}
 .cluster-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .cluster-place{background:white;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px}
 .cluster-place.dragging{opacity:.45}
 .cluster.dropzone{outline:2px dashed #79aef0;outline-offset:2px}
 .cluster-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.cluster-actions button{border:0;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:850;background:#eaf3ff;color:var(--navy)}
+.cluster-actions button{border:0;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:700;background:#eaf3ff;color:var(--navy)}
 .dayblock{margin:17px 0}
 .dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.daytitle{font-size:15px;font-weight:900}
-.daytag{font-size:11px;font-weight:900;color:var(--blue);background:#e9f3ff;padding:5px 8px;border-radius:999px}
+.daytitle{font-size:15px;font-weight:700}
+.daytag{font-size:12px;font-weight:700;color:var(--blue);background:#e9f3ff;padding:5px 8px;border-radius:999px}
 .timeline{border-left:2px solid #c8dcf5;margin-left:58px;padding-left:16px}
 .plan-row{position:relative}
-.time-label{position:absolute;left:-75px;top:15px;width:51px;text-align:right;font-size:12px;font-weight:900;color:var(--navy);line-height:1.25}
+.time-label{position:absolute;left:-75px;top:15px;width:51px;text-align:right;font-size:12px;font-weight:700;color:var(--navy);line-height:1.25}
 .plan-card{position:relative;background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
 .plan-card:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--blue);left:-22px;top:18px;border:3px solid var(--bg)}
 .drag-handle{font-size:19px;color:#8ba1ba;user-select:none;touch-action:none;padding:4px}
@@ -122,96 +122,96 @@ textarea{min-height:86px;resize:vertical}
 .memo{margin-top:9px;padding:10px 11px;background:#f7f9fc;border-radius:12px;font-size:12px;line-height:1.5;color:#536479}
 .time-ui{border:1px solid var(--line);background:white;border-radius:16px;padding:12px}
 .ampm{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
-.ampm button{border:0;border-radius:11px;padding:10px;background:#edf4fc;color:#6b7c91;font-weight:900}
+.ampm button{border:0;border-radius:11px;padding:10px;background:#edf4fc;color:#6b7c91;font-weight:700}
 .ampm button.active{background:var(--blue);color:white}
 .time-selects{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
 .time-selects select{margin:0}
-.checkline{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px;font-weight:750}
+.checkline{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px;font-weight:600}
 .checkline input{width:18px;height:18px;margin:0}
 .candidate{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;width:100%;text-align:left}
-.candidate-title{font-weight:900}
+.candidate-title{font-weight:700}
 .candidate-meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#173a6a;color:white;padding:11px 15px;border-radius:999px;font-size:13px;font-weight:800;z-index:100;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#173a6a;color:white;padding:11px 15px;border-radius:999px;font-size:13px;font-weight:700;z-index:100;opacity:0;pointer-events:none;transition:.2s}
 .toast.show{opacity:1}
-@media(max-width:390px){.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:10px}.home-grid{grid-template-columns:1fr}.timeline{margin-left:52px}.time-label{left:-70px}}
+@media(max-width:390px){.tabs{grid-template-columns:repeat(5,1fr)}.tab{font-size:12px}.home-grid{grid-template-columns:1fr}.timeline{margin-left:52px}.time-label{left:-70px}}
 @media(min-width:581px){.sheet{margin-bottom:14px;border-radius:28px}.sheetback{align-items:center}.fab{bottom:28px}}
 
 .pool-summary{font-size:12px;color:var(--muted);margin:-2px 2px 14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .pool-summary b{color:var(--navy)}
 .view-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.view-tab{border:0;border-radius:15px;padding:12px 8px;background:#edf4fc;color:var(--ink);font-weight:900}
+.view-tab{border:0;border-radius:15px;padding:12px 8px;background:#edf4fc;color:var(--ink);font-weight:700}
 .view-tab.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;box-shadow:0 7px 16px rgba(35,104,216,.18)}
 .subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
-.subhead-title{font-size:13px;font-weight:900;color:var(--navy)}
+.subhead-title{font-size:13px;font-weight:700;color:var(--navy)}
 .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
-.mode-btn{border:1px solid var(--line);border-radius:13px;padding:10px;background:white;color:var(--muted);font-size:12px;font-weight:900}
+.mode-btn{border:1px solid var(--line);border-radius:13px;padding:10px;background:white;color:var(--muted);font-size:12px;font-weight:700}
 .mode-btn.active{background:#e3efff;border-color:#bbd7fa;color:var(--navy)}
 .filter-wrap{margin:2px 0 13px}
-.filter-label{font-size:12px;color:var(--muted);font-weight:850;margin:0 2px 8px}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700;margin:0 2px 8px}
 .filter-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .filter-chips::-webkit-scrollbar{display:none}
-.filter-chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#64778e;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:850}
+.filter-chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#64778e;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700}
 .filter-chip.active{background:#e5f0ff;color:var(--navy);border-color:#b8d6fb}
-.group-status{background:#f6f9fd;border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:12px;font-size:11px;color:var(--muted);line-height:1.5}
+.group-status{background:#f6f9fd;border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:12px;font-size:12px;color:var(--muted);line-height:1.5}
 .group-status .row{justify-content:space-between}
-.refresh-mini{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:900;padding:4px 0}
-.smart-note{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 2px 12px}
+.refresh-mini{border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:700;padding:4px 0}
+.smart-note{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 2px 12px}
 
 
 .smart-debug{border:1px solid #d5e2f2;border-radius:14px;background:#fbfdff;padding:11px 12px;margin:9px 0 12px}
-.smart-debug-title{font-size:12px;font-weight:900;color:var(--navy);margin-bottom:7px}
-.smart-debug-line{font-size:11px;color:var(--muted);line-height:1.55;display:flex;gap:7px;align-items:flex-start}
-.smart-debug-line b{color:var(--ink);font-weight:850}
+.smart-debug-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.smart-debug-line{font-size:12px;color:var(--muted);line-height:1.55;display:flex;gap:7px;align-items:flex-start}
+.smart-debug-line b{color:var(--ink);font-weight:700}
 .smart-debug-line.ok{color:#2c7a54}
 .smart-debug-line.err{color:#b42318}
 .smart-debug-line.run{color:#2368d8}
-.smart-error{margin-top:8px;padding:9px 10px;border-radius:11px;background:#fff2f0;border:1px solid #ffd0ca;color:#9b1c12;font-size:11px;line-height:1.55;word-break:break-word}
+.smart-error{margin-top:8px;padding:9px 10px;border-radius:11px;background:#fff2f0;border:1px solid #ffd0ca;color:#9b1c12;font-size:12px;line-height:1.55;word-break:break-word}
 .smart-progress{height:6px;background:#e8eef7;border-radius:999px;overflow:hidden;margin:8px 0 5px}
 .smart-progress>i{display:block;height:100%;background:#5795ec;width:0%;transition:width .2s ease}
 
 
 .map-toolbar{display:flex;justify-content:flex-end;margin:0 0 12px}
-.map-view-btn{border:0;background:#e5f0ff;color:var(--navy);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:900}
+.map-view-btn{border:0;background:#e5f0ff;color:var(--navy);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700}
 .mapback{position:fixed;inset:0;background:rgba(12,28,49,.55);z-index:160;display:none;align-items:stretch;justify-content:center;padding:0}
 .mapback.show{display:flex}
 .mapmodal{width:min(100%,760px);height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .maphead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px 12px;background:white;border-bottom:1px solid var(--line)}
-.maphead-title{font-size:17px;font-weight:900;letter-spacing:-.03em}
-.maphead-sub{font-size:11px;color:var(--muted);margin-top:3px}
-.mapclose{border:0;background:#edf4fc;color:var(--navy);border-radius:999px;width:34px;height:34px;font-size:18px;font-weight:900}
+.maphead-title{font-size:17px;font-weight:700;letter-spacing:-.03em}
+.maphead-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.mapclose{border:0;background:#edf4fc;color:var(--navy);border-radius:999px;width:34px;height:34px;font-size:18px;font-weight:700}
 #groupMap{flex:1;min-height:360px;background:#dfe9f5}
 .maplegend{background:white;border-top:1px solid var(--line);padding:10px 13px 14px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
 .maplegend::-webkit-scrollbar{display:none}
-.legend-chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:850;display:flex;align-items:center;gap:6px}
+.legend-chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
 .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.map-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:white;padding:12px 15px;border-radius:13px;box-shadow:0 7px 24px rgba(26,56,92,.15);font-size:12px;font-weight:850;color:var(--navy)}
+.map-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:white;padding:12px 15px;border-radius:13px;box-shadow:0 7px 24px rgba(26,56,92,.15);font-size:12px;font-weight:700;color:var(--navy)}
 .mapbody{position:relative;flex:1;display:flex;min-height:0}
 @media(min-width:761px){.mapback{padding:18px}.mapmodal{height:calc(100% - 36px);border-radius:26px}}
 
 
 .share-panel{margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:16px;padding:12px}
-.share-title{font-size:13px;font-weight:900;color:var(--navy);margin-bottom:5px}
-.share-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.share-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.share-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap}
-.share-btn{border:0;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:900;background:#e9f2ff;color:var(--navy)}
+.share-btn{border:0;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;background:#e9f2ff;color:var(--navy)}
 .share-btn.secondary{background:#f1f4f8;color:var(--ink)}
-.import-status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
+.import-status{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
 
 
 .header-actions{display:flex;align-items:center;gap:8px}
-.backup-top-btn{border:0;background:#eef4fb;color:var(--navy);border-radius:12px;padding:9px 11px;font-size:11px;font-weight:900;white-space:nowrap}
+.backup-top-btn{border:0;background:#eef4fb;color:var(--navy);border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;white-space:nowrap}
 .iconbtn.settings-large{width:44px;height:44px;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center}
 .backup-back{position:fixed;inset:0;background:rgba(12,28,49,.48);z-index:180;display:none;align-items:center;justify-content:center;padding:20px}
 .backup-back.show{display:flex}
 .backup-modal{width:min(100%,430px);background:white;border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(20,40,70,.22)}
 .backup-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.backup-modal-title{font-size:18px;font-weight:900;color:var(--navy)}
+.backup-modal-title{font-size:18px;font-weight:700;color:var(--navy)}
 .backup-modal-desc{font-size:12px;color:var(--muted);line-height:1.55;margin:4px 0 15px}
 .backup-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.backup-action{border:0;border-radius:14px;padding:13px 12px;font-size:13px;font-weight:900;background:#e8f2ff;color:var(--navy)}
+.backup-action{border:0;border-radius:14px;padding:13px 12px;font-size:13px;font-weight:700;background:#e8f2ff;color:var(--navy)}
 .backup-action.secondary{background:#f1f4f8;color:var(--ink)}
-.backup-close{border:0;background:#eef3f8;color:var(--navy);border-radius:999px;width:34px;height:34px;font-size:20px;font-weight:900}
-.backup-foot{margin-top:12px;font-size:10px;color:var(--muted);line-height:1.5}
+.backup-close{border:0;background:#eef3f8;color:var(--navy);border-radius:999px;width:34px;height:34px;font-size:20px;font-weight:700}
+.backup-foot{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.5}
 
 
 /* v14 top action polish */
@@ -219,7 +219,7 @@ textarea{min-height:86px;resize:vertical}
 .backup-top-btn{
   height:40px;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid #d7e5f6;background:#fff;color:var(--navy);
-  border-radius:13px;padding:0 13px;font-size:12px;font-weight:900;
+  border-radius:13px;padding:0 13px;font-size:12px;font-weight:700;
   line-height:1;box-shadow:0 3px 10px rgba(31,75,126,.06);
   cursor:pointer;-webkit-tap-highlight-color:transparent
 }
@@ -245,24 +245,24 @@ textarea{min-height:86px;resize:vertical}
 /* ===== v20 packing / checklist / expense ===== */
 .triphead2{background:linear-gradient(180deg,#ffffff,#f7fbff);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px;padding:16px 16px 14px;margin:10px 0 14px}
 .triphead2-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.backbtn2{border:0;background:#eef4fb;color:var(--navy);border-radius:14px;padding:10px 12px;font-weight:900}
+.backbtn2{border:0;background:#eef4fb;color:var(--navy);border-radius:14px;padding:10px 12px;font-weight:700}
 .trip-meta2 h2{margin:0;font-size:22px;color:var(--navy);line-height:1.2}
 .trip-meta2 .meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
 .tab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.tab-grid .tab{padding:10px 0;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:900;color:var(--navy)}
+.tab-grid .tab{padding:10px 0;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--navy)}
 .tab-grid .tab.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;border-color:transparent}
 .section-card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;padding:16px;margin:0 0 14px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
 .section-head h3{margin:0;font-size:18px;color:var(--navy)}
 .section-head .actions{display:flex;gap:8px;flex-wrap:wrap}
-.mini-btn,.ghost-mini,.line-btn{border:0;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:900}
+.mini-btn,.ghost-mini,.line-btn{border:0;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700}
 .mini-btn{background:#e8f2ff;color:var(--navy)}
 .ghost-mini{background:#f3f6fa;color:var(--ink)}
 .line-btn{background:#fff;color:var(--navy);border:1px solid var(--line)}
 .summary-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .summary-box{border:1px solid var(--line);border-radius:18px;background:#fbfdff;padding:14px}
 .summary-box .k{font-size:12px;color:var(--muted);margin-bottom:6px}
-.summary-box .v{font-size:24px;font-weight:900;color:var(--navy)}
+.summary-box .v{font-size:24px;font-weight:700;color:var(--navy)}
 .summary-box .sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
 .home-grid2{display:grid;gap:14px}
 .home-mini-list{display:grid;gap:8px}
@@ -271,12 +271,12 @@ textarea{min-height:86px;resize:vertical}
 .home-mini-main{min-width:0}
 .home-mini-main b{display:block;color:var(--ink)}
 .home-mini-main .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
-.home-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#eef5ff;color:var(--navy);font-size:11px;font-weight:900}
+.home-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#eef5ff;color:var(--navy);font-size:12px;font-weight:700}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.filter-chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 12px;font-size:12px;font-weight:900}
+.filter-chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 12px;font-size:12px;font-weight:700}
 .filter-chip.active{background:var(--blue3)}
 .submode-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.submode-btn{border:0;background:#eef4fb;color:var(--navy);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:900}
+.submode-btn{border:0;background:#eef4fb;color:var(--navy);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700}
 .submode-btn.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
 .item-list2{display:grid;gap:10px}
 .pack-item{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;display:flex;align-items:flex-start;gap:12px}
@@ -284,30 +284,30 @@ textarea{min-height:86px;resize:vertical}
 .pack-item.checked .pack-name{text-decoration:line-through}
 .pack-item input[type="checkbox"]{width:20px;height:20px;margin-top:3px;accent-color:var(--blue)}
 .pack-item-body{flex:1;min-width:0}
-.pack-name{font-size:17px;font-weight:900;color:var(--ink)}
+.pack-name{font-size:17px;font-weight:700;color:var(--ink)}
 .pack-meta{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
 .pack-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .group-block{border:1px solid var(--line);border-radius:20px;background:#fff;padding:14px;margin:0 0 12px}
 .group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .group-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .group-title h4{margin:0;font-size:19px;color:var(--ink)}
-.group-pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:900}
+.group-pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}
 .group-pill.green{background:#dfeee4;color:#356548}
 .group-pill.pink{background:#f3dddd;color:#8a4f4f}
-.group-progress{font-size:12px;color:var(--muted);font-weight:900}
+.group-progress{font-size:12px;color:var(--muted);font-weight:700}
 .checklist-row{display:flex;align-items:flex-start;gap:12px;padding:9px 0}
 .checklist-row input[type="checkbox"]{width:22px;height:22px;accent-color:var(--blue);margin-top:2px}
 .checklist-row.checked{opacity:.7}
 .checklist-row.checked .txt{text-decoration:line-through}
-.checklist-row .txt{flex:1;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
+.checklist-row .txt{flex:1;font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
 .inline-actions{display:flex;gap:6px;flex-wrap:wrap}
-.pill-stat{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#eef3f8;color:var(--muted);font-size:11px;font-weight:800}
+.pill-stat{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:#eef3f8;color:var(--muted);font-size:12px;font-weight:700}
 .empty-note2{border:1px dashed var(--line);border-radius:18px;padding:18px;color:var(--muted);text-align:center;background:#fbfdff}
 .donut-wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
 .donut{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative}
 .donut::after{content:"";width:146px;height:146px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #edf2f9;position:absolute}
 .donut-center{position:relative;z-index:1;text-align:center;padding:0 16px}
-.donut-total{font-size:28px;font-weight:900;color:#2c2c2c}
+.donut-total{font-size:28px;font-weight:700;color:#2c2c2c}
 .donut-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .legend2{display:grid;gap:8px}
 .legend-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
@@ -316,24 +316,24 @@ textarea{min-height:86px;resize:vertical}
 .barwrap{display:flex;align-items:flex-end;gap:12px;min-height:170px;padding:10px 4px 0}
 .barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .bar{width:34px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#8fc0ff,#4d8fe8)}
-.barlabel{font-size:11px;color:var(--muted);text-align:center;word-break:keep-all}
-.barvalue{font-size:12px;font-weight:900;color:#666}
+.barlabel{font-size:12px;color:var(--muted);text-align:center;word-break:keep-all}
+.barvalue{font-size:12px;font-weight:700;color:#666}
 .exp-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;margin:0 0 10px}
 .exp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.exp-title{font-size:17px;font-weight:900;color:var(--ink)}
-.exp-cat{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#eef5ff;color:var(--navy);font-size:11px;font-weight:900}
+.exp-title{font-size:17px;font-weight:700;color:var(--ink)}
+.exp-cat{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#eef5ff;color:var(--navy);font-size:12px;font-weight:700}
 .exp-sub{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
-.exp-amount{font-size:20px;font-weight:900;color:var(--navy);margin-top:8px}
+.exp-amount{font-size:20px;font-weight:700;color:var(--navy);margin-top:8px}
 .exp-krw{font-size:13px;color:var(--muted);margin-top:3px}
 .exp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.group-title2{font-size:14px;font-weight:900;color:var(--navy);margin:14px 0 8px}
+.group-title2{font-size:14px;font-weight:700;color:var(--navy);margin:14px 0 8px}
 .transfer-box{background:#f7fbff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
 .transfer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e8eff8}
 .transfer-row:first-child{border-top:0;padding-top:0}
 .chart-card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:16px}
 .chart-card h4{margin:0 0 12px;font-size:16px;color:var(--navy)}
 .home-expense-wrap{display:grid;gap:14px}
-.rate-help{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+.rate-help{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
 .members-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .share-grid{display:grid;gap:8px;margin-top:10px}
 .share-row{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center}
@@ -369,7 +369,7 @@ textarea{min-height:86px;resize:vertical}
 .pack-actions .ghost-mini{min-width:60px}
 .group-block.compact{padding:12px 14px}
 .group-head.clickable{cursor:pointer}
-.group-arrow{font-size:16px;font-weight:900;color:var(--navy);width:20px;display:inline-flex;align-items:center;justify-content:center}
+.group-arrow{font-size:16px;font-weight:700;color:var(--navy);width:20px;display:inline-flex;align-items:center;justify-content:center}
 .group-title-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .collapsible-body{margin-top:8px}
 .checklist-row{padding:8px 0}
@@ -383,7 +383,7 @@ textarea{min-height:86px;resize:vertical}
 .exp-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px}
 .exp-left{min-width:0;flex:1}
 .exp-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
-.exp-main-krw{font-size:22px;font-weight:900;color:var(--navy);line-height:1}
+.exp-main-krw{font-size:22px;font-weight:700;color:var(--navy);line-height:1}
 .exp-foreign-small{font-size:12px;color:var(--muted)}
 .exp-mini-meta{font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}
 .exp-detail{padding:0 14px 14px;border-top:1px solid #edf3fb;display:grid;gap:10px}
@@ -391,9 +391,9 @@ textarea{min-height:86px;resize:vertical}
 .exp-detail-grid .line{font-size:12px;color:var(--muted);line-height:1.5}
 .exp-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tag-row{display:flex;gap:6px;flex-wrap:wrap}
-.tag-pill{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#f2f6fb;color:var(--navy);font-size:11px;font-weight:800}
+.tag-pill{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#f2f6fb;color:var(--navy);font-size:12px;font-weight:700}
 .multi-select details,.member-details{border:1px solid var(--line);border-radius:14px;background:#fff}
-.member-summary{list-style:none;padding:13px 14px;cursor:pointer;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.member-summary{list-style:none;padding:13px 14px;cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .member-summary::-webkit-details-marker{display:none}
 .member-panel{padding:0 14px 12px;display:grid;gap:8px}
 .member-option{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:14px;color:var(--ink)}
@@ -401,7 +401,7 @@ textarea{min-height:86px;resize:vertical}
 .amount-preview{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
 .exp-group-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 6px}
 .exp-group-header h4{margin:0;font-size:15px;color:var(--navy)}
-.exp-group-total{font-size:13px;font-weight:900;color:var(--navy)}
+.exp-group-total{font-size:13px;font-weight:700;color:var(--navy)}
 .home-expense-columns{display:grid;gap:12px}
 .home-expense-box{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fbfdff}
 .home-expense-box h4{margin:0 0 10px;font-size:14px;color:var(--navy)}
@@ -409,7 +409,7 @@ textarea{min-height:86px;resize:vertical}
 .home-expense-box .row:first-child{border-top:0;padding-top:0}
 .home-expense-box .row b{color:var(--ink)}
 .home-expense-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.home-expense-total{font-size:24px;font-weight:900;color:var(--navy)}
+.home-expense-total{font-size:24px;font-weight:700;color:var(--navy)}
 @media (max-width:520px){
   .home-two-col{grid-template-columns:1fr 1fr}
   .pack-item-body{align-items:flex-start}
@@ -425,17 +425,17 @@ textarea{min-height:86px;resize:vertical}
 .home-expense-graph-grid .donut{width:180px;height:180px}
 .home-expense-graph-grid .donut::after{width:118px;height:118px}
 .home-expense-graph-grid .donut-total{font-size:22px}
-.home-expense-graph-grid .donut-sub{font-size:11px}
-.home-expense-graph-grid .legend-row2{font-size:11px}
+.home-expense-graph-grid .donut-sub{font-size:12px}
+.home-expense-graph-grid .legend-row2{font-size:12px}
 .home-expense-graph-grid .barwrap{min-height:150px;gap:8px;padding-top:4px}
 .home-expense-graph-grid .bar{width:26px;border-radius:10px 10px 0 0}
 .home-expense-headline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.home-expense-headline .total{font-size:24px;font-weight:900;color:var(--navy)}
+.home-expense-headline .total{font-size:24px;font-weight:700;color:var(--navy)}
 .home-expense-headline .sub{font-size:12px;color:var(--muted);margin-top:4px}
 .expense-top-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
 .expense-rate-box{display:grid;gap:6px;min-width:180px}
-.expense-rate-box label{font-size:12px;color:var(--muted);font-weight:800}
-.expense-rate-box select{height:42px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;font-size:14px;font-weight:800;color:var(--ink)}
+.expense-rate-box label{font-size:12px;color:var(--muted);font-weight:700}
+.expense-rate-box select{height:42px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;font-size:14px;font-weight:700;color:var(--ink)}
 .currency-total-stack{display:grid;gap:8px}
 .currency-total-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0}
 .currency-total-row b{color:var(--navy)}
@@ -443,20 +443,20 @@ textarea{min-height:86px;resize:vertical}
 .exp-card.slim{border:1px solid var(--line);border-radius:20px;background:#fff;padding:12px 14px;margin:0}
 .exp-summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .exp-head-left{min-width:0;flex:1}
-.exp-merchant-title{font-size:18px;font-weight:900;color:var(--ink);margin-top:6px;line-height:1.25}
+.exp-merchant-title{font-size:18px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.25}
 .exp-date-line{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
 .exp-amount-equal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .exp-amount-box{border:1px solid #ebf1f8;border-radius:16px;background:#fbfdff;padding:10px 12px}
-.exp-amount-box .label{font-size:11px;color:var(--muted);font-weight:800}
-.exp-amount-box .value{font-size:18px;font-weight:900;color:var(--navy);margin-top:5px;line-height:1.2}
-.exp-amount-box .hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+.exp-amount-box .label{font-size:12px;color:var(--muted);font-weight:700}
+.exp-amount-box .value{font-size:18px;font-weight:700;color:var(--navy);margin-top:5px;line-height:1.2}
+.exp-amount-box .hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
 .exp-action-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px}
 .exp-action-row .ghost-mini{padding:8px 12px;border-radius:12px}
 .exp-detail.slim{padding-top:10px;margin-top:10px;border-top:1px solid #edf3fb}
 .exp-detail.slim .line{font-size:12px;color:var(--muted);line-height:1.5}
 .exp-detail.slim .tag-row{margin-top:8px}
 .summary-box .currency-total-stack{margin-top:4px}
-.rate-note{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.rate-note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
 @media (max-width:520px){
   .home-expense-graph-grid .donut-wrap{grid-template-columns:1fr}
   .home-expense-graph-grid .donut{width:170px;height:170px}
@@ -468,52 +468,52 @@ textarea{min-height:86px;resize:vertical}
 /* ===== v23 settlement restructuring ===== */
 .expense-settings-strip{display:grid;grid-template-columns:minmax(190px,1.4fr) auto auto;gap:10px;align-items:end;margin:-2px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:#f7fbff}
 .exp-setting{display:grid;gap:6px}
-.exp-setting label{font-size:11px;font-weight:900;color:var(--muted)}
-.exp-setting select{height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 11px;color:var(--ink);font-weight:800}
-.exp-setting-btn{height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-size:12px;font-weight:900;padding:0 13px;white-space:nowrap}
+.exp-setting label{font-size:12px;font-weight:700;color:var(--muted)}
+.exp-setting select{height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 11px;color:var(--ink);font-weight:700}
+.exp-setting-btn{height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:0 13px;white-space:nowrap}
 .exp-total-area{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 4px;margin:0 0 14px}
-.exp-total-head{font-size:12px;font-weight:900;color:var(--muted);margin-bottom:8px}
+.exp-total-head{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .exp-total-main{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
-.exp-total-krw{font-size:29px;font-weight:900;letter-spacing:-.04em;color:var(--navy)}
-.exp-total-rate{font-size:11px;color:var(--muted);margin-top:5px}
+.exp-total-krw{font-size:29px;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
+.exp-total-rate{font-size:12px;color:var(--muted);margin-top:5px}
 .exp-currency-totals{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .exp-currency-total{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:12px;background:#f2f6fb;font-size:12px}
-.exp-currency-total span{color:var(--muted);font-weight:800}
+.exp-currency-total span{color:var(--muted);font-weight:700}
 .exp-currency-total b{color:var(--ink)}
 .exp-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#edf1f5;border-radius:16px;padding:4px;margin:0 0 14px}
-.exp-subtab{border:0;border-radius:13px;padding:10px 8px;background:transparent;color:#8b96a5;font-size:13px;font-weight:900}
+.exp-subtab{border:0;border-radius:13px;padding:10px 8px;background:transparent;color:#8b96a5;font-size:13px;font-weight:700}
 .exp-subtab.active{background:#fff;color:var(--navy);box-shadow:0 3px 12px rgba(30,65,110,.08)}
 .exp-list-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px}
 .exp-list-toolbar .filter-row{margin:0;flex:1}
-.exp-add-btn{border:0;border-radius:13px;background:var(--blue);color:#fff;font-size:12px;font-weight:900;padding:10px 13px;white-space:nowrap}
+.exp-add-btn{border:0;border-radius:13px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:10px 13px;white-space:nowrap}
 .exp-flat-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .exp-flat-row{background:#fff;border-top:1px solid #edf2f8}
 .exp-flat-row:first-child{border-top:0}
 .exp-flat-main{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 4px;cursor:pointer}
-.exp-icon{width:30px;height:30px;border-radius:50%;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:900}
+.exp-icon{width:30px;height:30px;border-radius:50%;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700}
 .exp-list-info{min-width:0}
 .exp-list-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
-.exp-list-tag{font-size:10px;font-weight:900;color:var(--navy)}
+.exp-list-tag{font-size:12px;font-weight:700;color:var(--navy)}
 .exp-list-tag.day{color:var(--muted)}
-.exp-list-merchant{font-size:15px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.exp-list-date{font-size:11px;color:var(--muted);margin-top:3px}
+.exp-list-merchant{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-list-date{font-size:12px;color:var(--muted);margin-top:3px}
 .exp-list-money{display:grid;gap:4px;text-align:right}
-.exp-list-money .money{font-size:13px;font-weight:900;color:var(--ink)}
+.exp-list-money .money{font-size:13px;font-weight:700;color:var(--ink)}
 .exp-list-money .money.krw{color:var(--navy)}
 .exp-list-detail{padding:0 4px 12px 45px}
 .exp-detail-panel{background:#f8fbff;border-radius:14px;padding:11px 12px}
-.exp-detail-line{font-size:11px;color:var(--muted);line-height:1.55}
+.exp-detail-line{font-size:12px;color:var(--muted);line-height:1.55}
 .exp-detail-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:9px}
-.exp-detail-actions button{border:0;border-radius:10px;background:#eaf0f7;color:var(--ink);padding:7px 10px;font-size:11px;font-weight:900}
+.exp-detail-actions button{border:0;border-radius:10px;background:#eaf0f7;color:var(--ink);padding:7px 10px;font-size:12px;font-weight:700}
 .exp-group-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 7px;border-bottom:1px solid var(--line)}
 .exp-group-line h4{margin:0;font-size:13px;color:var(--navy)}
-.exp-group-line .amt{font-size:12px;font-weight:900;color:var(--navy)}
+.exp-group-line .amt{font-size:12px;font-weight:700;color:var(--navy)}
 .settle-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}
 .settle-stat{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fbfdff}
-.settle-stat .k{font-size:10px;color:var(--muted);font-weight:900}
-.settle-stat .v{font-size:18px;color:var(--navy);font-weight:900;margin-top:5px}
+.settle-stat .k{font-size:12px;color:var(--muted);font-weight:700}
+.settle-stat .v{font-size:18px;color:var(--navy);font-weight:700;margin-top:5px}
 .settle-display-toggle{display:flex;gap:4px;background:#edf1f5;padding:4px;border-radius:13px}
-.settle-display-toggle button{border:0;border-radius:10px;background:transparent;color:#8b96a5;font-size:11px;font-weight:900;padding:8px 11px}
+.settle-display-toggle button{border:0;border-radius:10px;background:transparent;color:#8b96a5;font-size:12px;font-weight:700;padding:8px 11px}
 .settle-display-toggle button.active{background:#fff;color:var(--navy)}
 .settle-section{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;margin-bottom:12px}
 .settle-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #edf2f8}
@@ -521,19 +521,19 @@ textarea{min-height:86px;resize:vertical}
 .member-settle-list{display:grid}
 .member-settle-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #edf2f8}
 .member-settle-row:first-child{border-top:0}
-.member-avatar{width:32px;height:32px;border-radius:50%;background:#ffe2a9;color:#9c681a;display:grid;place-items:center;font-size:11px;font-weight:900}
-.member-name{font-size:14px;font-weight:900;color:var(--ink)}
-.member-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.member-avatar{width:32px;height:32px;border-radius:50%;background:#ffe2a9;color:#9c681a;display:grid;place-items:center;font-size:12px;font-weight:700}
+.member-name{font-size:14px;font-weight:700;color:var(--ink)}
+.member-sub{font-size:12px;color:var(--muted);margin-top:3px}
 .balance-stack{display:grid;gap:4px;text-align:right}
-.balance-positive{color:#2d9c67;font-size:12px;font-weight:900}
-.balance-negative{color:#d95b62;font-size:12px;font-weight:900}
-.balance-zero{color:var(--muted);font-size:12px;font-weight:900}
+.balance-positive{color:#2d9c67;font-size:12px;font-weight:700}
+.balance-negative{color:#d95b62;font-size:12px;font-weight:700}
+.balance-zero{color:var(--muted);font-size:12px;font-weight:700}
 .transfer-list{display:grid;gap:8px;padding-top:10px}
 .transfer-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #e7eef8;border-radius:14px;padding:11px 12px}
-.transfer-flow{font-size:13px;font-weight:900;color:var(--ink)}
+.transfer-flow{font-size:13px;font-weight:700;color:var(--ink)}
 .transfer-flow span{color:var(--blue);padding:0 5px}
-.transfer-amt{font-size:13px;font-weight:900;color:var(--navy);margin-top:4px}
-.transfer-done{border:0;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:900;background:#fff1cf;color:#a4771f}
+.transfer-amt{font-size:13px;font-weight:700;color:var(--navy);margin-top:4px}
+.transfer-done{border:0;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;background:#fff1cf;color:#a4771f}
 .transfer-done.done{background:#dff3e9;color:#2e8e60}
 .settle-empty{padding:18px 4px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:520px){
@@ -549,11 +549,11 @@ textarea{min-height:86px;resize:vertical}
 /* ===== v24 expense layout refinement ===== */
 .expense-settings-strip{display:grid;grid-template-columns:minmax(220px,1.35fr) auto auto;gap:10px;align-items:end;padding:14px 14px 12px;border:1px solid var(--line);border-radius:22px;background:#f8fbff;overflow:visible}
 .exp-setting{display:grid;gap:6px;min-width:0}
-.exp-setting label{font-size:12px;font-weight:900;color:var(--muted)}
-.exp-setting select,.exp-setting input{width:100%;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 13px;color:var(--ink);font-size:14px;font-weight:800;min-width:0;box-sizing:border-box}
+.exp-setting label{font-size:12px;font-weight:700;color:var(--muted)}
+.exp-setting select,.exp-setting input{width:100%;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 13px;color:var(--ink);font-size:14px;font-weight:700;min-width:0;box-sizing:border-box}
 .exp-setting-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:2px}
-.exp-setting-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
-.exp-setting-btn{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font-size:12px;font-weight:900;white-space:nowrap}
+.exp-setting-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.exp-setting-btn{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;white-space:nowrap}
 .exp-total-area{overflow:visible}
 .exp-total-main{gap:16px}
 .exp-total-krw{font-size:30px;line-height:1.05;word-break:keep-all}
@@ -570,25 +570,25 @@ textarea{min-height:86px;resize:vertical}
 .exp-flat-main{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(270px,0.92fr);gap:12px;align-items:center;padding:14px 14px 14px 12px;cursor:pointer;overflow:visible}
 .exp-list-info{min-width:0}
 .exp-list-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
-.exp-list-tag{font-size:10px;font-weight:900;color:var(--navy)}
+.exp-list-tag{font-size:12px;font-weight:700;color:var(--navy)}
 .exp-list-tag.day{color:var(--muted)}
-.exp-list-merchant{font-size:18px;font-weight:900;color:var(--ink);line-height:1.25;word-break:keep-all}
+.exp-list-merchant{font-size:18px;font-weight:700;color:var(--ink);line-height:1.25;word-break:keep-all}
 .exp-list-date{font-size:12px;color:var(--muted);margin-top:4px}
 .exp-money-pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e8eef7;border-radius:16px;overflow:hidden;min-width:0;background:#fbfdff}
 .exp-money-cell{padding:10px 12px;min-width:0}
 .exp-money-cell + .exp-money-cell{border-left:1px solid #e8eef7}
-.exp-money-label{font-size:10px;color:var(--muted);font-weight:900;line-height:1.2}
-.exp-money-val{font-size:16px;font-weight:900;color:var(--ink);line-height:1.25;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-money-label{font-size:12px;color:var(--muted);font-weight:700;line-height:1.2}
+.exp-money-val{font-size:16px;font-weight:700;color:var(--ink);line-height:1.25;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exp-money-cell.krw .exp-money-val{color:var(--navy)}
 .exp-list-detail{padding:0 14px 14px 60px}
 .exp-detail-panel{background:#f8fbff;border-radius:15px;padding:12px 13px}
 .exp-detail-line{font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .exp-detail-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-.exp-detail-actions button{border:0;border-radius:11px;background:#eaf0f7;color:var(--ink);padding:8px 11px;font-size:11px;font-weight:900}
+.exp-detail-actions button{border:0;border-radius:11px;background:#eaf0f7;color:var(--ink);padding:8px 11px;font-size:12px;font-weight:700}
 .settle-section{overflow:visible}
 .member-settle-row{grid-template-columns:40px minmax(0,1fr) minmax(170px,auto);gap:12px;align-items:flex-start}
 .balance-stack{display:grid;gap:6px;text-align:right;min-width:0}
-.balance-positive,.balance-negative,.balance-zero{font-size:13px;font-weight:900;white-space:normal;word-break:keep-all;line-height:1.35}
+.balance-positive,.balance-negative,.balance-zero{font-size:13px;font-weight:700;white-space:normal;word-break:keep-all;line-height:1.35}
 .transfer-card{grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .transfer-flow{font-size:14px;line-height:1.35;word-break:keep-all}
 .transfer-amt{font-size:14px;line-height:1.35}
@@ -616,19 +616,19 @@ textarea{min-height:86px;resize:vertical}
 .rate-manager-list{display:grid;gap:10px;margin-top:10px}
 .rate-manager-row{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:end;border:1px solid var(--line);border-radius:16px;padding:11px;background:#fbfdff}
 .rate-manager-row .field{margin:0}
-.rate-manager-row .field label{font-size:11px}
-.rate-unit-help{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.35}
-.rate-remove{height:42px;border:0;border-radius:12px;background:#eef2f7;color:var(--ink);font-weight:900;padding:0 11px}
+.rate-manager-row .field label{font-size:12px}
+.rate-unit-help{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.rate-remove{height:42px;border:0;border-radius:12px;background:#eef2f7;color:var(--ink);font-weight:700;padding:0 11px}
 .rate-add-row{display:flex;justify-content:flex-start;margin-top:10px}
 .rate-summary-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.rate-summary-chip{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#eaf3ff;color:var(--navy);font-size:10px;font-weight:900}
-.global-rate-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:6px}
+.rate-summary-chip{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#eaf3ff;color:var(--navy);font-size:12px;font-weight:700}
+.global-rate-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
 @media(max-width:520px){.rate-manager-row{grid-template-columns:92px 1fr auto}}
 
 
 /* ===== v26 rate mode correctness ===== */
-.rate-provisional{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#fff3cf;color:#9b741c;font-size:9px;font-weight:900;margin-left:5px}
-.rate-error-note{color:#c05a62;font-weight:800}
+.rate-provisional{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#fff3cf;color:#9b741c;font-size:12px;font-weight:700;margin-left:5px}
+.rate-error-note{color:#c05a62;font-weight:700}
 
 
 /* ===== v29 total summary box clipping fix ===== */
@@ -689,33 +689,33 @@ textarea{min-height:86px;resize:vertical}
 .cloud-back.show{display:flex}
 .cloud-modal{width:min(100%,500px);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 20px 60px rgba(20,40,70,.24)}
 .cloud-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.cloud-modal-title{font-size:20px;font-weight:900;color:var(--navy)}
-.cloud-modal-sub{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}
+.cloud-modal-title{font-size:20px;font-weight:700;color:var(--navy)}
+.cloud-modal-sub{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}
 .cloud-card{border:1px solid var(--line);border-radius:18px;background:#fbfdff;padding:14px;margin-bottom:10px}
 .cloud-card:last-child{margin-bottom:0}
-.cloud-card-title{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:9px}
+.cloud-card-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:9px}
 .cloud-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cloud-user{min-width:0}.cloud-user b{display:block;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .cloud-user .small{margin-top:3px}
-.cloud-badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:999px;background:#e7f6ee;color:#2d8a5e;font-size:10px;font-weight:900;white-space:nowrap}
+.cloud-badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:999px;background:#e7f6ee;color:#2d8a5e;font-size:12px;font-weight:700;white-space:nowrap}
 .cloud-badge.off{background:#f0f3f7;color:#7c8b9d}.cloud-badge.warn{background:#fff2d6;color:#9d721d}
 .cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cloud-btn{border:0;border-radius:13px;padding:11px 12px;font-size:12px;font-weight:900;background:#e8f2ff;color:var(--navy);cursor:pointer}
+.cloud-btn{border:0;border-radius:13px;padding:11px 12px;font-size:12px;font-weight:700;background:#e8f2ff;color:var(--navy);cursor:pointer}
 .cloud-btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
 .cloud-btn.gray{background:#f0f3f7;color:var(--ink)}
 .cloud-btn.danger{background:#fdecec;color:#b34f55}
 .cloud-btn:disabled{opacity:.5;cursor:not-allowed}
 .cloud-field{margin-bottom:10px}.cloud-field:last-child{margin-bottom:0}
-.cloud-field label{font-size:11px;color:var(--muted);margin-bottom:5px}
+.cloud-field label{font-size:12px;color:var(--muted);margin-bottom:5px}
 .cloud-field input,.cloud-field select{height:42px;border-radius:12px;font-size:13px}
-.cloud-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:8px}
-.cloud-alert{border-radius:13px;padding:10px 11px;background:#fff3d9;color:#89651f;font-size:11px;line-height:1.5;margin-bottom:10px}
+.cloud-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
+.cloud-alert{border-radius:13px;padding:10px 11px;background:#fff3d9;color:#89651f;font-size:12px;line-height:1.5;margin-bottom:10px}
 .cloud-alert.good{background:#e7f6ee;color:#2d7d58}.cloud-alert.error{background:#fdeaea;color:#a94e54}
 .cloud-members{display:grid;gap:6px;margin-top:10px}
 .cloud-member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:#fff;border:1px solid #e7eef7;border-radius:12px}
 .cloud-member-email{font-size:12px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cloud-member button{border:0;border-radius:9px;background:#fdecec;color:#ad5157;padding:6px 8px;font-size:10px;font-weight:900}
-.cloud-sync-log{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}
+.cloud-member button{border:0;border-radius:9px;background:#fdecec;color:#ad5157;padding:6px 8px;font-size:12px;font-weight:700}
+.cloud-sync-log{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
 @media(max-width:520px){.cloud-grid{grid-template-columns:1fr}.backup-top-btn{padding:0 10px}.header-actions{gap:6px}}
 
 
@@ -731,20 +731,20 @@ textarea{min-height:86px;resize:vertical}
   display:grid;place-items:center;box-shadow:0 10px 24px rgba(43,120,205,.20)
 }
 .cloud-auth-icon svg{width:29px;height:29px}
-.cloud-auth-title{font-size:21px;font-weight:900;color:var(--navy);letter-spacing:-.03em}
-.cloud-auth-copy{font-size:11px;color:var(--muted);line-height:1.55;margin-top:7px}
+.cloud-auth-title{font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.03em}
+.cloud-auth-copy{font-size:12px;color:var(--muted);line-height:1.55;margin-top:7px}
 .cloud-auth-tabs{
   display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
   background:#eef2f6;border-radius:15px;margin-bottom:14px
 }
 .cloud-auth-tab{
   border:0;border-radius:12px;background:transparent;padding:10px 8px;
-  font-size:12px;font-weight:900;color:#8b96a5;cursor:pointer
+  font-size:12px;font-weight:700;color:#8b96a5;cursor:pointer
 }
 .cloud-auth-tab.active{background:#fff;color:var(--navy);box-shadow:0 3px 10px rgba(30,65,110,.08)}
 .cloud-auth-form{padding:2px 2px 0}
 .cloud-auth-form .cloud-field{margin-bottom:11px}
-.cloud-auth-form .cloud-field label{font-size:11px;font-weight:900;color:var(--navy)}
+.cloud-auth-form .cloud-field label{font-size:12px;font-weight:700;color:var(--navy)}
 .cloud-auth-form .cloud-field input{
   height:46px;border-radius:14px;background:#fff;border:1px solid #dce6f2;
   padding:0 14px;font-size:14px
@@ -752,14 +752,14 @@ textarea{min-height:86px;resize:vertical}
 .cloud-auth-main{
   width:100%;height:48px;border:0;border-radius:15px;margin-top:3px;
   background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;
-  font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(43,120,205,.18)
+  font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(43,120,205,.18)
 }
 .cloud-auth-main:disabled{opacity:.55}
-.cloud-auth-switch{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
-.cloud-auth-switch button{border:0;background:transparent;color:var(--blue);font-weight:900;padding:0 3px;cursor:pointer}
+.cloud-auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+.cloud-auth-switch button{border:0;background:transparent;color:var(--blue);font-weight:700;padding:0 3px;cursor:pointer}
 .cloud-auth-foot{
   display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:11px 12px;
-  border-radius:14px;background:#f6f8fb;color:var(--muted);font-size:10px;line-height:1.5
+  border-radius:14px;background:#f6f8fb;color:var(--muted);font-size:12px;line-height:1.5
 }
 .cloud-auth-foot svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--blue)}
 
@@ -773,7 +773,7 @@ textarea{min-height:86px;resize:vertical}
 .trip-delete-btn:hover{background:#fff0f0}
 .trip-delete-btn svg{width:17px;height:17px}
 .trip-delete-confirm{
-  padding:4px 0 0;font-size:11px;color:var(--muted);line-height:1.55
+  padding:4px 0 0;font-size:12px;color:var(--muted);line-height:1.55
 }
 
 
@@ -790,7 +790,7 @@ textarea{min-height:86px;resize:vertical}
 .trip-head-actions{display:flex;gap:7px;align-items:center;flex:0 0 auto}
 .trip-edit-btn{
   border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;
-  padding:8px 11px;font-size:11px;font-weight:900;cursor:pointer
+  padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer
 }
 .transport-tab-card{padding:15px 16px}
 .transport-tab-card .section-head{margin-bottom:9px}
@@ -799,29 +799,29 @@ textarea{min-height:86px;resize:vertical}
 .transport-row{
   border:1px solid #e5edf6;border-radius:15px;background:#fff;padding:11px 12px
 }
-.transport-title{font-size:14px;font-weight:900;color:var(--ink);line-height:1.35}
-.transport-meta{font-size:11px;color:var(--muted);line-height:1.55;margin-top:4px}
+.transport-title{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+.transport-meta{font-size:12px;color:var(--muted);line-height:1.55;margin-top:4px}
 .transport-actions{display:flex;gap:7px;align-items:center;margin-top:8px}
 .transport-link{
   display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;
-  background:#edf5ff;color:var(--navy);padding:7px 9px;font-size:10px;font-weight:900;text-decoration:none
+  background:#edf5ff;color:var(--navy);padding:7px 9px;font-size:12px;font-weight:700;text-decoration:none
 }
 .home-hotel-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .home-hotel-row .home-mini-main{min-width:0;flex:1}
 .home-map-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid #dce8f5;border-radius:10px;background:#f6faff;color:var(--navy);
-  padding:7px 9px;font-size:10px;font-weight:900;text-decoration:none;white-space:nowrap
+  padding:7px 9px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap
 }
 .flight-time-fields{display:grid;grid-template-columns:88px 1fr 18px 1fr;gap:7px;align-items:center}
 .flight-time-fields select{height:43px;border-radius:12px}
-.flight-time-fields .colon{text-align:center;font-weight:900;color:var(--muted)}
-.trip-edit-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:8px}
+.flight-time-fields .colon{text-align:center;font-weight:700;color:var(--muted)}
+.trip-edit-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
 .tp53-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
 .tp53-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px}
 .tp53-head span{font-size:12px;color:var(--muted)}
 .tp53-places{font-size:13px;line-height:1.5;margin:6px 0 10px;overflow-wrap:anywhere}
-.tp53-day summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--blue);padding:12px 0 2px}
+.tp53-day summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);padding:12px 0 2px}
 .tp53-place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;margin:10px 0 0}
 .tp53-place span{overflow-wrap:anywhere}
 .tp53-place small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
@@ -871,7 +871,7 @@ textarea{min-height:86px;resize:vertical}
   background:rgba(255,255,255,.72) !important;
   color:var(--navy) !important;
   font-size:14px !important;
-  font-weight:850 !important;
+  font-weight:700 !important;
   line-height:1.15;
   box-shadow:none !important
 }
@@ -921,7 +921,7 @@ textarea{min-height:86px;resize:vertical}
 }
 .trip-page-back{
   border:0;background:transparent;color:var(--navy);padding:7px 4px;
-  font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px
+  font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px
 }
 .trip-page-back .arr{font-size:20px;line-height:1;margin-top:-1px}
 .trip-page-back:hover{color:var(--blue)}
@@ -979,12 +979,12 @@ textarea{min-height:86px;resize:vertical}
   display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px
 }
 .home-travel-title-wrap{display:flex;align-items:baseline;gap:8px;min-width:0}
-.home-travel-title{font-size:18px;font-weight:900;color:var(--navy)}
-.home-travel-summary{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.home-travel-title{font-size:18px;font-weight:700;color:var(--navy)}
+.home-travel-summary{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .home-travel-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .home-travel-link{
   border:0;background:#e8f2ff;color:var(--navy);border-radius:11px;
-  padding:8px 10px;font-size:11px;font-weight:900;cursor:pointer
+  padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer
 }
 .home-collapse-btn{
   width:34px;height:34px;border:1px solid #dbe7f4;background:#fff;color:var(--navy);
@@ -1001,9 +1001,9 @@ textarea{min-height:86px;resize:vertical}
   border-radius:17px;padding:13px 14px
 }
 .home-flight-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.home-flight-brand{font-size:15px;font-weight:900;color:var(--ink);min-width:0}
+.home-flight-brand{font-size:15px;font-weight:700;color:var(--ink);min-width:0}
 .home-flight-date{
-  flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--blue);
+  flex:0 0 auto;font-size:12px;font-weight:700;color:var(--blue);
   background:#edf5ff;border-radius:999px;padding:6px 9px;white-space:nowrap
 }
 .home-flight-route{
@@ -1013,10 +1013,10 @@ textarea{min-height:86px;resize:vertical}
 .home-flight-stop{min-width:0}
 .home-flight-stop.to{text-align:right}
 .home-flight-place{
-  font-size:18px;font-weight:900;color:var(--navy);line-height:1.2;
+  font-size:18px;font-weight:700;color:var(--navy);line-height:1.2;
   word-break:keep-all;overflow-wrap:anywhere
 }
-.home-flight-time{font-size:13px;color:var(--muted);font-weight:800;margin-top:5px;white-space:nowrap}
+.home-flight-time{font-size:13px;color:var(--muted);font-weight:700;margin-top:5px;white-space:nowrap}
 .home-flight-arrow{
   display:grid;place-items:center;color:var(--blue);position:relative;height:34px
 }
@@ -1031,7 +1031,7 @@ textarea{min-height:86px;resize:vertical}
 }
 .home-hotel-item:hover{background:#f8fbff;border-color:#cfe0f4}
 .home-hotel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.home-hotel-name{font-size:17px;font-weight:900;color:var(--navy);line-height:1.3}
+.home-hotel-name{font-size:17px;font-weight:700;color:var(--navy);line-height:1.3}
 .home-hotel-address{
   margin-top:6px;font-size:12px;line-height:1.45;color:var(--muted);
   overflow-wrap:anywhere;word-break:normal
@@ -1042,10 +1042,10 @@ textarea{min-height:86px;resize:vertical}
   align-items:end;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid #edf3fa
 }
 .home-hotel-datebox:last-child{text-align:right}
-.home-hotel-label{font-size:9.5px;font-weight:900;letter-spacing:.05em;color:#8da0b9}
-.home-hotel-date{font-size:14px;font-weight:900;color:var(--ink);margin-top:4px;white-space:nowrap}
+.home-hotel-label{font-size:12px;font-weight:700;letter-spacing:.05em;color:#8da0b9}
+.home-hotel-date{font-size:14px;font-weight:700;color:var(--ink);margin-top:4px;white-space:nowrap}
 .home-hotel-night{
-  align-self:center;font-size:10.5px;font-weight:900;color:var(--blue);
+  align-self:center;font-size:12px;font-weight:700;color:var(--blue);
   background:#edf5ff;border-radius:999px;padding:6px 8px;white-space:nowrap
 }
 
@@ -1053,8 +1053,8 @@ textarea{min-height:86px;resize:vertical}
   .home-travel-card{padding:14px}
   .home-travel-head{margin-bottom:10px}
   .home-travel-title{font-size:17px}
-  .home-travel-summary{font-size:10.5px}
-  .home-travel-link{padding:7px 9px;font-size:10.5px}
+  .home-travel-summary{font-size:12px}
+  .home-travel-link{padding:7px 9px;font-size:12px}
   .home-collapse-btn{width:32px;height:32px}
   .home-flight-item{padding:12px}
   .home-flight-top{margin-bottom:11px}
@@ -1065,10 +1065,10 @@ textarea{min-height:86px;resize:vertical}
   .home-flight-arrow svg{width:20px;height:20px}
   .home-hotel-item{padding:12px}
   .home-hotel-name{font-size:16px}
-  .home-hotel-address{font-size:11.5px}
+  .home-hotel-address{font-size:12px}
   .home-hotel-dates{gap:6px;margin-top:12px;padding-top:11px}
   .home-hotel-date{font-size:12.5px}
-  .home-hotel-night{font-size:10px;padding:5px 7px}
+  .home-hotel-night{font-size:12px;padding:5px 7px}
 }
 
 
@@ -1079,26 +1079,26 @@ textarea{min-height:86px;resize:vertical}
 }
 .plan-day-select-v38{
   width:100%;height:43px;border:1px solid var(--line);border-radius:13px;background:#fff;
-  color:var(--navy);font-size:13px;font-weight:900;padding:0 11px
+  color:var(--navy);font-size:13px;font-weight:700;padding:0 11px
 }
 .plan-map-btn-v38{
   height:43px;border:0;border-radius:13px;background:#e8f2ff;color:var(--navy);
-  padding:0 12px;font-size:12px;font-weight:900;white-space:nowrap
+  padding:0 12px;font-size:12px;font-weight:700;white-space:nowrap
 }
 .plan-sort-note-v38{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   margin:-3px 0 11px;padding:8px 10px;border-radius:11px;background:#f5f8fc;
-  color:var(--muted);font-size:10.5px;font-weight:750
+  color:var(--muted);font-size:12px;font-weight:600
 }
 .plan-sort-note-v38 button{
-  border:0;background:#fff;color:var(--blue);font-size:10.5px;font-weight:900;
+  border:0;background:#fff;color:var(--blue);font-size:12px;font-weight:700;
   border-radius:9px;padding:6px 8px
 }
 .dayhead-v38{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
 .dayhead-left-v38{display:flex;align-items:center;gap:8px;min-width:0}
 .day-map-mini-v38{
   border:0;background:#edf5ff;color:var(--navy);border-radius:10px;
-  padding:7px 9px;font-size:10.5px;font-weight:900;white-space:nowrap
+  padding:7px 9px;font-size:12px;font-weight:700;white-space:nowrap
 }
 .plan-card-v38{position:relative}
 .plan-card-top-v38{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -1106,12 +1106,12 @@ textarea{min-height:86px;resize:vertical}
 .plan-order-v38{display:flex;gap:4px;flex:0 0 auto}
 .plan-order-v38 button{
   width:30px;height:30px;border:1px solid #dce7f4;background:#fff;color:var(--navy);
-  border-radius:9px;font-size:14px;font-weight:900;padding:0
+  border-radius:9px;font-size:14px;font-weight:700;padding:0
 }
 .plan-order-v38 button:disabled{opacity:.32}
 .res-badge-v38{
   display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;
-  font-size:10px;font-weight:900
+  font-size:12px;font-weight:700
 }
 .res-badge-v38.need{background:#fff0dc;color:#945d10}
 .res-badge-v38.done{background:#e4f5e9;color:#2e7044}
@@ -1119,19 +1119,19 @@ textarea{min-height:86px;resize:vertical}
   margin-top:10px;padding:10px 11px;border:1px solid #e7edf5;border-radius:12px;
   background:#fbfdff;display:grid;gap:5px
 }
-.res-line-v38{display:grid;grid-template-columns:46px minmax(0,1fr);gap:7px;font-size:11px;line-height:1.45}
+.res-line-v38{display:grid;grid-template-columns:46px minmax(0,1fr);gap:7px;font-size:12px;line-height:1.45}
 .res-line-v38 b{color:#7d91ab}
 .res-line-v38 span{color:var(--ink);overflow-wrap:anywhere}
 .res-quick-v38{
   justify-self:start;border:0;border-radius:9px;background:#e9f3ff;color:var(--navy);
-  padding:7px 9px;font-size:10.5px;font-weight:900;margin-top:2px
+  padding:7px 9px;font-size:12px;font-weight:700;margin-top:2px
 }
 .reservation-fields-v38{
   border:1px solid #e1ebf6;border-radius:15px;background:#f9fcff;padding:11px;margin-top:8px
 }
 .reservation-fields-v38 .field:last-child{margin-bottom:0}
 .v38-checkline{
-  display:flex;align-items:center;gap:8px;font-size:12px;font-weight:850;color:var(--ink);
+  display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink);
   padding:8px 0 10px
 }
 .v38-checkline input{width:18px;height:18px;accent-color:var(--blue)}
@@ -1140,22 +1140,22 @@ textarea{min-height:86px;resize:vertical}
   display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 9px
 }
 .pool-split-head-v38 h4{margin:0;font-size:14px;color:var(--navy)}
-.pool-split-head-v38 span{font-size:10.5px;color:var(--muted);font-weight:850}
+.pool-split-head-v38 span{font-size:12px;color:var(--muted);font-weight:700}
 .pool-card-v38.scheduled{background:#f7f9fc}
 .pool-status-row-v38{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .scheduled-day-v38{
   display:inline-flex;padding:5px 8px;border-radius:999px;background:#e8f2ff;
-  color:var(--blue);font-size:10px;font-weight:900
+  color:var(--blue);font-size:12px;font-weight:700
 }
 .pool-select-bar-v38{
   position:sticky;top:6px;z-index:4;display:flex;align-items:center;justify-content:space-between;
   gap:10px;margin:10px 0;padding:9px 10px;border-radius:13px;border:1px solid #d7e6f6;
   background:rgba(247,251,255,.96);backdrop-filter:blur(8px)
 }
-.pool-select-bar-v38 .count{font-size:11px;font-weight:900;color:var(--navy)}
+.pool-select-bar-v38 .count{font-size:12px;font-weight:700;color:var(--navy)}
 .pool-select-bar-v38 button{
   border:0;border-radius:10px;background:var(--blue);color:#fff;padding:8px 10px;
-  font-size:11px;font-weight:900
+  font-size:12px;font-weight:700
 }
 .pool-select-bar-v38 button:disabled{opacity:.45}
 .cluster-place-v38{
@@ -1172,11 +1172,11 @@ textarea{min-height:86px;resize:vertical}
 .cluster-mini-actions-v38{display:flex;flex-direction:column;gap:4px}
 .cluster-mini-actions-v38 button{
   width:28px;height:27px;border:1px solid #dce7f4;border-radius:8px;background:#fff;
-  color:var(--navy);font-size:12px;font-weight:900;padding:0
+  color:var(--navy);font-size:12px;font-weight:700;padding:0
 }
 .cluster-actions-v38{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .cluster-actions-v38 button{
-  border:0;border-radius:10px;padding:8px 9px;font-size:10.5px;font-weight:900;
+  border:0;border-radius:10px;padding:8px 9px;font-size:12px;font-weight:700;
   background:#eaf3ff;color:var(--navy)
 }
 .cluster-actions-v38 .primary{background:var(--blue);color:#fff}
@@ -1191,7 +1191,7 @@ textarea{min-height:86px;resize:vertical}
 .scheduled-place-actions-v38{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .scheduled-place-actions-v38 a,.scheduled-place-actions-v38 button{
   border:0;border-radius:9px;background:#edf3fa;color:var(--navy);padding:7px 8px;
-  font-size:10px;font-weight:900;text-decoration:none
+  font-size:12px;font-weight:700;text-decoration:none
 }
 .pool-add-plan-v38{
   border:0!important;background:#e8f2ff!important;color:var(--navy)!important
@@ -1200,8 +1200,8 @@ textarea{min-height:86px;resize:vertical}
 @media(max-width:520px){
   .plan-toolbar-v38{grid-template-columns:minmax(0,1fr) auto}
   .plan-day-select-v38{font-size:12px}
-  .plan-map-btn-v38{font-size:10.5px;padding:0 10px}
-  .plan-row .time-label{font-size:10.5px}
+  .plan-map-btn-v38{font-size:12px;padding:0 10px}
+  .plan-row .time-label{font-size:12px}
   .plan-card-v38 h4{font-size:15px}
   .plan-order-v38 button{width:28px;height:28px}
   .pool-select-bar-v38{top:4px}
@@ -1212,7 +1212,7 @@ textarea{min-height:86px;resize:vertical}
 /* ===== v40 keep scheduled places in context + map labels + touch sorting ===== */
 .schedule-complete-v40{
   display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;
-  background:#e5f4ea;color:#327047;font-size:10px;font-weight:900;line-height:1.1
+  background:#e5f4ea;color:#327047;font-size:12px;font-weight:700;line-height:1.1
 }
 .pool-card-v40.scheduled{background:#f8fbf9;border-color:#dcebe1}
 .pool-card-v40 .pool-meta{margin-top:5px}
@@ -1233,7 +1233,7 @@ textarea{min-height:86px;resize:vertical}
 .cluster-place-link-v38 .small{margin-top:4px}
 .cluster-actions-v40{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .cluster-actions-v40 button{
-  border:0;border-radius:10px;padding:8px 9px;font-size:10.5px;font-weight:900;
+  border:0;border-radius:10px;padding:8px 9px;font-size:12px;font-weight:700;
   background:#eaf3ff;color:var(--navy)
 }
 .cluster-actions-v40 .primary{background:var(--blue);color:#fff}
@@ -1247,7 +1247,7 @@ textarea{min-height:86px;resize:vertical}
   white-space:nowrap;
   transform:translateY(-2px)
 }
-.map-legend-place-v40{font-weight:850}
+.map-legend-place-v40{font-weight:700}
 
 .plan-drag-handle-v40{
   width:34px;height:34px;flex:0 0 auto;border:1px solid #dce7f4;border-radius:10px;
@@ -1269,11 +1269,11 @@ body.plan-dragging-body-v40{user-select:none}
 }
 
 @media(max-width:520px){
-  .schedule-complete-v40{font-size:9.5px;padding:5px 7px}
+  .schedule-complete-v40{font-size:12px;padding:5px 7px}
   .cluster-place-v40{grid-template-columns:26px minmax(0,1fr);gap:6px}
   .cluster-status-slot-v40{width:26px}
   .plan-drag-handle-v40{width:32px;height:32px}
-  .map-place-label-v40{font-size:10px!important;padding:2px 5px}
+  .map-place-label-v40{font-size:12px!important;padding:2px 5px}
 }
 
 
@@ -1298,7 +1298,7 @@ body.plan-dragging-body-v40{user-select:none}
   height:6px;border-radius:999px;background:#7fb4ef;margin:3px 0
 }
 .plan-drag-copy-v41{
-  font-size:9.5px;font-weight:900;color:#7791b2;margin-top:3px;white-space:nowrap
+  font-size:12px;font-weight:700;color:#7791b2;margin-top:3px;white-space:nowrap
 }
 @media(max-width:520px){
   .plan-drag-handle-v41{width:36px;height:36px}
@@ -1356,9 +1356,9 @@ body.plan-dragging-body-v40{user-select:none}
   border-radius:999px;
   background:#fff;
   border:1px solid #dfeaf6;
-  font-size:10.5px;
+  font-size:12px;
   line-height:1;
-  font-weight:850;
+  font-weight:700;
   color:#6f849e;
   white-space:nowrap
 }
@@ -1447,14 +1447,14 @@ body.plan-dragging-body-v40{user-select:none}
 .cluster-place-title-v42{
   font-size:14px;
   line-height:1.35;
-  font-weight:900;
+  font-weight:700;
   color:var(--ink);
   word-break:keep-all;
   overflow-wrap:anywhere
 }
 .cluster-place-meta-v42{
   margin-top:4px;
-  font-size:11.5px;
+  font-size:12px;
   line-height:1.35;
   color:var(--muted)
 }
@@ -1475,8 +1475,8 @@ body.plan-dragging-body-v40{user-select:none}
   border-radius:11px;
   min-height:36px;
   padding:8px 10px;
-  font-size:10.5px;
-  font-weight:900;
+  font-size:12px;
+  font-weight:700;
   background:#edf4fc;
   color:var(--navy);
   white-space:nowrap
@@ -1517,7 +1517,7 @@ body.plan-dragging-body-v40{user-select:none}
   .cluster-name-v42{font-size:16.5px}
   .cluster-rename-v42{width:30px;height:30px}
   .cluster-stats-v42{gap:5px;margin-top:9px}
-  .cluster-stat-v42{font-size:10px;padding:5px 7px}
+  .cluster-stat-v42{font-size:12px;padding:5px 7px}
   .cluster-places-v42{padding:10px;gap:7px}
   .cluster-place-v42{
     grid-template-columns:32px minmax(0,1fr);
@@ -1527,9 +1527,9 @@ body.plan-dragging-body-v40{user-select:none}
   }
   .cluster-select-slot-v42{width:32px}
   .cluster-place-title-v42{font-size:13.5px}
-  .cluster-place-meta-v42{font-size:11px}
+  .cluster-place-meta-v42{font-size:12px}
   .cluster-footer-v42{padding:0 10px 11px;gap:6px}
-  .cluster-footer-v42 button{min-height:34px;padding:7px 9px;font-size:10px}
+  .cluster-footer-v42 button{min-height:34px;padding:7px 9px;font-size:12px}
 }
 
 
@@ -1549,9 +1549,9 @@ body.plan-dragging-body-v40{user-select:none}
   border-radius:12px;
   background:#f7fbff;
   color:#7187a2;
-  font-size:10.5px;
+  font-size:12px;
   line-height:1.5;
-  font-weight:750
+  font-weight:600
 }
 
 
@@ -1563,9 +1563,9 @@ body.plan-dragging-body-v40{user-select:none}
   border-radius:12px;
   background:#f8fbff;
   color:#7187a2;
-  font-size:10.5px;
+  font-size:12px;
   line-height:1.5;
-  font-weight:750
+  font-weight:600
 }
 .refresh-mini[disabled]{
   opacity:.5;
@@ -1587,10 +1587,10 @@ body.plan-dragging-body-v40{user-select:none}
 }
 .smart-manual-copy-v46{
   min-width:0;
-  font-size:11px;
+  font-size:12px;
   line-height:1.5;
   color:#7187a2;
-  font-weight:750
+  font-weight:600
 }
 .smart-manual-copy-v46 b{
   display:block;
@@ -1605,8 +1605,8 @@ body.plan-dragging-body-v40{user-select:none}
   background:var(--blue);
   color:#fff;
   padding:9px 11px;
-  font-size:10.5px;
-  font-weight:900;
+  font-size:12px;
+  font-weight:700;
   white-space:nowrap
 }
 .smart-manual-btn-v46[disabled]{opacity:.5}
@@ -1616,7 +1616,7 @@ body.plan-dragging-body-v40{user-select:none}
   padding:10px 11px;
   background:#fff4f3;
   color:#9b4a45;
-  font-size:10.5px;
+  font-size:12px;
   line-height:1.45
 }
 @media(max-width:520px){
@@ -1633,13 +1633,13 @@ body.plan-dragging-body-v40{user-select:none}
   border-radius:14px;
   background:#fff8f7;
   color:#8c4b46;
-  font-size:10.5px;
+  font-size:12px;
   line-height:1.5
 }
 .route-error-card-v47 b{
   display:block;
   margin-bottom:4px;
-  font-size:11.5px;
+  font-size:12px;
   color:#7d3e39
 }
 .route-error-actions-v47{
@@ -1652,8 +1652,8 @@ body.plan-dragging-body-v40{user-select:none}
   border:0;
   border-radius:10px;
   padding:8px 10px;
-  font-size:10px;
-  font-weight:900;
+  font-size:12px;
+  font-weight:700;
   background:#edf4fc;
   color:var(--navy)
 }
@@ -1676,8 +1676,8 @@ body.plan-dragging-body-v40{user-select:none}
   border:0;
   border-radius:10px;
   padding:7px 9px;
-  font-size:10px;
-  font-weight:900;
+  font-size:12px;
+  font-weight:700;
   white-space:nowrap;
   background:#edf4fc;
   color:var(--navy)
@@ -1707,7 +1707,7 @@ body.plan-dragging-body-v40{user-select:none}
   .cluster-head-actions-v48 button{
     min-height:32px;
     padding:7px 8px;
-    font-size:9.8px
+    font-size:12px
   }
 }
 
@@ -1746,24 +1746,24 @@ body.plan-dragging-body-v40{user-select:none}
 }
 @media(max-width:380px){
   .sheet .grid2{grid-template-columns:minmax(0,1fr)}
-  .settle-stat .v{font-size:14px}.settle-stat .k{font-size:10px}
+  .settle-stat .v{font-size:14px}.settle-stat .k{font-size:12px}
 }
 </style>
 
 <style>
 .course-days{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:4px 0 8px;scrollbar-width:thin}
-.course-days button{flex:0 0 auto;background:transparent;border:0;border-bottom:3px solid transparent;min-height:54px;padding:8px 15px;color:var(--muted);font-size:14px;font-weight:850;cursor:pointer}
-.course-days button.active{color:#7860d8;border-bottom-color:#7860d8}.course-days small{display:block;margin-top:5px;font-size:10px;font-weight:500}
+.course-days button{flex:0 0 auto;background:transparent;border:0;border-bottom:3px solid transparent;min-height:54px;padding:8px 15px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
+.course-days button.active{color:var(--blue);border-bottom-color:var(--blue)}.course-days small{display:block;margin-top:5px;font-size:12px;font-weight:500}
 .course-day{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:22px}
 .course-map{height:320px;width:100%;background:#f0eff7}.course-map-message{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:24px;box-sizing:border-box;color:var(--muted);font-size:13px}.course-map-message small{max-width:100%;overflow-wrap:anywhere}
-.course-map-caption{padding:8px 14px;font-size:10px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.course-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px 12px;border-top:1px solid #f1eff7}.course-heading>div{min-width:0}.course-heading h3{font-size:20px;line-height:1.4;margin:6px 0 0;overflow-wrap:anywhere}.course-heading button{flex-shrink:0}.course-eyebrow{font-size:11px;color:#7860d8;font-weight:800}
-.course-order-note{padding:0 16px 16px;color:var(--muted);font-size:11px;line-height:1.6}
+.course-map-caption{padding:8px 14px;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.course-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px 12px;border-top:1px solid #f1eff7}.course-heading>div{min-width:0}.course-heading h3{font-size:20px;line-height:1.4;margin:6px 0 0;overflow-wrap:anywhere}.course-heading button{flex-shrink:0}.course-eyebrow{font-size:12px;color:var(--blue);font-weight:700}
+.course-order-note{padding:0 16px 16px;color:var(--muted);font-size:12px;line-height:1.6}
 .course-timeline{padding:4px 12px 20px;background:#fcfbfe}.course-timeline .plan-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;position:relative;margin:0;padding:8px 0 18px}
 .course-timeline .plan-row:before{content:'';position:absolute;left:19px;top:36px;bottom:-12px;border-left:2px dashed #ddd5f0}.course-timeline .plan-row:last-child:before{display:none}
-.course-timeline .time-label{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;position:relative;z-index:1;padding-top:8px;white-space:normal}
-.course-stop-number{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#7860d8;color:#fff;font-size:13px;font-weight:900}
-.course-timeline .plan-card{min-width:0;padding:14px;border:1px solid #eeebf6;box-shadow:none;border-radius:16px}.course-timeline .plan-card h4{font-size:16px;overflow-wrap:anywhere}.course-timeline .itemline,.course-timeline .memo{overflow-wrap:anywhere}.course-timeline .actions{flex-wrap:wrap}.course-timeline .actions>*{min-width:60px;min-height:44px;box-sizing:border-box}.course-distance{display:table;margin-top:14px;padding:5px 8px;border:1px solid #d9cff4;border-radius:6px;color:#7860d8;font-size:11px;background:#faf8ff}
+.course-timeline .time-label{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;position:relative;z-index:1;padding-top:8px;white-space:normal}
+.course-stop-number{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+.course-timeline .plan-card{min-width:0;padding:14px;border:1px solid #eeebf6;box-shadow:none;border-radius:16px}.course-timeline .plan-card h4{font-size:16px;overflow-wrap:anywhere}.course-timeline .itemline,.course-timeline .memo{overflow-wrap:anywhere}.course-timeline .actions{flex-wrap:wrap}.course-timeline .actions>*{min-width:60px;min-height:44px;box-sizing:border-box}.course-distance{display:table;margin-top:14px;padding:5px 8px;border:1px solid #d9cff4;border-radius:6px;color:var(--blue);font-size:12px;background:#faf8ff}
 @media(max-width:600px){.course-map{height:290px;height:clamp(240px,72vw,340px)}.course-heading{padding:18px 14px 12px}.course-timeline{padding-left:8px;padding-right:8px}.course-timeline .plan-card{padding:12px}.course-heading h3{font-size:18px}}
 </style>
 
@@ -1774,16 +1774,16 @@ body.plan-dragging-body-v40{user-select:none}
 .person-settlements{display:grid;gap:10px;margin-top:12px}
 .person-settlement{border:1px solid #e5eaf1;border-radius:13px;background:#fff;overflow:hidden}
 .person-settlement-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 12px 10px}
-.person-settlement-name{font-size:14px!important;font-weight:800;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-.person-settlement-balance{display:grid;gap:4px;text-align:right;font-size:14px!important;font-weight:750;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.person-settlement-name{font-size:14px!important;font-weight:700;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.person-settlement-balance{display:grid;gap:4px;text-align:right;font-size:14px!important;font-weight:600;line-height:1.5;min-width:0;overflow-wrap:anywhere}
 .person-settlement-balance .receive{color:#299768}.person-settlement-balance .owe{color:#d85766}
 .person-settlement-details summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;padding:0 12px;font-size:12px!important;color:#63758d;background:#f8fafc;box-sizing:border-box}
 .person-settlement-details summary::-webkit-details-marker{display:none}
-.person-settlement-count{margin-left:auto;font-size:11px!important;white-space:nowrap;color:#8996a6}
+.person-settlement-count{margin-left:auto;font-size:12px!important;white-space:nowrap;color:#8996a6}
 .person-settlement-details .when-open{display:none}.person-settlement-details[open] .when-open{display:inline}.person-settlement-details[open] .when-closed{display:none}.person-settlement-details[open] .person-settlement-chevron{transform:rotate(180deg)}
 .person-settlement-items{padding:0 12px}.person-settlement-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #edf0f5}
-.person-item-info{min-width:0}.person-item-title{font-size:13px!important;font-weight:750;line-height:1.5;overflow-wrap:anywhere}.person-item-meta{font-size:11px!important;line-height:1.5;color:#8290a2;margin-top:3px;overflow-wrap:anywhere}.person-item-amount{font-size:13px!important;line-height:1.5;font-weight:750;color:var(--navy);margin-top:5px;overflow-wrap:anywhere}
-.person-item-done{border:0;border-radius:9px;padding:8px 10px;min-height:44px;font-size:11px!important;line-height:1.3;font-weight:750;white-space:nowrap;background:#fff3d2;color:#9d7525;cursor:pointer}.person-item-done.is-done{background:#e9f5ed;color:#35875a}.person-item-empty{padding:12px 0;font-size:12px;color:var(--muted)}
+.person-item-info{min-width:0}.person-item-title{font-size:13px!important;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.person-item-meta{font-size:12px!important;line-height:1.5;color:#8290a2;margin-top:3px;overflow-wrap:anywhere}.person-item-amount{font-size:13px!important;line-height:1.5;font-weight:600;color:var(--navy);margin-top:5px;overflow-wrap:anywhere}
+.person-item-done{border:0;border-radius:9px;padding:8px 10px;min-height:44px;font-size:12px!important;line-height:1.3;font-weight:600;white-space:nowrap;background:#fff3d2;color:#9d7525;cursor:pointer}.person-item-done.is-done{background:#e9f5ed;color:#35875a}.person-item-empty{padding:12px 0;font-size:12px;color:var(--muted)}
 @media(max-width:360px){.person-settlement-head{gap:8px}.person-settlement-balance{font-size:13px!important}.person-item-done{padding:8px}.person-settlement-item{gap:7px}}
 </style>
 
@@ -1791,10 +1791,10 @@ body.plan-dragging-body-v40{user-select:none}
 .batch-settlement{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 .batch-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.batch-top h4{font-size:15px;margin:0}.batch-top button{font-size:12px!important;min-height:44px}
 .batch-people{margin:12px 0;border-top:1px solid #edf0f5}.batch-person{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5;font-size:13px;line-height:1.5}.batch-person b{min-width:0;overflow-wrap:anywhere}.batch-person>span{display:grid;text-align:right;min-width:0;overflow-wrap:anywhere;font-size:13px}.batch-person strong{font-size:13px}.batch-person .receive{color:#299768}.batch-person .owe{color:#d85766}
-.batch-filters{display:flex;background:#f0f3f8;border-radius:12px;padding:4px;gap:4px;margin-top:14px}.batch-filters button{flex:1;border:0;background:transparent;min-height:44px;border-radius:9px;font-size:13px;color:#738197;font-weight:750}.batch-filters button.active{background:#fff;color:var(--navy);box-shadow:0 1px 5px #16325a0d}.batch-filters span{font-size:11px;margin-left:3px}
-.batch-select-all{display:flex;gap:9px;align-items:center;min-height:48px;font-size:12px;color:#62738a}.batch-select-all span{margin-left:auto;font-size:11px}.batch-settlement input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:#4b87db;margin:0;cursor:pointer}.batch-check{min-height:44px;width:32px;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;box-sizing:border-box;color:#299768}
-.batch-item{display:flex;align-items:flex-start;gap:8px;border-top:1px solid #edf0f5;padding:14px 0}.batch-item-body{min-width:0;flex:1}.batch-title{font-size:14px!important;line-height:1.5;font-weight:750;overflow-wrap:anywhere}.batch-meta{font-size:11px!important;line-height:1.5;color:#8290a2;margin-top:3px;overflow-wrap:anywhere}.batch-money{font-size:14px!important;font-weight:800;color:var(--navy);margin-top:7px;overflow-wrap:anywhere}.batch-detail{font-size:11px;color:#7c899b;margin-top:6px}.batch-detail summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.batch-detail summary:after{content:'⌄';margin-left:6px}.batch-detail[open] summary:after{content:'⌃'}.batch-detail>div{padding:6px 0;line-height:1.7;overflow-wrap:anywhere}.batch-undo{border:0;border-radius:8px;min-height:44px;padding:8px;background:#f0f3f7;color:#6b7c92;font-size:11px!important;white-space:nowrap}.batch-empty{padding:32px 10px;text-align:center;font-size:13px;color:#8290a2}
-.batch-submit{position:sticky;bottom:0;z-index:5;margin:8px -14px -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fffffffa;border-top:1px solid #e5eaf1;border-radius:0 0 18px 18px;box-shadow:0 -5px 18px #24364c08;backdrop-filter:blur(10px)}.batch-selected-total{font-size:13px;font-weight:750;color:var(--navy);margin-bottom:9px;line-height:1.5;overflow-wrap:anywhere}.batch-submit button{width:100%;min-height:48px;border:0;border-radius:12px;background:#387dda;color:#fff;font-size:14px!important;font-weight:800}.batch-submit button:disabled{background:#e6ebf2;color:#9aa6b6}.batch-submit small{display:block;font-size:10px;color:#8c99aa;margin-top:7px;text-align:center}.batch-note{font-size:11px;line-height:1.6;color:#8b7655;background:#fff8e9;padding:10px;border-radius:8px}
+.batch-filters{display:flex;background:#f0f3f8;border-radius:12px;padding:4px;gap:4px;margin-top:14px}.batch-filters button{flex:1;border:0;background:transparent;min-height:44px;border-radius:9px;font-size:13px;color:#738197;font-weight:600}.batch-filters button.active{background:#fff;color:var(--navy);box-shadow:0 1px 5px #16325a0d}.batch-filters span{font-size:12px;margin-left:3px}
+.batch-select-all{display:flex;gap:9px;align-items:center;min-height:48px;font-size:12px;color:#62738a}.batch-select-all span{margin-left:auto;font-size:12px}.batch-settlement input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:#4b87db;margin:0;cursor:pointer}.batch-check{min-height:44px;width:32px;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;box-sizing:border-box;color:#299768}
+.batch-item{display:flex;align-items:flex-start;gap:8px;border-top:1px solid #edf0f5;padding:14px 0}.batch-item-body{min-width:0;flex:1}.batch-title{font-size:14px!important;line-height:1.5;font-weight:600;overflow-wrap:anywhere}.batch-meta{font-size:12px!important;line-height:1.5;color:#8290a2;margin-top:3px;overflow-wrap:anywhere}.batch-money{font-size:14px!important;font-weight:700;color:var(--navy);margin-top:7px;overflow-wrap:anywhere}.batch-detail{font-size:12px;color:#7c899b;margin-top:6px}.batch-detail summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.batch-detail summary:after{content:'⌄';margin-left:6px}.batch-detail[open] summary:after{content:'⌃'}.batch-detail>div{padding:6px 0;line-height:1.7;overflow-wrap:anywhere}.batch-undo{border:0;border-radius:8px;min-height:44px;padding:8px;background:#f0f3f7;color:#6b7c92;font-size:12px!important;white-space:nowrap}.batch-empty{padding:32px 10px;text-align:center;font-size:13px;color:#8290a2}
+.batch-submit{position:sticky;bottom:0;z-index:5;margin:8px -14px -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fffffffa;border-top:1px solid #e5eaf1;border-radius:0 0 18px 18px;box-shadow:0 -5px 18px #24364c08;backdrop-filter:blur(10px)}.batch-selected-total{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:9px;line-height:1.5;overflow-wrap:anywhere}.batch-submit button{width:100%;min-height:48px;border:0;border-radius:12px;background:#387dda;color:#fff;font-size:14px!important;font-weight:700}.batch-submit button:disabled{background:#e6ebf2;color:#9aa6b6}.batch-submit small{display:block;font-size:12px;color:#8c99aa;margin-top:7px;text-align:center}.batch-note{font-size:12px;line-height:1.6;color:#8b7655;background:#fff8e9;padding:10px;border-radius:8px}
 </style>
 
 <style>
@@ -1802,29 +1802,29 @@ body.plan-dragging-body-v40{user-select:none}
 .course-day .course-timeline{border:0;margin:0;padding:4px 14px 18px;background:#fafbfe;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 .course-day .course-timeline .plan-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0 0 18px;min-width:0}
 .course-day .course-timeline .plan-row:before,.course-day .course-timeline .plan-card:before{content:none;display:none}
-.course-day .course-timeline .time-label{position:static;inset:auto;width:auto;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:12px 0 0;margin:0;text-align:left;white-space:nowrap;font-size:12px!important;line-height:1.4;font-weight:750}
+.course-day .course-timeline .time-label{position:static;inset:auto;width:auto;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:12px 0 0;margin:0;text-align:left;white-space:nowrap;font-size:12px!important;line-height:1.4;font-weight:600}
 .course-day .course-stop-number{width:25px;height:25px;flex:0 0 25px;font-size:12px}
 .course-day .course-timeline .plan-card{width:auto;min-width:0;margin:0;padding:14px;border:1px solid #e6eaf2;border-radius:14px;background:#fff;box-shadow:none;box-sizing:border-box}
 .course-day .plan-card-top-v38{gap:8px;align-items:flex-start}.course-day .plan-card-main-v38{min-width:0}
 .course-day .course-timeline .plan-card h4{font-size:15px!important;line-height:1.45;letter-spacing:-.02em;margin:8px 0 0!important;overflow-wrap:anywhere}
-.course-day .course-timeline .badge{font-size:11px;padding:4px 8px;line-height:1.4}
+.course-day .course-timeline .badge{font-size:12px;padding:4px 8px;line-height:1.4}
 .course-day .course-timeline .itemline{font-size:12px;line-height:1.6;margin-top:7px;overflow-wrap:anywhere;word-break:normal}
 .course-day .plan-drag-handle-v41,.course-day .plan-drag-handle-v40{width:40px;height:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;box-sizing:border-box;flex-shrink:0}
 .course-day .plan-drag-copy-v41{display:none}
 .course-day .course-timeline .hours{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.65}
-.course-day .course-timeline .hours b{font-size:11px}.course-day .course-timeline .memo{font-size:12px;line-height:1.6}
+.course-day .course-timeline .hours b{font-size:12px}.course-day .course-timeline .memo{font-size:12px;line-height:1.6}
 .course-day .course-timeline .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .course-day .course-timeline .actions a,.course-day .course-timeline .actions button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;margin:0;padding:8px 4px;font-size:12px!important;line-height:1.3;white-space:nowrap;border-radius:9px;box-sizing:border-box}
-@media(max-width:380px){.course-day .course-timeline{padding:4px 10px 14px}.course-day .course-timeline .plan-card{padding:12px}.course-day .course-timeline .plan-card h4{font-size:14px!important}.course-day .course-timeline .actions a,.course-day .course-timeline .actions button{font-size:11px!important}}
+@media(max-width:380px){.course-day .course-timeline{padding:4px 10px 14px}.course-day .course-timeline .plan-card{padding:12px}.course-day .course-timeline .plan-card h4{font-size:14px!important}.course-day .course-timeline .actions a,.course-day .course-timeline .actions button{font-size:12px!important}}
 </style>
 
 <style>
 /* Compact reservation status and note. Scope avoids affecting other forms/cards. */
 .course-day .plan-card-top-v38 .row.wrap{align-items:center;gap:6px!important}
-.reservation-toggle-v52{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;max-width:100%;padding:5px 9px;font-size:11px!important;line-height:1.3;font-weight:750;cursor:pointer;white-space:normal;vertical-align:middle;touch-action:manipulation}
-.reservation-toggle-v52 .reservation-action-v52{font-size:10px;font-weight:700;border-left:1px solid currentColor;padding-left:7px;white-space:nowrap}
+.reservation-toggle-v52{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;max-width:100%;padding:5px 9px;font-size:12px!important;line-height:1.3;font-weight:600;cursor:pointer;white-space:normal;vertical-align:middle;touch-action:manipulation}
+.reservation-toggle-v52 .reservation-action-v52{font-size:12px;font-weight:700;border-left:1px solid currentColor;padding-left:7px;white-space:nowrap}
 .reservation-note-v52{display:grid;gap:5px;margin-top:12px;padding:10px 12px;border:1px solid #e8edf4;border-radius:10px;background:#fafcff;min-width:0}
-.reservation-note-v52>span{font-size:10px;color:#8292a8;font-weight:750}.reservation-note-v52>div{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.reservation-note-v52>span{font-size:12px;color:#8292a8;font-weight:600}.reservation-note-v52>div{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .reservation-fields-v52{display:block;padding:12px!important;min-width:0}.reservation-fields-v52[style*="display:none"]{display:none!important}
 .reservation-fields-v52 .v38-checkline{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;line-height:1.4;margin:0 0 8px}
 .reservation-fields-v52 .v38-checkline input{flex:0 0 18px;width:18px;height:18px;min-width:18px;margin:0}
@@ -1835,18 +1835,287 @@ body.plan-dragging-body-v40{user-select:none}
 @media(max-width:600px){.course-day .course-timeline .plan-card-main-v38 .row.wrap{padding-right:0}.course-heading h3{line-height:1.4}.course-day .plan-card-top-v38{gap:6px}.course-day .plan-card-main-v38{flex:1;min-width:0}.reservation-toggle-v52{min-height:40px}}
 </style>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* ===== v54 서비스 디자인: 티켓 카드, 공통 색·글자 체계, 겹침 수정 ===== */
+:root{
+  --bg:#f4f6fa;--card:#fff;--ink:#17233c;--navy:#17233c;--muted:#5f6e85;--line:#e3e8f1;
+  --blue:#2f5bea;--blue2:#2f5bea;--blue3:#e6ecfe;--blue4:#f2f5ff;--coral:#d9501f;--coralbg:#ffeee6;
+  --shadow:none;--r:18px;--top:60px;
+}
+html,body{background:var(--bg)}
+html,body,button,input,select,textarea{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{word-break:keep-all;-webkit-font-smoothing:antialiased}
+:where(button,a,summary,input,select,textarea):focus-visible{outline:3px solid #a9bcf8;outline-offset:2px}
+body:has(.sheetback.open),body:has(.backup-back.show),body:has(.cloud-back.show),body:has(.mapback.show){overflow:hidden}
+.app{max-width:960px;padding:0 max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+/* 상단 바 */
+.topbar{height:var(--top);padding:0;background:#fff;backdrop-filter:none;box-shadow:0 0 0 100vmax #fff,0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.brand svg{width:26px;height:26px;display:block}
+.header-actions{gap:4px}
+#backupBtn{display:none}
+.cloud-top-btn{width:auto;min-width:44px;height:44px;padding:0 10px;gap:6px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;box-shadow:none;color:var(--ink);font-size:14px;font-weight:600;border-radius:10px;position:relative}
+.cloud-status-dot{position:static;flex:none}
+.iconbtn.settings-large{width:44px!important;height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--ink);border-radius:10px!important}
+.cloud-top-btn:hover,.iconbtn.settings-large:hover{background:#eef1f7!important}
+
+/* 공통 요소 */
+.section-card,.card,.item{border:1px solid var(--line);box-shadow:none;border-radius:16px;background:#fff}
+.section-card{padding:20px;margin-bottom:16px}
+.section-title{align-items:center;margin:24px 0 12px}
+.section-title h3,.section-head h3,.home-section-title h3,.home-travel-title{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
+.section-head,.home-section-title{align-items:center}
+.primary,.secondary,.ghost,.danger{border-radius:12px;min-height:48px;font-weight:700;box-shadow:none}
+.primary:hover{background:#244bcb}
+.ghost{background:#eef1f7}
+.addmini,.mini-btn{background:var(--blue3);color:#2246bd;border-radius:10px;min-height:40px;padding:8px 14px;font-size:14px;font-weight:700}
+.line-btn,.ghost-mini,.home-travel-link{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:8px 12px;font-size:13px;font-weight:600}
+.home-section-title .mini-btn,.home-travel-link{background:transparent;border:0;color:var(--blue);padding:8px 4px;font-size:14px}
+.home-collapse-btn{border:0;box-shadow:none;background:#eef1f7}
+.api-note,.info-note{background:var(--blue4);border:0;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
+.login-note{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.login-note button{flex:none;border:0;background:#fff;color:var(--blue);border-radius:10px;min-height:40px;padding:8px 14px;font-size:14px;font-weight:700}
+.empty,.empty-note2{border:1px dashed #cbd4e3;background:transparent;border-radius:16px;padding:32px 16px;font-size:14px;line-height:1.65;color:var(--muted);text-align:center}
+.memo,.hours,.reservation-note-v52{background:#f6f8fb!important;border:0!important;border-radius:10px;font-size:13px!important;color:#42506a}
+.toast{z-index:300;background:var(--ink);font-weight:600;font-size:14px;border-radius:12px;padding:12px 18px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 32px);width:max-content;pointer-events:none}
+
+/* 입력과 선택창: 글자가 잘리지 않도록 높이를 고정하지 않는다 */
+label{font-weight:600;font-size:14px;margin-bottom:8px}
+.field{margin-bottom:18px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid #cfd7e5;border-radius:12px;min-height:50px;line-height:1.4;font-size:16px}
+input::placeholder,textarea::placeholder{color:#8592a8}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #dfe6fd}
+select,.exp-setting select,.flight-time-fields select{appearance:none;-webkit-appearance:none;height:auto!important;min-height:50px;padding:12px 38px 12px 14px;line-height:1.5;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235f6e85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;font-weight:500}
+.flight-time-fields{grid-template-columns:minmax(84px,1fr) minmax(0,1fr) 8px minmax(0,1fr)!important;gap:8px}
+.flight-time-fields select{padding:12px 28px 12px 12px;background-position:right 8px center;border-radius:12px}
+input[type=checkbox]{accent-color:var(--blue)}
+.time-ui{border:1px solid #cfd7e5;border-radius:12px}
+.ampm{background:#eef1f7;border-radius:10px;padding:4px;gap:4px}
+.ampm button{background:transparent;border-radius:8px;min-height:40px;font-weight:600}
+.ampm button.active{background:#fff;color:var(--blue);box-shadow:0 1px 3px #17233c24}
+.member-details{border-radius:12px!important;border-color:#cfd7e5!important}
+.member-summary{font-weight:500!important;min-height:50px;display:flex;align-items:center}
+.member-option{min-height:44px;margin:0}
+.member-option input{width:20px;height:20px;flex:none}
+
+/* 시트: 하단 버튼이 항상 바닥에 붙고 뒤 내용이 비치지 않는다 */
+.sheetback{background:#0d172c80}
+.sheet,.sheetback .sheet{position:relative;background:#fff;border-radius:22px 22px 0 0;padding:12px 20px 0;max-height:92dvh;overscroll-behavior:contain}
+.sheet:not(:has(.form-actions)){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.handle{background:#d5dce8;margin:0 auto 18px}
+.sheet h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 44px 22px 0;line-height:1.35}
+.sheet-close{position:absolute;top:22px;right:12px;width:44px;height:44px;border:0;background:transparent;border-radius:10px;color:var(--muted);display:grid;place-items:center;z-index:3}
+.sheet-close:hover{background:#eef1f7}
+.sheet .form-actions{position:sticky;bottom:0;z-index:4;margin:24px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);flex-wrap:nowrap;gap:8px}
+.sheet .form-actions .ghost{flex:0 1 auto;min-width:88px}
+.sheet .form-actions .primary{flex:1 1 0;min-width:0}
+.trip-edit-note,.inline-note{font-size:13px;line-height:1.6}
+.text-danger{display:block;border:0;background:transparent;color:var(--danger);font-size:14px;font-weight:600;padding:12px 0;margin-top:8px;min-height:44px}
+.candidate{min-height:56px}
+.setting-list{border-top:1px solid var(--line)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:68px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--ink)}
+.setting-row b{display:block;font-size:16px;font-weight:600}.setting-row small{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:3px}
+.setting-row>span:last-child{flex:none;font-size:14px;color:var(--blue);font-weight:600}
+.backup-close,.cloud-close{width:44px!important;height:44px!important;min-height:44px;border-radius:10px!important;background:transparent!important;flex:none}
+
+/* 티켓 */
+.ticket{position:relative;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px #17233c14,0 10px 28px -14px #17233c38}
+button.ticket{display:block;width:100%;border:0;padding:0;text-align:left;color:var(--ink)}
+button.ticket:hover .ticket-go{color:var(--blue)}
+.ticket-scene{position:relative;height:148px;overflow:hidden;background:#bcd7ff}
+.ticket-scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dday{position:absolute;left:16px;top:16px;background:#fff;color:var(--coral);font-size:14px;font-weight:700;border-radius:8px;padding:6px 10px;line-height:1.2}
+.dday.past{color:var(--muted)}
+.ticket-main{padding:18px 20px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ticket-main>div{min-width:0}
+.ticket h2,.ticket h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.3;overflow-wrap:anywhere}
+.ticket-place{font-size:14px;color:var(--muted);margin-top:4px}
+.ticket-stub{position:relative;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:12px;margin:0 20px;padding:16px 0 18px;border-top:2px dashed #d5dce8}
+.ticket-stub:before,.ticket-stub:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px #17233c14}
+.ticket-stub:before{left:-29px}.ticket-stub:after{right:-29px}
+.ticket-stub span{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.ticket-stub b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.ticket-go{color:#8592a8;flex:none;margin-top:3px}
+.trip-grid{display:grid;gap:16px}
+.list-head{padding:28px 0 20px}
+.list-head h1{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.3;margin:0}
+.list-head p{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.list-title{font-size:18px;font-weight:700;margin:32px 0 12px;letter-spacing:-.02em}
+.list-rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list-row{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}
+.list-row:first-child{border-top:0}.list-row:hover{background:#f8f9fc}
+.list-thumb{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;background:var(--blue3);color:var(--blue);display:grid;place-items:center}
+.list-thumb>svg{width:24px;height:24px}.list-thumb.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.list-row>div{flex:1;min-width:0}.list-row>div.list-thumb{flex:none}
+.list-row b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.list-row small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.first-trip{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.first-trip .ticket-scene{height:200px}.first-trip>div:last-child{padding:22px 20px 24px}.first-trip b{font-size:18px}.first-trip p{margin:8px 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.fab{left:auto;right:max(16px,calc(50vw - 464px));transform:none;width:auto;bottom:calc(20px + env(safe-area-inset-bottom))}
+.fab:empty{display:none}
+.fab .primary{width:auto;padding:0 22px;min-height:52px;border-radius:999px;box-shadow:0 8px 22px -6px #2f5bea99}
+
+/* 여행 안쪽 */
+.trip-page-nav{padding:8px 0 4px}
+.trip-page-back{min-height:44px;font-size:14px!important;font-weight:600!important;color:var(--muted)!important;padding:0!important}
+.trip-edit-icon{width:44px;height:44px;border:0;background:#eef1f7;border-radius:12px;box-shadow:none;flex:none}
+.ticket.compact{display:flex;align-items:center;border-radius:16px;box-shadow:none;border:1px solid var(--line)}
+.ticket.compact .ticket-scene{width:76px;align-self:stretch;height:auto;min-height:76px;flex:none}
+.ticket.compact .ticket-main{flex:1;min-width:0;padding:12px 12px 12px 14px;align-items:center}
+.ticket.compact h2{font-size:17px}.ticket.compact .ticket-place{font-size:13px}
+.tab-grid,.app .tab-grid{position:sticky;top:var(--top);z-index:30;display:flex!important;justify-content:space-between;gap:0!important;margin:8px 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--bg)!important;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--line)}
+.tab-grid::-webkit-scrollbar,.course-days::-webkit-scrollbar,.filter-chips::-webkit-scrollbar,.filter-row::-webkit-scrollbar{display:none}
+.tab-grid .tab,.tab-grid .tab.active{flex:1 0 auto;min-width:0;min-height:50px;padding:0 7px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:14px!important;font-weight:500;color:var(--muted)!important;white-space:nowrap}
+.tab-grid .tab.active{color:var(--blue)!important;font-weight:700;box-shadow:inset 0 -3px 0 var(--blue)!important}
+.home-grid2{gap:16px}.home-grid2>.section-card{margin:0}.home-travel-stack{display:grid;gap:16px}.home-travel-card{margin:0;padding:20px}
+.home-grid2>:nth-child(3){order:-1}
+.home-flight-item,.home-hotel-item{border:0!important;background:#f6f8fb!important;border-radius:12px;padding:16px}
+.home-flight-place,.home-hotel-name{font-weight:700}
+.home-flight-date{background:transparent;color:var(--muted);padding:0;font-weight:500}
+.home-flight-arrow svg{background:#f6f8fb}
+.summary-box{border:0;background:#f6f8fb;border-radius:12px}
+.checklist-row .txt{font-size:15px;font-weight:500}
+.transport-row{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:none}
+.transport-tab-card{background:transparent;border:0;padding:0}
+.flight-pass{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:14px 0 2px}
+.flight-pass b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}.flight-pass span{font-size:14px;color:var(--muted)}
+.flight-pass>:last-child{text-align:right}.flight-pass svg{width:26px;height:26px;color:var(--blue)}
+.row-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;color:var(--muted)}.row-head b{color:var(--ink);font-size:16px;font-weight:600}
+.row-actions{display:flex;gap:4px;margin:14px -8px -8px;border-top:1px solid var(--line);padding-top:6px}
+.row-actions>*{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:600;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;padding:0 6px}
+.row-actions>*:hover{background:#f2f5fa}.row-actions .main{color:var(--blue)}.row-actions .del{color:var(--muted)}
+
+/* 일정 */
+.course-days{position:relative;gap:8px;padding:0 0 4px;margin-bottom:16px;scrollbar-width:none}
+.course-days button{border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 14px;min-height:56px;font-size:14px;font-weight:600;color:var(--ink)}
+.course-days button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.course-days small{margin-top:3px;color:var(--muted);font-weight:500}.course-days .active small{color:#e2e9ff}
+.course-day{border-radius:16px;overflow:clip}
+.course-map{background:#e8eef9}
+.course-map.is-empty{height:auto}.course-map.is-empty .course-map-message{height:auto;padding:22px 20px;font-size:14px;line-height:1.6}
+.course-map-col:has(.is-empty) .course-map-caption{display:none}
+.course-heading{border-top:0;padding:20px 20px 8px}.course-eyebrow{color:var(--muted);font-size:13px;font-weight:500}.course-order-note{padding:0 20px 12px;font-size:13px}
+.course-day .course-timeline{background:#fff;padding:0 20px 20px}
+.course-day .course-timeline .plan-card{border-color:var(--line)}
+.course-day .course-timeline .plan-card h4{font-size:17px!important;font-weight:700}
+.course-day .course-timeline .time-label{font-size:14px!important;font-weight:600;color:var(--ink)}
+.course-day .course-timeline .actions{margin:12px -6px -8px;padding-top:6px;border-top:1px solid var(--line)}
+.course-day .course-timeline .actions a,.course-day .course-timeline .actions button{background:transparent;font-size:14px!important;font-weight:600;color:var(--ink)}
+.course-day .course-timeline .actions button:last-child{color:var(--muted)}
+.course-day .plan-drag-handle-v41{border:0;background:transparent;color:#8592a8}
+.course-day>.card.empty{margin:0 20px 20px}
+.badge{font-weight:600}
+
+/* 가고 싶은 곳 */
+.cat-식당{background:#ffeee0;color:#a34a0b}.cat-카페{background:#f5ece4;color:#7a4a26}.cat-쇼핑{background:#ffe8ef;color:#ad2d58}.cat-관광지{background:#e6ecfe;color:#2246bd}.cat-전시문화{background:#efe9fd;color:#6139b5}.cat-이동{background:#e3f3f1;color:#136a60}.cat-기타{background:#edf0f5;color:#4b5a72}
+.cat-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.cat-icon svg{width:22px;height:22px}
+.pool-grid{display:grid;gap:12px}
+.pool-grid .pool-card{margin:0;padding:16px;background:#fff}
+.pool-head{display:flex;gap:12px;align-items:flex-start}.pool-head>div:last-child{min-width:0}
+.pool-card .pool-title{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.pool-card .pool-meta{font-size:13px;margin-top:2px}
+.pool-status-row-v38:empty{display:none}
+.pool-summary{font-size:14px}
+.view-tabs,.mode-toggle,.exp-subtabs,.batch-filters,.submode-row{display:flex;background:#e8ecf4;border:0;border-radius:12px;padding:4px;gap:4px;flex-wrap:nowrap}
+.view-tab,.mode-btn,.exp-subtab,.submode-btn,.view-tab.active,.mode-btn.active,.exp-subtab.active,.submode-btn.active{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;box-shadow:none;font-size:14px;font-weight:600;color:var(--muted);padding:6px 8px}
+.view-tab.active,.mode-btn.active,.exp-subtab.active,.submode-btn.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px #17233c24}
+.filter-chips,.filter-row{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;scrollbar-width:none;padding-bottom:2px}
+.filter-chip{flex:none;min-height:40px;font-size:14px;font-weight:500;color:var(--ink);padding:8px 14px}.filter-chip.active{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.pool-select-bar-v38{top:calc(var(--top) + 58px)!important;background:#fff}
+.pool-select-bar-v38 button{font-size:14px;min-height:40px}
+.cluster-grid{display:grid;gap:16px;align-items:start}.cluster-grid .cluster-v42{margin:0;box-shadow:none;border-color:var(--line);border-radius:16px}
+.cluster-head-v42{background:#fff!important}
+.cluster-name-v42{font-size:17px;font-weight:700}
+.cluster-rename-v42{width:44px!important;height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.cluster-head-actions-v48{display:flex;flex-wrap:wrap}
+.cluster-head-actions-v48 button{min-height:40px!important;font-size:13px!important;padding:8px 12px!important;font-weight:600!important}
+.cluster-place-title-v42{font-size:15px!important;font-weight:600}
+.refresh-mini{font-size:13px;white-space:nowrap}
+
+/* 정산 */
+.expense-settings-strip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.exp-total-area{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px}
+.exp-total-krw{font-weight:700!important;letter-spacing:-.03em}
+.exp-list-merchant{font-size:16px;font-weight:600}.exp-money-val{font-weight:600}
+.exp-money-pair{border:0;background:#f6f8fb;border-radius:12px}
+.exp-flat-list,.batch-settlement{border-radius:16px}
+.batch-submit button{background:var(--blue)}
+
+/* 모달 */
+.cloud-auth-hero{background:var(--blue4)!important;border:0!important}
+.cloud-auth-icon{box-shadow:none!important}
+
+@media(max-width:600px){
+  .sheet .grid2{gap:12px}
+  .exp-money-pair{margin-top:4px}
+  .login-note{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:374px){.tab-grid .tab,.tab-grid .tab.active{padding:0 9px!important;flex:0 0 auto}.ticket-stub{grid-template-columns:1.5fr 1fr}.ticket-stub>:nth-child(3){display:none}}
+@media(min-width:760px){
+  .app{padding-left:24px;padding-right:24px}
+  .sheetback{align-items:center;padding:24px}
+  .sheetback .sheet{max-width:560px;border-radius:20px;max-height:calc(100dvh - 48px);padding-top:28px}
+  .handle{display:none}.sheet-close{top:20px}
+  .list-head{padding:44px 0 26px}.list-head h1{font-size:34px}
+  .trip-grid,.pool-grid,.cluster-grid,.transport-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .trip-grid>:only-child{grid-column:1/-1}.trip-grid>:only-child .ticket-scene{height:220px}
+  .tab-grid{justify-content:flex-start!important}.tab-grid .tab,.tab-grid .tab.active{flex:0 0 auto;padding:0 18px!important;font-size:15px!important}
+  .ticket:not(.compact).trip-hero .ticket-scene{height:180px}
+  .home-grid2{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-items:start}
+  .home-grid2>:nth-child(1),.home-grid2>:nth-child(3),.home-grid2>:nth-child(4){grid-column:1}
+  .home-grid2>:nth-child(2){grid-column:2;grid-row:1/span 3}
+  .course-day:has(.course-timeline){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  .course-day>*{grid-column:2}.course-day>.course-map-col{grid-column:1;grid-row:1/span 3;border-right:1px solid var(--line)}
+  .course-map-col>.course-map:not(.is-empty){height:460px}
+  .course-day:has(.course-timeline) .course-map-col:not(:has(.is-empty)){position:sticky;top:calc(var(--top) + 50px);align-self:start}
+  .expense-settings-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* 세부 보정 */
+.section-head .actions{margin:0}
+.section-head .actions button.mini-btn{background:var(--blue3);color:#2246bd;font-size:14px;font-weight:700;min-height:40px;padding:8px 14px;flex:0 0 auto;min-width:0}
+.section-head .actions button.line-btn{background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;flex:0 0 auto;min-width:0}
+.api-note.login-note{background:var(--blue3);flex-direction:row;align-items:center}
+.ticket.compact .ticket-scene circle{display:none}
+.item:not(.pool-card)>.actions{border-top:1px solid var(--line);margin:12px 0 -8px;padding-top:6px}
+.item:not(.pool-card)>.actions a{background:transparent;color:var(--blue);font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center;justify-content:center}
+.triphead .back{min-height:44px;font-size:14px;font-weight:600;color:var(--muted);padding:0}.triptitle{font-size:26px;font-weight:700}
+.triphead .muted{font-size:15px;line-height:1.6;margin-bottom:16px}
+.rate-manager-row{align-items:start!important}.rate-manager-row label{margin-bottom:8px!important}.rate-manager-row>button{margin-top:28px;min-height:50px}
+.map-view-btn{background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600}
+.exp-setting-btn{font-size:14px!important;font-weight:600!important}
+.exp-list-toolbar>button,.exp-list-toolbar .primary{font-size:14px!important}
+@media(min-width:760px){
+  .fab{position:absolute;top:calc(var(--top) + 48px);bottom:auto}
+  .trip-grid>:only-child,.trip-hero:not(.compact){display:grid!important;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto}
+  .trip-grid>:only-child .ticket-scene,.ticket:not(.compact).trip-hero .ticket-scene{grid-row:1/3;height:auto;min-height:210px}
+  .trip-grid>:only-child .ticket-main,.trip-hero:not(.compact) .ticket-main{padding:28px 24px 16px}
+  .trip-grid>:only-child .ticket-stub:before,.trip-hero:not(.compact) .ticket-stub:before{display:none}
+  .course-day:has(.course-map.is-empty){display:block}
+  .course-day:has(.course-map.is-empty) .course-map-col{border:0}
+  .expense-settings-strip .exp-setting{grid-column:1/-1!important}
+}
+.group-head{flex-wrap:wrap;gap:8px}.group-pill{white-space:nowrap}.group-title-wrap{flex:0 0 auto}
+.group-head .inline-actions{margin-left:auto;flex-wrap:nowrap}
+.checklist-row{align-items:center}.checklist-row input[type=checkbox]{flex:none;margin:0}
+.checklist-row label.txt{margin:0;padding:6px 0;cursor:pointer;min-width:0}
+.checklist-row .inline-actions{flex:none;flex-wrap:nowrap;gap:0}
+.checklist-row .ghost-mini{border:0;background:transparent;color:var(--muted);padding:8px;min-height:40px}
+.batch-submit:has(button:disabled){position:static;box-shadow:none}
+@media(max-width:374px){.tab-grid .tab,.tab-grid .tab.active{flex:1 0 auto;padding:0 5px!important;font-size:13.5px!important}}
+</style>
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand" id="brandBtn">Trip Pocket</div><div class="header-actions">
+<header class="topbar"><div class="brand" id="brandBtn"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8.500A3.500 3.500 0 0 1 6.500 5h15A3.500 3.500 0 0 1 25 8.500V16a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9V8.500Z" fill="#2f5bea"/><path d="m8 14.500 12-5.500-3.700 10-2.300-4-6-.5Z" fill="#fff"/></svg>Trip Pocket</div><div class="header-actions">
 <button class="cloud-top-btn" id="cloudBtn" type="button" aria-label="공유 저장소" title="공유 저장소">
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.4 18.2h9.1a4.1 4.1 0 0 0 .6-8.16A5.7 5.7 0 0 0 6.38 8.5 4.86 4.86 0 0 0 7.4 18.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span class="cloud-status-dot" id="cloudStatusDot"></span></button>
+<span id="cloudBtnLabel">로그인</span><span class="cloud-status-dot" id="cloudStatusDot"></span></button>
 <button class="backup-top-btn" id="backupBtn" type="button">데이터 백업</button><button class="iconbtn settings-large" id="settingsBtn" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.7 7.7 0 0 0 .1-1.5 7.7 7.7 0 0 0-.1-1.5l2-1.5-2-3.4-2.5 1a8.4 8.4 0 0 0-2.6-1.5L14 2.5h-4L9.7 5A8.4 8.4 0 0 0 7 6.6l-2.5-1-2 3.4 2 1.5A7.7 7.7 0 0 0 4.4 12c0 .5 0 1 .1 1.5l-2 1.5 2 3.4 2.5-1a8.4 8.4 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a8.4 8.4 0 0 0 2.6-1.5l2.5 1 2-3.4-2.1-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div></header>
 <main id="view"></main>
 </div>
 <div class="fab" id="fab"></div>
-<div class="sheetback" id="sheetBack"><div class="sheet"><div class="handle"></div><div id="sheetContent"></div></div></div>
+<div class="sheetback" id="sheetBack"><div class="sheet"><div class="handle"></div><button type="button" class="sheet-close" onclick="closeSheet()" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="sheetContent"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <div class="backup-back" id="backupBack">
@@ -1855,12 +2124,12 @@ body.plan-dragging-body-v40{user-select:none}
       <div class="backup-modal-title">데이터 백업</div>
       <button class="backup-close" id="backupCloseBtn">×</button>
     </div>
-    <div class="backup-modal-desc">여행 데이터와 스마트 그룹 계산 결과를 JSON으로 내보내거나 가져올 수 있어요. Google API 키는 포함되지 않습니다.</div>
+    <div class="backup-modal-desc">여행 데이터를 파일로 저장해두거나, 저장한 파일을 다시 불러올 수 있어요.</div>
     <div class="backup-modal-actions">
       <button class="backup-action" id="backupExportBtn">내보내기</button>
       <button class="backup-action secondary" id="backupImportBtn">가져오기</button>
     </div>
-    <div class="backup-foot">같은 여행 ID는 가져온 내용으로 업데이트하고, 없는 여행은 새로 추가합니다.</div>
+    <div class="backup-foot">이미 있는 여행은 파일 내용으로 바뀌고, 없는 여행은 새로 추가돼요.</div>
   </div>
 </div>
 
@@ -1871,7 +2140,7 @@ body.plan-dragging-body-v40{user-select:none}
     <div class="cloud-modal-head">
       <div>
         <div class="cloud-modal-title">공유 저장소</div>
-        <div class="cloud-modal-sub" id="cloudModalSub">Supabase에 로그인하면 여행을 함께 사용할 수 있어요.</div>
+        <div class="cloud-modal-sub" id="cloudModalSub">클라우드에 로그인하면 여행을 함께 사용할 수 있어요.</div>
       </div>
       <button class="backup-close" id="cloudCloseBtn" type="button">×</button>
     </div>
@@ -1945,7 +2214,8 @@ function buildDistanceGroupsBootstrap(t){
   const lookup=new Map();t.distanceClusters.forEach(c=>c.memberIds.forEach(id=>lookup.set(id,c.id)));t.pool.forEach(p=>p.distanceClusterId=lookup.get(p.id)||null);
 }
 function distanceKmBootstrap(a,b,c,d){const r=x=>x*Math.PI/180,R=6371,dp=r(c-a),dl=r(d-b),q=Math.sin(dp/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
-function openSheet(html){$('#sheetContent').innerHTML=html;$('#sheetBack').classList.add('open')}
+function tp54GroupName(name,i){const m=/^GROUP (\d+)$/.exec(name||'');return m||!name?`${m?m[1]:i+1}번 동네`:esc(name)}
+function openSheet(html){$('#sheetContent').innerHTML=html;$('#sheetBack').classList.add('open');$('.sheet').scrollTop=0}
 function closeSheet(){$('#sheetBack').classList.remove('open');pendingPlaceDraft=null;editingPlanId=null;editingPoolId=null}
 $('#sheetBack').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSheet()});
 $('#brandBtn').onclick=()=>{currentTripId=null;archiveMode=false;render()};
@@ -2011,7 +2281,7 @@ function renderPool(){
   }else{
     body=renderPoolCards(t.pool.slice().sort((a,b)=>(a.createdAt??0)-(b.createdAt??0)));
   }
-  return `${!getApiKey()?`<div class="api-note"><b>Google Places 자동 검색이 아직 연결되지 않았습니다.</b><br>상단 구름 아이콘에서 로그인하면 공용 Google Maps가 자동 연결됩니다.</div>`:''}<div class="section-title"><h3>가고 싶은 곳</h3><button class="addmini" onclick="openPoolForm()">＋ 장소 추가</button></div><div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>좌표 ${hasCoords}곳 확보</span></div>${viewTabs}${t.pool.length===0?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
+  return `${!getApiKey()?`<div class="api-note login-note"><span>로그인하면 장소 검색과 지도를 쓸 수 있어요.</span><button type="button" onclick="tpOpenCloudModal()">로그인</button></div>`:''}<div class="section-title"><h3>가고 싶은 곳</h3><button class="addmini" onclick="openPoolForm()">＋ 장소 추가</button></div><div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>좌표 ${hasCoords}곳 확보</span></div>${viewTabs}${t.pool.length===0?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
 }
 function setPoolView(v){poolView=v;renderTab();if(v==='group'&&groupViewMode==='smart')ensureSmartGroups(trip(),false,true)}
 function setPoolCategory(c){poolCategory=c;renderTab()}
@@ -2057,7 +2327,7 @@ function renderClusters(clusters,mode){
   return clusters.map((cl,idx)=>{
     const places=t.pool.filter(p=>p[idField]===cl.id);
     const subtitle=mode==='smart'?`${places.length}곳`:`${places.length}곳 · 직선거리 기준`;
-    return `<section class="cluster" data-cluster="${cl.id}" data-mode="${mode}"><div class="cluster-head"><div><div class="cluster-name">${esc(cl.name||`GROUP ${idx+1}`)}</div><div class="cluster-sub">${subtitle}</div></div><button class="addmini" onclick="renameCluster('${cl.id}','${mode}')">이름</button></div>${places.map(p=>`<div class="cluster-place" draggable="true" data-pool="${p.id}"><div class="row between"><div><b>${esc(p.placeName)}</b><div class="small muted" style="margin-top:4px">${esc(p.category)}</div></div><span class="drag-handle">≡</span></div></div>`).join('')}<div class="cluster-actions"><button onclick="openGroupMap('${mode}','${cl.id}')">⌖ 지도에서 보기</button><button onclick="assignClusterDate('${cl.id}','${mode}')">날짜 통째 배정</button><button onclick="splitCluster('${cl.id}','${mode}')">새 그룹 만들기</button></div></section>`;
+    return `<section class="cluster" data-cluster="${cl.id}" data-mode="${mode}"><div class="cluster-head"><div><div class="cluster-name">${tp54GroupName(cl.name,idx)}</div><div class="cluster-sub">${subtitle}</div></div><button class="addmini" onclick="renameCluster('${cl.id}','${mode}')">이름</button></div>${places.map(p=>`<div class="cluster-place" draggable="true" data-pool="${p.id}"><div class="row between"><div><b>${esc(p.placeName)}</b><div class="small muted" style="margin-top:4px">${esc(p.category)}</div></div><span class="drag-handle">≡</span></div></div>`).join('')}<div class="cluster-actions"><button onclick="openGroupMap('${mode}','${cl.id}')">⌖ 지도에서 보기</button><button onclick="assignClusterDate('${cl.id}','${mode}')">날짜 통째 배정</button><button onclick="splitCluster('${cl.id}','${mode}')">새 그룹 만들기</button></div></section>`;
   }).join('');
 }
 function poolCoordSignature(t){
@@ -2228,7 +2498,7 @@ async function ensureSmartGroups(t,force=false,rerender=false){
   }
   const pts=t.pool.filter(p=>p.lat!=null&&p.lng!=null);
   if(pts.length<2){
-    updateSmartDiag(t,{phase:'idle',message:'좌표가 있는 장소가 2곳 이상 필요합니다.',error:'',errorName:'',done:0,total:0},rerender);
+    updateSmartDiag(t,{phase:'idle',message:'위치가 등록된 장소가 2곳 이상 필요합니다.',error:'',errorName:'',done:0,total:0},rerender);
     return;
   }
   const sig=poolCoordSignature(t);
@@ -2380,7 +2650,7 @@ function showPlaceCandidates(places,mode,editId){
 function showPlaceSearchError(err,mode,editId){
   window._candidateMode=mode;window._candidateEditId=editId;window._candidateDraft={...pendingPlaceDraft};
   const msg=errorText(err)||'Google Places 검색에 실패했습니다.';
-  $('#sheetContent').innerHTML=`<h2>장소 검색 오류</h2><div class="api-note"><b>Google 장소 검색을 불러오지 못했습니다.</b><br>${esc(msg)}</div><div class="inline-note">로그인 후 Supabase에서 공용 Google Maps 연결 정보를 불러옵니다. 오류가 계속되면 공유 저장소 로그인 상태와 Google Cloud 제한 설정을 확인해주세요.</div><div class="form-actions"><button type="button" class="ghost" onclick="returnToPlaceForm()">← 다시 입력</button><button type="button" class="primary" onclick="openSettings()">API 연결 확인</button></div>`;
+  $('#sheetContent').innerHTML=`<h2>장소 검색 오류</h2><div class="api-note"><b>Google 장소 검색을 불러오지 못했습니다.</b><br>${esc(msg)}</div><div class="inline-note">로그인 후 클라우드에서 공용 Google Maps 연결 정보를 불러옵니다. 오류가 계속되면 공유 저장소 로그인 상태와 Google Cloud 제한 설정을 확인해주세요.</div><div class="form-actions"><button type="button" class="ghost" onclick="returnToPlaceForm()">← 다시 입력</button><button type="button" class="primary" onclick="openSettings()">API 연결 확인</button></div>`;
 }
 function returnToPlaceForm(){
   const mode=window._candidateMode,id=window._candidateEditId||'',draft=window._candidateDraft||pendingPlaceDraft;
@@ -2519,7 +2789,7 @@ async function openGroupMap(mode='smart',clusterId=null){
   if(clusterId)chosen=clusters.filter(c=>c.id===clusterId);
   const clusterIds=new Set(chosen.map(c=>c.id));
   const places=t.pool.filter(p=>p.lat!=null&&p.lng!=null&&clusterIds.has(p[idField]));
-  if(!places.length)return toast('지도에 표시할 좌표가 없어요');
+  if(!places.length)return toast('위치가 등록된 장소가 없어요');
   $('#mapBack').classList.add('show');document.body.style.overflow='hidden';
   $('#mapLoading').style.display='block';
   const one=chosen.length===1;
@@ -2527,7 +2797,7 @@ async function openGroupMap(mode='smart',clusterId=null){
   $('#mapSub').textContent=`${places.length}곳 · ${one?'선택 그룹':'전체 그룹'} 표시`;
   $('#mapLegend').innerHTML=chosen.map((cl,i)=>{
     const originalIndex=clusters.findIndex(x=>x.id===cl.id),n=t.pool.filter(p=>p[idField]===cl.id&&p.lat!=null&&p.lng!=null).length;
-    return `<span class="legend-chip"><i class="legend-dot" style="background:${mapColor(originalIndex)}"></i>${esc(cl.name||`GROUP ${originalIndex+1}`)} · ${n}</span>`;
+    return `<span class="legend-chip"><i class="legend-dot" style="background:${mapColor(originalIndex)}"></i>${tp54GroupName(cl.name,originalIndex)} · ${n}</span>`;
   }).join('');
   try{
     await loadMaps();
@@ -2540,7 +2810,7 @@ async function openGroupMap(mode='smart',clusterId=null){
       const marker=new google.maps.Marker({position:pos,map,title:p.placeName,label:{text:String(ci+1),color:'#ffffff',fontWeight:'700'},icon:{url:markerSvg(mapColor(ci),String(ci+1)),scaledSize:new google.maps.Size(34,40),anchor:new google.maps.Point(17,40)}});
       marker.addListener('click',()=>{
         const url=p.mapsUrl||mapsSearch(p.placeName+' '+t.destination);
-        info.setContent(`<div style="max-width:230px;font-family:Arial,sans-serif;padding:3px 1px"><div style="font-weight:800;font-size:14px;margin-bottom:4px">${esc(p.placeName)}</div><div style="font-size:12px;color:#66788d;margin-bottom:7px">${esc(cl?.name||`GROUP ${ci+1}`)} · ${esc(p.category||'기타')}</div>${p.memo?`<div style="font-size:12px;line-height:1.45;margin-bottom:8px">${esc(p.memo)}</div>`:''}<a href="${esc(url)}" target="_blank" style="font-size:12px;font-weight:700;color:#2368d8">Google Maps에서 열기 ↗</a></div>`);
+        info.setContent(`<div style="max-width:230px;font-family:Arial,sans-serif;padding:3px 1px"><div style="font-weight:800;font-size:14px;margin-bottom:4px">${esc(p.placeName)}</div><div style="font-size:12px;color:#66788d;margin-bottom:7px">${tp54GroupName(cl?.name,ci)} · ${esc(p.category||'기타')}</div>${p.memo?`<div style="font-size:12px;line-height:1.45;margin-bottom:8px">${esc(p.memo)}</div>`:''}<a href="${esc(url)}" target="_blank" style="font-size:12px;font-weight:700;color:#2368d8">Google Maps에서 열기 ↗</a></div>`);
         info.open({map,anchor:marker});
       });
     });
@@ -2558,7 +2828,7 @@ let tripPocketGoogleMapsKeyState='signed_out';
 let tripPocketGoogleMapsKeyError='';
 function getApiKey(){return tripPocketGoogleMapsKey}
 function googleMapsConnectionLabel(){
-  if(getApiKey())return '공용 Google Maps API가 연결되어 있습니다.';
+  if(getApiKey())return '연결되어 있어요.';
   if(!tpCloudSession)return '공유 저장소 로그인 후 Google Maps가 자동 연결됩니다.';
   if(tripPocketGoogleMapsKeyState==='loading')return 'Google Maps 연결 정보를 불러오는 중입니다.';
   if(tripPocketGoogleMapsKeyState==='denied')return '이 계정에는 Google Maps 사용 권한이 없습니다.';
@@ -2571,7 +2841,7 @@ function openSettings(){
     <div class="api-note"><b>${esc(googleMapsConnectionLabel())}</b><br>${connected?'장소 검색 · 지도 · 스마트 이동시간 기능을 바로 사용할 수 있어요.':'상단 구름 아이콘에서 공유 저장소 로그인 상태를 확인해주세요.'}</div>
     <div class="inline-note">사용 API: Maps JavaScript API · Places API (New) · Routes API</div>
     ${tripPocketGoogleMapsKeyError?`<div class="inline-note">연결 메시지: ${esc(tripPocketGoogleMapsKeyError)}</div>`:''}
-    <div class="inline-note">Google API 키는 이 HTML이나 브라우저 localStorage에 저장하지 않고, 로그인 후 Supabase에서 메모리로만 불러옵니다.</div>
+    <div class="inline-note">Google API 키는 이 HTML이나 브라우저 localStorage에 저장하지 않고, 로그인 후 클라우드에서 메모리로만 불러옵니다.</div>
     <div class="form-actions"><button type="button" class="primary" onclick="closeSheet()">확인</button></div>`);
 }
 async function loadMaps(){
@@ -2599,7 +2869,7 @@ let expenseView='all';
 
 function tp20DefaultChecklist(){
   return [
-    {id:uid(),name:'필수 check',color:'green',items:[
+    {id:uid(),name:'필수 체크',color:'green',items:[
       {id:uid(),text:'비행기 예약 했나요?',checked:false},
       {id:uid(),text:'숙소 예약 했나요?',checked:false},
       {id:uid(),text:'도시 간 이동 방법 예약했나요?',checked:false},
@@ -2613,7 +2883,7 @@ function tp20DefaultChecklist(){
       {id:uid(),text:'비행기 체크인',checked:false},
       {id:uid(),text:'인천공항 스마트패스 등록',checked:false}
     ]},
-    {id:uid(),name:'추가 check',color:'pink',items:[]}
+    {id:uid(),name:'추가 체크',color:'pink',items:[]}
   ];
 }
 function tp20EnsureTrip(t){
@@ -3225,7 +3495,7 @@ function tp21ChecklistBlock(g,full=false){
       <div class="group-title-wrap"><span class="group-arrow">${open?'▾':'▸'}</span><span class="group-pill ${tp20ChecklistBadgeClass(g.color)}">${esc(g.name)}</span><span class="group-progress">${p.pct}%</span></div>
       ${full?`<div class="inline-actions" onclick="event.stopPropagation()"><button class="ghost-mini" onclick="tp20OpenChecklistItemForm('${g.id}')">+ 항목</button><button class="ghost-mini" onclick="tp20EditChecklistGroup('${g.id}')">이름</button><button class="ghost-mini" onclick="tp20DeleteChecklistGroup('${g.id}')">삭제</button></div>`:''}
     </div>
-    ${open?`<div class="collapsible-body">${(g.items||[]).map(it=>`<div class="checklist-row ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="tp20ToggleChecklist('${g.id}','${it.id}')"><div class="txt">${esc(it.text)}</div>${full?`<div class="inline-actions"><button class="ghost-mini" onclick="tp20OpenChecklistItemForm('${g.id}','${it.id}')">수정</button><button class="ghost-mini" onclick="tp20DeleteChecklistItem('${g.id}','${it.id}')">삭제</button></div>`:''}</div>`).join('') || `<div class="empty-note2">아직 등록한 체크 항목이 없습니다.</div>`}</div>`:''}
+    ${open?`<div class="collapsible-body">${(g.items||[]).map(it=>`<div class="checklist-row ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} id="ck-${esc(it.id)}" onchange="tp20ToggleChecklist('${g.id}','${it.id}')"><label class="txt" for="ck-${esc(it.id)}">${esc(it.text)}</label>${full?`<div class="inline-actions"><button class="ghost-mini" onclick="tp20OpenChecklistItemForm('${g.id}','${it.id}')">수정</button><button class="ghost-mini" onclick="tp20DeleteChecklistItem('${g.id}','${it.id}')">삭제</button></div>`:''}</div>`).join('') || `<div class="empty-note2">아직 등록한 체크 항목이 없습니다.</div>`}</div>`:''}
   </div>`;
 }
 function tp20RenderChecklist(full=false){const t=trip(); return `<div class="${full?'':'home-checklist-compact'}">${t.checklistGroups.map(g=>tp21ChecklistBlock(g,full)).join('')}</div>`}
@@ -4214,7 +4484,7 @@ async function tpCloudSyncDirtyTrips(){
       const snap=tpCloudJson(tpCloudSafeTrip(t));
       if(tpCloudBaseline.get(t.id)!==snap){await tpCloudSyncOne(t);changed++}
     }
-    tpCloudLastMessage=changed?`${changed}개 여행을 Supabase에 저장했어요.`:'모든 여행이 최신 상태예요.';
+    tpCloudLastMessage=changed?`${changed}개 여행을 클라우드에 저장했어요.`:'모든 여행이 최신 상태예요.';
   }catch(err){
     console.error('Supabase sync failed',err);
     tpCloudLastError=err?.message||String(err);
@@ -4227,7 +4497,7 @@ async function tpCloudSyncDirtyTrips(){
 async function tpCloudUploadAllLocal(){
   if(!tpCloudSession)return tpCloudSetStatus('먼저 로그인해주세요.',{error:true});
   if(!(state.trips||[]).length)return tpCloudSetStatus('올릴 로컬 여행 데이터가 없습니다.');
-  const ok=confirm(`현재 브라우저의 여행 ${(state.trips||[]).length}개를 Supabase에 올릴까요?\n같은 여행 ID가 이미 있으면 현재 로컬 내용으로 업데이트됩니다.`);
+  const ok=confirm(`현재 브라우저의 여행 ${(state.trips||[]).length}개를 클라우드에 올릴까요?\n같은 여행 ID가 이미 있으면 현재 로컬 내용으로 업데이트됩니다.`);
   if(!ok)return;
   tpCloudSyncing=true;tpCloudLastError='';tpCloudUpdateButton();tpCloudRenderModal();
   try{
@@ -4237,13 +4507,13 @@ async function tpCloudUploadAllLocal(){
     }
     tpCloudMarkMigrated();
     tpCloudReadyForAutoSync=true;
-    tpCloudLastMessage=`로컬 여행 ${(state.trips||[]).length}개를 Supabase에 올렸어요.`;
-    toast('Supabase 업로드 완료');
+    tpCloudLastMessage=`로컬 여행 ${(state.trips||[]).length}개를 클라우드에 올렸어요.`;
+    toast('클라우드 업로드 완료');
   }catch(err){
     console.error(err);
     tpCloudLastError=err?.message||String(err);
     tpCloudLastMessage='로컬 데이터 업로드에 실패했어요.';
-    alert('Supabase 업로드에 실패했습니다.\n\n'+(err?.message||err));
+    alert('업로드에 실패했습니다.\n\n'+(err?.message||err));
   }finally{
     tpCloudSyncing=false;tpCloudUpdateButton();tpCloudRenderModal();
   }
@@ -4290,20 +4560,20 @@ async function tpCloudLoadRemote({manual=false}={}){
       const localOnly=(state.trips||[]).filter(t=>!remoteIds.has(t.id)).length;
       if(localOnly){
         tpCloudReadyForAutoSync=false;
-        tpCloudLastMessage=`Supabase 데이터를 불러왔어요. 로컬에만 있는 여행 ${localOnly}개가 있어 「로컬 데이터 올리기」가 필요합니다.`;
+        tpCloudLastMessage=`클라우드 데이터를 불러왔어요. 로컬에만 있는 여행 ${localOnly}개가 있어 「로컬 데이터 올리기」가 필요합니다.`;
       }else{
         tpCloudMarkMigrated();
         tpCloudReadyForAutoSync=true;
-        tpCloudLastMessage='Supabase 데이터를 불러왔어요.';
+        tpCloudLastMessage='클라우드 데이터를 불러왔어요.';
       }
     }else{
-      tpCloudLastMessage=manual?'Supabase에서 최신 데이터를 불러왔어요.':'Supabase 연결 완료';
+      tpCloudLastMessage=manual?'클라우드에서 최신 데이터를 불러왔어요.':'클라우드 연결 완료';
     }
     render();
   }catch(err){
     console.error('Supabase load failed',err);
     tpCloudLastError=err?.message||String(err);
-    tpCloudLastMessage='Supabase 데이터를 불러오지 못했어요.';
+    tpCloudLastMessage='클라우드 데이터를 불러오지 못했어요.';
   }finally{
     tpCloudSyncing=false;tpCloudUpdateButton();
     if(document.getElementById('cloudBack')?.classList.contains('show'))tpCloudRenderModal();
@@ -4379,7 +4649,7 @@ async function tpCloudHandleSession(session){
     tpCloudReadyForAutoSync=false;
     tpCloudBaseline.clear();tpCloudMeta.clear();
     if(tpCloudRealtime&&tpSb){tpSb.removeChannel(tpCloudRealtime);tpCloudRealtime=null}
-    tpCloudLastMessage='로그인하면 여행을 Supabase에 저장하고 공유할 수 있어요.';
+    tpCloudLastMessage='로그인하면 여행을 클라우드에 저장하고 공유할 수 있어요.';
     tpCloudUpdateButton();
   }
   render();
@@ -4408,7 +4678,7 @@ async function tpCloudSignUp(){
   else alert('회원가입 요청을 보냈습니다.\n이메일 인증 후 로그인해주세요.');
 }
 async function tpCloudSignOut(){
-  if(!confirm('Supabase에서 로그아웃할까요?\n브라우저의 로컬 데이터는 그대로 남습니다.'))return;
+  if(!confirm('클라우드에서 로그아웃할까요?\n브라우저의 로컬 데이터는 그대로 남습니다.'))return;
   const {error}=await tpSb.auth.signOut();
   if(error)return alert(error.message);
   location.reload();
@@ -4439,7 +4709,7 @@ async function tpCloudAddMember(){
   const {error}=await tpSb.rpc('add_trip_member_by_email',{p_trip_id:tripId,p_email:email});
   if(error){
     const msg=error.message||String(error);
-    if(msg.includes('User not found'))return alert('해당 이메일 사용자가 아직 Supabase에 없습니다.\n동행자가 먼저 Trip Pocket에서 회원가입하고 이메일 인증을 완료해야 합니다.');
+    if(msg.includes('User not found'))return alert('해당 이메일 사용자가 아직 클라우드에 없습니다.\n동행자가 먼저 Trip Pocket에서 회원가입하고 이메일 인증을 완료해야 합니다.');
     return alert('공유 추가 실패\n\n'+msg);
   }
   document.getElementById('cloudMemberEmail').value='';
@@ -4482,7 +4752,7 @@ function tpCloudRenderModal(){
     ${needsMigration?`<div class="cloud-alert" style="margin-top:10px">기존 로컬 여행 데이터가 있습니다. 처음 한 번 「로컬 데이터 올리기」를 실행해주세요.</div>`:''}
     <div class="cloud-grid" style="margin-top:10px"><button class="cloud-btn primary" onclick="tpCloudLoadRemote({manual:true})">최신 데이터 불러오기</button><button class="cloud-btn" onclick="tpCloudUploadAllLocal()">로컬 데이터 올리기</button></div>
     <div class="cloud-grid" style="margin-top:8px"><button class="cloud-btn gray" onclick="tpCloudSyncDirtyTrips()">지금 저장</button><button class="cloud-btn danger" onclick="tpCloudSignOut()">로그아웃</button></div>
-    <div class="cloud-sync-log">Supabase 연결 후 변경사항은 자동 저장됩니다. JSON 백업 기능도 그대로 사용할 수 있어요.<br>Google Maps: ${getApiKey()?'자동 연결됨':esc(googleMapsConnectionLabel())}</div>
+    <div class="cloud-sync-log">바뀐 내용은 자동으로 저장돼요.<br>Google 지도: ${getApiKey()?'자동 연결됨':esc(googleMapsConnectionLabel())}</div>
   </div>${tpCloudRenderShareSection()}`;
 }
 function tpOpenCloudModal(){
@@ -4493,7 +4763,7 @@ function tpCloseCloudModal(){document.getElementById('cloudBack')?.classList.rem
 
 async function tpCloudInit(){
   try{
-    if(!window.supabase?.createClient)throw new Error('Supabase 라이브러리를 불러오지 못했습니다.');
+    if(!window.supabase?.createClient)throw new Error('클라우드 라이브러리를 불러오지 못했습니다.');
     tpSb=window.supabase.createClient(TP_SUPABASE_URL,TP_SUPABASE_PUBLISHABLE_KEY,{
       auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
     });
@@ -4506,7 +4776,7 @@ async function tpCloudInit(){
   }catch(err){
     console.error('Supabase init failed',err);
     tpCloudLastError=err?.message||String(err);
-    tpCloudLastMessage='Supabase 초기화 실패';
+    tpCloudLastMessage='클라우드 초기화 실패';
     tpCloudUpdateButton();
   }
 }
@@ -4538,7 +4808,7 @@ function tpCloudRenderAuthScreen(){
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.4 18.2h9.1a4.1 4.1 0 0 0 .6-8.16A5.7 5.7 0 0 0 6.38 8.5 4.86 4.86 0 0 0 7.4 18.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="cloud-auth-title">같이 만드는 여행, 한 곳에</div>
-    <div class="cloud-auth-copy">로그인하면 여행·일정·준비물·정산이 Supabase에 저장되고<br>공유한 사람과 같은 여행을 함께 사용할 수 있어요.</div>
+    <div class="cloud-auth-copy">로그인하면 여행·일정·준비물·정산이 클라우드에 저장되고<br>공유한 사람과 같은 여행을 함께 사용할 수 있어요.</div>
   </div>
   <div class="cloud-auth-tabs">
     <button class="cloud-auth-tab ${!signup?'active':''}" onclick="tpCloudSetAuthMode('signin')">로그인</button>
@@ -4583,7 +4853,7 @@ async function tpDeleteTrip(id,event){
       if(error)throw error;
       remoteRow=data||null;
     }catch(err){
-      const proceed=confirm(`Supabase 연결 상태를 확인하지 못했습니다.\n\n${err?.message||err}\n\n로컬에서만 여행을 삭제할까요?`);
+      const proceed=confirm(`클라우드 연결 상태를 확인하지 못했습니다.\n\n${err?.message||err}\n\n로컬에서만 여행을 삭제할까요?`);
       if(!proceed)return;
     }
   }
@@ -4593,14 +4863,14 @@ async function tpDeleteTrip(id,event){
     return;
   }
 
-  const cloudText=remoteRow?'Supabase 공유 저장소에서도 함께 삭제됩니다.':'현재 브라우저에서 삭제됩니다.';
+  const cloudText=remoteRow?'클라우드 공유 저장소에서도 함께 삭제됩니다.':'현재 브라우저에서 삭제됩니다.';
   const ok=confirm(`「${t.name}」 여행을 삭제할까요?\n\n일정, 가고 싶은 곳, 준비물, 정산 등 여행 안의 모든 내용이 삭제됩니다.\n${cloudText}\n\n이 작업은 되돌릴 수 없습니다.`);
   if(!ok)return;
 
   if(remoteRow && tpSb){
     const {data,error}=await tpSb.from('trips').delete().eq('id',id).select('id');
     if(error){
-      alert('Supabase에서 여행을 삭제하지 못했습니다.\n\n'+error.message);
+      alert('클라우드에서 여행을 삭제하지 못했습니다.\n\n'+error.message);
       return;
     }
     if(!data?.length){
@@ -4730,6 +5000,7 @@ function openTripEditForm(draft=null){
     <div class="field"><label>인원수</label><input type="number" min="1" name="people" required value="${esc(String(v.people||1))}"></div>
     <div id="tripEditDuration" class="inline-note">${tp20NightCount(v.start,v.end)}박 ${tp20NightCount(v.start,v.end)+1}일 여행</div>
     <div class="trip-edit-note">날짜를 바꾸면 등록된 일정을 어느 날에 넣을지 다음 화면에서 고를 수 있어요. 가고 싶은 곳은 그대로 유지되고, 항공·숙소 날짜는 자동으로 바뀌지 않습니다.</div>
+    <button type="button" class="text-danger" onclick="tpDeleteTrip('${t.id}',event).then(()=>{if(!trip())closeSheet()})">이 여행 삭제</button>
     <div class="form-actions"><button type="button" class="ghost" onclick="closeSheet()">취소</button><button class="primary">수정 저장</button></div>
   </form>`);
   const f=document.getElementById('tripEditForm');
@@ -5124,9 +5395,9 @@ function tp37RenderHotelHome(t){
           ${tp35PinIcon()}
         </div>
         <div class="home-hotel-dates">
-          <div class="home-hotel-datebox"><div class="home-hotel-label">CHECK-IN</div><div class="home-hotel-date">${fmt(h.checkin)}</div></div>
+          <div class="home-hotel-datebox"><div class="home-hotel-label">체크인</div><div class="home-hotel-date">${fmt(h.checkin)}</div></div>
           <div class="home-hotel-night">${tp20NightCount(h.checkin,h.checkout)}박</div>
-          <div class="home-hotel-datebox"><div class="home-hotel-label">CHECK-OUT</div><div class="home-hotel-date">${fmt(h.checkout)}</div></div>
+          <div class="home-hotel-datebox"><div class="home-hotel-label">체크아웃</div><div class="home-hotel-date">${fmt(h.checkout)}</div></div>
         </div>
       </a>`}).join(''):`<div class="empty-note2">등록한 숙소가 없습니다.</div>`}
     </div>
@@ -5525,7 +5796,7 @@ function renderClusters(clusters,mode){
     const scheduled=all.length-places.length;
     const subtitle=`남은 ${places.length}곳${scheduled?` · 일정 등록 ${scheduled}곳`:''}${mode==='distance'?' · 직선거리 기준':''}`;
     return `<section class="cluster" data-cluster="${cl.id}" data-mode="${mode}">
-      <div class="cluster-head"><div><div class="cluster-name">${esc(cl.name||`GROUP ${idx+1}`)}</div><div class="cluster-sub">${subtitle}</div></div><button class="addmini" onclick="renameCluster('${cl.id}','${mode}')">이름</button></div>
+      <div class="cluster-head"><div><div class="cluster-name">${tp54GroupName(cl.name,idx)}</div><div class="cluster-sub">${subtitle}</div></div><button class="addmini" onclick="renameCluster('${cl.id}','${mode}')">이름</button></div>
       ${places.map((p,pi)=>{tp38EnsureReservation(p);const url=p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination);return `<div class="cluster-place cluster-place-v38 ${tp38PoolSelection.has(p.id)?'selected':''}" draggable="true" data-pool="${p.id}">
         <label class="cluster-check-v38" onclick="event.stopPropagation()"><input type="checkbox" ${tp38PoolSelection.has(p.id)?'checked':''} onchange="tp38TogglePoolSelection('${p.id}',this.checked)"></label>
         <a class="cluster-place-link-v38" href="${esc(url)}" target="_blank" rel="noopener" title="Google 지도에서 열기"><b>${esc(p.placeName)}</b><div class="small muted" style="margin-top:4px">${esc(p.category)}${p.address?' · '+esc(p.address):''}</div><div class="pool-status-row-v38">${tp38ReservationBadge(p)}</div></a>
@@ -5564,9 +5835,9 @@ function renderPool(){
     body+=remain.length?renderPoolCards(remain):`<div class="card empty">${base.length?'이 조건의 장소는 모두 일정에 넣었어요.':'표시할 장소가 없습니다.'}</div>`;
     body+=tp38RenderScheduledSection(t,poolView==='category'?poolCategory:'전체');
   }
-  return `${!getApiKey()?`<div class="api-note"><b>Google Places 자동 검색이 아직 연결되지 않았습니다.</b><br>상단 구름 아이콘에서 로그인하면 공용 Google Maps가 자동 연결됩니다.</div>`:''}
+  return `${!getApiKey()?`<div class="api-note login-note"><span>로그인하면 장소 검색과 지도를 쓸 수 있어요.</span><button type="button" onclick="tpOpenCloudModal()">로그인</button></div>`:''}
     <div class="section-title"><h3>가고 싶은 곳</h3><button class="addmini" onclick="openPoolForm()">＋ 장소 추가</button></div>
-    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 등록 ${scheduledPoolCount}곳</span><span>·</span><span>좌표 ${hasCoords}곳</span></div>${viewTabs}${t.pool.length===0&&!t.plans.length?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
+    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 등록 ${scheduledPoolCount}곳</span></div>${viewTabs}${t.pool.length===0&&!t.plans.length?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
 }
 function tp38OpenAssignSelected(){
   tp38CleanPoolSelection();if(!tp38PoolSelection.size)return toast('장소를 먼저 선택해주세요');
@@ -5649,7 +5920,7 @@ function renderPlans(){
 }
 async function openPlanDayMap(date){
   const t=trip(),places=plansForDate(date).filter(p=>p.lat!=null&&p.lng!=null);
-  if(!places.length)return toast('이 날짜에 지도 좌표가 있는 일정이 없어요');
+  if(!places.length)return toast('이 날짜에는 위치가 등록된 일정이 없어요');
   $('#mapBack').classList.add('show');document.body.style.overflow='hidden';$('#mapLoading').style.display='block';$('#mapLoading').textContent='지도를 불러오는 중...';
   const day=dateRange(t.start,t.end).indexOf(date)+1;
   $('#mapTitle').textContent=`${day}일차 일정 지도`;
@@ -5755,7 +6026,7 @@ function renderClusters(clusters,mode){
     const subtitle=`${places.length}곳 · 새로 추가 가능 ${newCount}곳${scheduledCount?` · 일정 추가 완료 ${scheduledCount}곳`:''}${mode==='distance'?' · 직선거리 기준':''}`;
     return `<section class="cluster" data-cluster="${cl.id}" data-mode="${mode}">
       <div class="cluster-head">
-        <div><div class="cluster-name">${esc(cl.name||`GROUP ${idx+1}`)}</div><div class="cluster-sub">${subtitle}</div></div>
+        <div><div class="cluster-name">${tp54GroupName(cl.name,idx)}</div><div class="cluster-sub">${subtitle}</div></div>
         <button class="addmini" onclick="renameCluster('${cl.id}','${mode}')">이름</button>
       </div>
       ${places.map(p=>{
@@ -5817,9 +6088,9 @@ function renderPool(){
     }
     body+=base.length?renderPoolCards(base):`<div class="card empty">표시할 장소가 없습니다.</div>`;
   }
-  return `${!getApiKey()?`<div class="api-note"><b>Google Places 자동 검색이 아직 연결되지 않았습니다.</b><br>상단 구름 아이콘에서 로그인하면 공용 Google Maps가 자동 연결됩니다.</div>`:''}
+  return `${!getApiKey()?`<div class="api-note login-note"><span>로그인하면 장소 검색과 지도를 쓸 수 있어요.</span><button type="button" onclick="tpOpenCloudModal()">로그인</button></div>`:''}
     <div class="section-title"><h3>가고 싶은 곳</h3><button class="addmini" onclick="openPoolForm()">＋ 장소 추가</button></div>
-    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 추가 완료 ${scheduledPoolCount}곳</span><span>·</span><span>좌표 ${hasCoords}곳</span></div>
+    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 추가 완료 ${scheduledPoolCount}곳</span></div>
     ${viewTabs}${t.pool.length===0?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
 }
 
@@ -5842,7 +6113,7 @@ async function openGroupMap(mode='smart',clusterId=null){
   if(clusterId)chosen=clusters.filter(c=>c.id===clusterId);
   const clusterIds=new Set(chosen.map(c=>c.id));
   const places=t.pool.filter(p=>p.lat!=null&&p.lng!=null&&clusterIds.has(p[idField]));
-  if(!places.length)return toast('지도에 표시할 좌표가 없어요');
+  if(!places.length)return toast('위치가 등록된 장소가 없어요');
   $('#mapBack').classList.add('show');document.body.style.overflow='hidden';
   $('#mapLoading').style.display='block';
   const one=chosen.length===1;
@@ -5875,7 +6146,7 @@ async function openGroupMap(mode='smart',clusterId=null){
         const url=tp40PoolMapUrl(p,t),scheduled=tp38IsPoolScheduled(p,t);
         info.setContent(`<div style="max-width:230px;font-family:Arial,sans-serif;padding:3px 1px">
           <div style="font-weight:800;font-size:14px;margin-bottom:4px">${esc(p.placeName)}</div>
-          <div style="font-size:12px;color:#66788d;margin-bottom:7px">${esc(cl?.name||`GROUP ${ci+1}`)} · ${esc(p.category||'기타')}${scheduled?' · 일정 추가 완료':''}</div>
+          <div style="font-size:12px;color:#66788d;margin-bottom:7px">${tp54GroupName(cl?.name,ci)} · ${esc(p.category||'기타')}${scheduled?' · 일정 추가 완료':''}</div>
           ${p.memo?`<div style="font-size:12px;line-height:1.45;margin-bottom:8px">${esc(p.memo)}</div>`:''}
           <a href="${esc(url)}" target="_blank" style="font-size:12px;font-weight:700;color:#2368d8">Google Maps에서 열기 ↗</a>
         </div>`);
@@ -6097,9 +6368,9 @@ function renderPool(){
     }
     body+=base.length?renderPoolCards(base):`<div class="card empty">표시할 장소가 없습니다.</div>`;
   }
-  return `${!getApiKey()?`<div class="api-note"><b>Google Places 자동 검색이 아직 연결되지 않았습니다.</b><br>상단 구름 아이콘에서 로그인하면 공용 Google Maps가 자동 연결됩니다.</div>`:''}
+  return `${!getApiKey()?`<div class="api-note login-note"><span>로그인하면 장소 검색과 지도를 쓸 수 있어요.</span><button type="button" onclick="tpOpenCloudModal()">로그인</button></div>`:''}
     <div class="section-title"><h3>가고 싶은 곳</h3><button class="addmini" onclick="openPoolForm()">＋ 장소 추가</button></div>
-    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 추가 완료 ${scheduledPoolCount}곳</span><span>·</span><span>좌표 ${hasCoords}곳</span></div>
+    <div class="pool-summary"><span><b>${t.pool.length}곳</b> 등록</span><span>·</span><span>일정 추가 완료 ${scheduledPoolCount}곳</span></div>
     ${viewTabs}${t.pool.length===0?`<div class="card empty">날짜와 시간은 정하지 말고<br>가고 싶은 장소부터 쌓아보세요.</div>`:body}`;
 }
 
@@ -6248,7 +6519,7 @@ function renderClusters(clusters,mode){
     return `<section class="cluster-v42" data-cluster="${cl.id}" data-mode="${mode}">
       <div class="cluster-head-v42">
         <div class="cluster-title-row-v42">
-          <div class="cluster-name-v42">${esc(cl.name||`GROUP ${idx+1}`)}</div>
+          <div class="cluster-name-v42">${tp54GroupName(cl.name,idx)}</div>
           <button class="cluster-rename-v42" onclick="renameCluster('${cl.id}','${mode}')" aria-label="그룹 이름 수정" title="그룹 이름 수정">${tp42PencilIcon()}</button>
         </div>
         <div class="cluster-stats-v42">
@@ -6376,7 +6647,7 @@ function renderClusters(clusters,mode){
     return `<section class="cluster-v42" data-cluster="${cl.id}" data-mode="${mode}">
       <div class="cluster-head-v42">
         <div class="cluster-title-row-v42">
-          <div class="cluster-name-v42">${esc(cl.name||`GROUP ${idx+1}`)}</div>
+          <div class="cluster-name-v42">${tp54GroupName(cl.name,idx)}</div>
           <button class="cluster-rename-v42" onclick="renameCluster('${cl.id}','${mode}')" aria-label="그룹 이름 수정" title="그룹 이름 수정">${tp42PencilIcon()}</button>
         </div>
         <div class="cluster-stats-v42">
@@ -6531,7 +6802,7 @@ function renderGroupView(){
       ${renderSmartDiagnostics(t)}
       <div class="smart-note">대중교통 10분 이내 또는 도보 20분 이내를 같은 생활권 후보로 보고 자동으로 묶습니다.</div>`;
   }else{
-    status=`<div class="group-status"><div class="row"><span>직선거리 약 1.5km 기준 · 자동 그룹</span><button class="refresh-mini" onclick="refreshDistanceGroups()">↻ 위치 기준 재그룹</button></div></div>`;
+    status=`<div class="group-status"><div class="row"><span>가까운 장소끼리(약 1.5km) 묶었어요</span><button class="refresh-mini" onclick="refreshDistanceGroups()">다시 묶기</button></div></div>`;
   }
 
   tp38CleanPoolSelection();
@@ -6544,7 +6815,7 @@ function renderGroupView(){
     ${renderClusters(clusters,smart?'smart':'distance')}`:
     `<div class="card empty">${smart
       ?(t.smartDiag?.phase==='error'?'계산이 중단되었습니다. 위 오류 내용을 확인해주세요.':'이동시간 기준으로 그룹을 계산하고 있습니다.')
-      :'좌표가 있는 장소가 있으면 위치 기준으로 자동 그룹화됩니다.'}</div>`;
+      :'위치가 등록된 장소가 있으면 가까운 곳끼리 자동으로 묶어드려요.'}</div>`;
 
   return `<div class="subhead"><div class="subhead-title">그룹 기준</div></div>
     <div class="mode-toggle">
@@ -6857,7 +7128,7 @@ async function tp46StartSmart(force=false){
 
   const pointCount=(t.pool||[]).filter(p=>p.lat!=null&&p.lng!=null).length;
   if(pointCount<2){
-    toast('좌표가 있는 장소가 2곳 이상 필요해요');
+    toast('위치가 등록된 장소가 2곳 이상 필요해요');
     return;
   }
   if(!getApiKey()){
@@ -6915,7 +7186,7 @@ function renderGroupView(){
   let status='';
   if(smart){
     const label=running?'이동시간 계산 중':ready?'이동시간 계산 완료':'아직 이동시간 계산 전';
-    status=`<div class="group-status"><div class="row"><span>${label} · 좌표 ${count}곳</span></div></div>
+    status=`<div class="group-status"><div class="row"><span>${label}</span></div></div>
       <div class="smart-manual-v46">
         <div class="smart-manual-copy-v46">
           <b>${running?'계산하고 있습니다.':ready?'저장된 이동시간 그룹을 사용 중입니다.':'필요할 때만 계산합니다.'}</b>
@@ -6931,7 +7202,7 @@ function renderGroupView(){
       </div>
       ${diag.phase==='error'&&diag.error?`<div class="smart-error-v46">${esc(diag.error)}</div>`:''}`;
   }else{
-    status=`<div class="group-status"><div class="row"><span>직선거리 약 1.5km 기준 · 자동 그룹</span><button class="refresh-mini" onclick="refreshDistanceGroups()">↻ 위치 기준 재그룹</button></div></div>`;
+    status=`<div class="group-status"><div class="row"><span>가까운 장소끼리(약 1.5km) 묶었어요</span><button class="refresh-mini" onclick="refreshDistanceGroups()">다시 묶기</button></div></div>`;
   }
 
   tp38CleanPoolSelection();
@@ -6948,7 +7219,7 @@ function renderGroupView(){
       ${selectable?`<div class="pool-select-bar-v38"><div class="count">새 장소 선택 <span data-v38-selection-count>${tp38PoolSelection.size}</span>곳</div><button data-v38-selection-action ${tp38PoolSelection.size?'':'disabled'} onclick="tp38OpenAssignSelected()">선택 일정에 추가</button></div>`:''}
       ${renderClusters(clusters,smart?'smart':'distance')}`;
   }else{
-    groupsHtml=`<div class="card empty">${smart?'계산 결과가 아직 없습니다.':'좌표가 있는 장소가 있으면 위치 기준으로 자동 그룹화됩니다.'}</div>`;
+    groupsHtml=`<div class="card empty">${smart?'계산 결과가 아직 없습니다.':'위치가 등록된 장소가 있으면 가까운 곳끼리 자동으로 묶어드려요.'}</div>`;
   }
 
   return `<div class="subhead"><div class="subhead-title">그룹 기준</div></div>
@@ -7098,7 +7369,7 @@ async function tp46StartSmart(force=false){
 
   const pointCount=(t.pool||[]).filter(p=>p.lat!=null&&p.lng!=null).length;
   if(pointCount<2){
-    toast('좌표가 있는 장소가 2곳 이상 필요해요');
+    toast('위치가 등록된 장소가 2곳 이상 필요해요');
     return;
   }
   if(!getApiKey()){
@@ -7180,7 +7451,7 @@ ensureSmartGroups=async function(t,force=false,rerender=false){
 
   const pts=t.pool.filter(p=>p.lat!=null&&p.lng!=null);
   if(pts.length<2){
-    updateSmartDiag(t,{phase:'idle',message:'좌표가 있는 장소가 2곳 이상 필요합니다.',error:'',errorName:'',done:0,total:0},rerender);
+    updateSmartDiag(t,{phase:'idle',message:'위치가 등록된 장소가 2곳 이상 필요합니다.',error:'',errorName:'',done:0,total:0},rerender);
     return;
   }
 
@@ -7236,17 +7507,17 @@ function renderGroupView(){
   let status='';
   if(smart){
     const label=running?'이동시간 계산 중':ready?'이동시간 계산 완료':diag.phase==='error'?'이동시간 계산 오류':'아직 이동시간 계산 전';
-    status=`<div class="group-status"><div class="row"><span>${label} · 좌표 ${count}곳</span></div></div>
+    status=`<div class="group-status"><div class="row"><span>${label}</span></div></div>
       <div class="smart-manual-v46">
         <div class="smart-manual-copy-v46">
           <b>${running?'계산하고 있습니다.':ready?'저장된 이동시간 그룹을 사용 중입니다.':diag.phase==='error'?'스마트 계산을 중단했습니다.':'필요할 때만 계산합니다.'}</b>
           ${running
             ?esc(diag.message||'도보/대중교통 이동시간을 확인하고 있습니다.')
             :ready
-              ?'같은 좌표의 이동시간은 다시 요청하지 않습니다.'
+              ?'계산해둔 결과를 그대로 보여드려요.'
               :diag.phase==='error'
                 ?'단순 거리 기준은 계속 사용할 수 있습니다.'
-                :'버튼을 눌렀을 때만 Routes API를 호출하며, 이미 계산한 구간은 캐시를 재사용합니다.'}
+                :'버튼을 누르면 장소 사이 이동시간을 계산해요. 한 번 계산한 구간은 다시 계산하지 않아요.'}
         </div>
         <button class="smart-manual-btn-v46" ${running?'disabled':''} onclick="tp46StartSmart(false)">
           ${running?'계산 중…':ready?'저장 결과 확인':'이동시간 계산'}
@@ -7267,7 +7538,7 @@ function renderGroupView(){
       </div>`;
     }
   }else{
-    status=`<div class="group-status"><div class="row"><span>직선거리 약 1.5km 기준 · 자동 그룹</span><button class="refresh-mini" onclick="refreshDistanceGroups()">↻ 위치 기준 재그룹</button></div></div>`;
+    status=`<div class="group-status"><div class="row"><span>가까운 장소끼리(약 1.5km) 묶었어요</span><button class="refresh-mini" onclick="refreshDistanceGroups()">다시 묶기</button></div></div>`;
   }
 
   tp38CleanPoolSelection();
@@ -7284,7 +7555,7 @@ function renderGroupView(){
       ${selectable?`<div class="pool-select-bar-v38"><div class="count">새 장소 선택 <span data-v38-selection-count>${tp38PoolSelection.size}</span>곳</div><button data-v38-selection-action ${tp38PoolSelection.size?'':'disabled'} onclick="tp38OpenAssignSelected()">선택 일정에 추가</button></div>`:''}
       ${renderClusters(clusters,smart?'smart':'distance')}`;
   }else{
-    groupsHtml=`<div class="card empty">${smart?'계산 결과가 아직 없습니다.':'좌표가 있는 장소가 있으면 위치 기준으로 자동 그룹화됩니다.'}</div>`;
+    groupsHtml=`<div class="card empty">${smart?'계산 결과가 아직 없습니다.':'위치가 등록된 장소가 있으면 가까운 곳끼리 자동으로 묶어드려요.'}</div>`;
   }
 
   return `<div class="subhead"><div class="subhead-title">그룹 기준</div></div>
@@ -7380,7 +7651,7 @@ function renderClusters(clusters,mode){
     return `<section class="cluster-v42" data-cluster="${cl.id}" data-mode="${mode}">
       <div class="cluster-head-v42">
         <div class="cluster-title-row-v42">
-          <div class="cluster-name-v42">${esc(cl.name||`GROUP ${idx+1}`)}</div>
+          <div class="cluster-name-v42">${tp54GroupName(cl.name,idx)}</div>
           <button class="cluster-rename-v42" onclick="renameCluster('${cl.id}','${mode}')" aria-label="그룹 이름 수정" title="그룹 이름 수정">${tp42PencilIcon()}</button>
         </div>
 
@@ -7504,9 +7775,9 @@ function renderPlans(){
   return `<div class="section-title"><h3>나의 여행 코스</h3><button class="addmini" onclick="openPlanForm()">＋ 일정 추가</button></div>
   <nav class="course-days" aria-label="여행 날짜">${range.map((d,i)=>`<button class="${selected===d?'active':''}" aria-pressed="${selected===d}" onclick="tp38SetPlanDate('${d}')">${tp48DayName(i)}<small>${fmt(d)}</small></button>`).join('')}<button class="${selected==='all'?'active':''}" onclick="tp38SetPlanDate('all')">전체 보기</button></nav>
   ${dates.map(d=>{const i=range.indexOf(d),arr=plansForDate(d),missing=arr.filter(p=>!tp48HasCoords(p)).length;return `<section class="dayblock course-day" data-date="${d}">
-    <div class="course-map" id="course-map-${d}" data-course-date="${d}"><div class="course-map-message">${arr.length?'지도를 준비하고 있어요…':'일정을 추가하면 이곳에 지도가 표시됩니다.'}</div></div>
-    <div class="course-map-caption">번호는 아래 방문 순서 · 연결선은 직선 기준${missing?` · 위치 미등록 ${missing}곳`:''}<button class="ghost-mini" onclick="openPlanDayMap('${d}')" ${arr.some(tp48HasCoords)?'':'disabled'}>지도 확대</button></div>
-    <div class="course-heading"><div><div class="course-eyebrow">${tp48DayName(i)} · ${fmt(d)} · ${arr.length}곳</div><h3>${esc(t.courseNames?.[d]||'여행코스정보')}</h3></div><button class="ghost-mini" onclick="tp48EditCourse('${d}')">이름 수정</button></div>
+    <div class="course-map-col"><div class="course-map ${arr.some(tp48HasCoords)?'':'is-empty'}" id="course-map-${d}" data-course-date="${d}"><div class="course-map-message">${arr.length?'지도를 준비하고 있어요…':'일정을 추가하면 이곳에 지도가 표시됩니다.'}</div></div>
+    <div class="course-map-caption">번호는 방문 순서이고, 선은 직선 거리예요${missing?` · 위치 미등록 ${missing}곳`:''}<button class="ghost-mini" onclick="openPlanDayMap('${d}')" ${arr.some(tp48HasCoords)?'':'disabled'}>지도 확대</button></div></div>
+    <div class="course-heading"><div><div class="course-eyebrow">${tp48DayName(i)} · ${fmt(d)} · ${arr.length}곳</div><h3>${esc(t.courseNames?.[d]||'이름 없는 코스')}</h3></div><button class="ghost-mini" onclick="tp48EditCourse('${d}')">이름 수정</button></div>
     <div class="course-order-note">오른쪽 손잡이를 끌어 방문 순서를 바꿀 수 있어요.${t.planManualOrderDates?.[d]?`<button class="ghost-mini" onclick="tp38ResetPlanOrder('${d}')">시간순 정렬</button>`:''}</div>
     ${arr.length?`<div class="timeline course-timeline">${arr.map((p,n)=>planCard(p).replace('<div class="time-label">',`<div class="time-label"><span class="course-stop-number">${n+1}</span>`)).join('')}</div>`:`<div class="card empty">아직 일정이 없어요.<br><button class="ghost-mini" onclick="tp38OpenPlanAt('${d}');openPlanForm()">＋ 이 날짜에 일정 추가</button></div>`}
   </section>`}).join('')}`;
@@ -7514,6 +7785,8 @@ function renderPlans(){
 async function tp48MountMap(el){
   if(!el.isConnected)return;
   const t=trip(),date=el.dataset.courseDate,all=plansForDate(date),places=all.map((p,i)=>({p,n:i+1})).filter(x=>tp48HasCoords(x.p));
+  el.classList.toggle('is-empty',!places.length);
+  if(places.length&&!getApiKey()&&!tpCloudSession){el.classList.add('is-empty');el.innerHTML='<div class="course-map-message">로그인하면 이날 코스를 지도로 볼 수 있어요.<button class="ghost-mini" onclick="tpOpenCloudModal()">로그인</button></div>';return}
   if(!places.length){el.innerHTML='<div class="course-map-message">'+(all.length?'장소의 위치 정보를 등록하면 지도가 표시됩니다.':'일정을 추가하면 이곳에 지도가 표시됩니다.')+'</div>';return}
   try{
     await loadMaps();if(!el.isConnected||trip()?.id!==t.id)return;
@@ -7521,11 +7794,11 @@ async function tp48MountMap(el){
     el.replaceChildren();const map=new Map(el,{center:{lat:Number(places[0].p.lat),lng:Number(places[0].p.lng)},zoom:14,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,gestureHandling:'cooperative'});
     const bounds=new google.maps.LatLngBounds(),info=new google.maps.InfoWindow();
     places.forEach(({p,n})=>{const pos={lat:Number(p.lat),lng:Number(p.lng)};bounds.extend(pos);
-      const marker=new google.maps.Marker({map,position:pos,title:`${n}. ${p.placeName}`,icon:{url:markerSvg('#7860d8',String(n)),scaledSize:new google.maps.Size(34,40),anchor:new google.maps.Point(17,40)}});
+      const marker=new google.maps.Marker({map,position:pos,title:`${n}. ${p.placeName}`,icon:{url:markerSvg('#2f5bea',String(n)),scaledSize:new google.maps.Size(34,40),anchor:new google.maps.Point(17,40)}});
       marker.addListener('click',()=>{info.setContent(`<div style="max-width:220px;padding:6px"><b>${n}. ${esc(p.placeName)}</b><div>${esc(p.address||'')}</div></div>`);info.open({map,anchor:marker})});
     });
     // Do not bridge across a stop with missing coordinates.
-    for(let i=1;i<all.length;i++)if(tp48HasCoords(all[i-1])&&tp48HasCoords(all[i]))new google.maps.Polyline({map,path:[all[i-1],all[i]].map(p=>({lat:Number(p.lat),lng:Number(p.lng)})),strokeColor:'#7860d8',strokeOpacity:.7,strokeWeight:3});
+    for(let i=1;i<all.length;i++)if(tp48HasCoords(all[i-1])&&tp48HasCoords(all[i]))new google.maps.Polyline({map,path:[all[i-1],all[i]].map(p=>({lat:Number(p.lat),lng:Number(p.lng)})),strokeColor:'#2f5bea',strokeOpacity:.7,strokeWeight:3});
     if(places.length>1)map.fitBounds(bounds,40);
   }catch(err){if(el.isConnected)el.innerHTML=`<div class="course-map-message">지도를 불러오지 못했어요.<small>${esc(errorText(err))}</small><button class="ghost-mini" onclick="tp48MountMap(this.closest('.course-map'))">다시 시도</button></div>`}
 }
@@ -7556,6 +7829,148 @@ function tp52RestoreTabPosition(){
     window.tp52NavFrame=null;
   });
 }
+</script>
+
+<script>
+/* ===== v54 서비스 디자인: 여행 티켓, 목록, 장소·교통·숙소 카드, 설정 ===== */
+const TP54_CATS={
+  '식당':'<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.500 3v18M17 3c-2 1-3 3.500-3 6.500V13h3m0-10v18"/>',
+  '카페':'<path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Zm12 1.500h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/>',
+  '쇼핑':'<path d="M5 8h14l-1 12H6L5 8Zm4 0V7a3 3 0 0 1 6 0v1"/>',
+  '관광지':'<path d="M4 20h16M6 20v-9m4 9v-9m4 9v-9m4 9v-9M3.500 11h17L12 4l-8.500 7Z"/>',
+  '전시/문화':'<path d="M4 5h16v14H4V5Zm3 11 3.500-4 2.500 2.500L15 12l2.500 4M9 9h.01"/>',
+  '이동':'<path d="M7 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 7h14M8 17l-2 3m10-3 2 3M8.500 14h.01M15.500 14h.01"/>',
+  '기타':'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Zm0-8.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/>'
+};
+const tp54Svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const tp54CatClass=c=>'cat-'+(TP54_CATS[c]?c.replace('/',''):'기타');
+const tp54CatIcon=c=>`<div class="cat-icon ${tp54CatClass(c)}">${tp54Svg(TP54_CATS[c]||TP54_CATS['기타'])}</div>`;
+const TP54_CHEVRON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+
+/* 도시 이름으로 풍경(바다·산·도시)과 시간대를 정한다. 같은 도시는 항상 같은 그림이다. */
+function tp54Scene(t){
+  const name=String(t?.city||t?.destination||t?.name||''),h=[...name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+  const kind=/부산|제주|오키나와|강릉|속초|여수|다낭|나트랑|푸꾸옥|발리|세부|보라카이|푸켓|하와이|호놀룰루|괌|사이판|니스|바르셀로나/.test(name)?'sea'
+    :/삿포로|홋카이도|인터라켄|취리히|치앙마이|하코네|유후인|평창|밴프|퀸스타운/.test(name)?'hill'
+    :/도쿄|오사카|서울|후쿠오카|나고야|타이베이|방콕|싱가포르|홍콩|상하이|뉴욕|런던|파리|로마|시드니/.test(name)?'city':['sea','hill','city'][h%3];
+  const [a,b,sun,far,mid,near]=[
+    ['#8fc1ff','#e2f0ff','#fff6d8','#b3cff3','#6f9fe0','#2f5bba'],
+    ['#ffb08a','#ffe6c7','#fff4dc','#f2a790','#b96f86','#4c4377'],
+    ['#5a7fd6','#f7c3a4','#ffe9c4','#8d93cf','#54619f','#26335f'],
+    ['#7fcbd6','#e5f6ee','#fffbe3','#a5d8d3','#4fa3a3','#1f6670']
+  ][(h>>>3)%4],id='s'+Math.random().toString(36).slice(2,8);
+  let land='';
+  if(kind==='sea')land=`<path d="M0 118 70 92l60 20 50-12 70 18H0Z" fill="${far}"/><rect y="116" width="400" height="64" fill="${mid}"/><path d="M230 128h70M250 137h34M120 146h60M290 152h60" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path d="M0 162c60-18 110-18 170-4s150 16 230-6v28H0Z" fill="${near}"/><path d="M112 130h44l-8 12h-28l-8-12Zm20-4V92l20 30h-20Z" fill="#fff"/>`;
+  else if(kind==='hill')land=`<path d="m0 130 80-64 50 40 62-66 74 72 52-38 82 60v46H0Z" fill="${far}"/><path d="m192 40-24 25 16-4 10 9 12-8 12 3-26-25Z" fill="#fff"/><path d="m0 150 90-36 80 30 90-38 140 46v28H0Z" fill="${mid}"/><path d="M0 164c80-16 130-10 200-4s130 2 200-10v30H0Z" fill="${near}"/><path d="m52 164 12-30 12 30Zm28 2 10-24 10 24Zm222-6 12-30 12 30Zm28-2 9-22 9 22Z" fill="${near}"/>`;
+  else land=`<path d="M0 128h34v-22h26v-18h30v30h28V96h34v22h30V82h24v30h30V92h28v26h34v-16h30v20h28v-14h34v72H0Z" fill="${far}"/><path d="M0 146h26v-24h34v16h30v-28h26v34h34v-22h30v28h32V106h30v32h36v-18h28v24h30v-30h30v20h34v46H0Z" fill="${mid}"/><path d="m262 180 14-96 3-30 3 30 14 96h-8l-9-34-9 34Zm9-62h16v5h-16Z" fill="${near}"/><path d="M0 168h60v-12h44v10h70v-8h50v10h90v-12h46v10h40v14H0Z" fill="${near}"/>`;
+  return `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="180" fill="url(#${id})"/><circle cx="${300-(h%5)*18}" cy="${54+(h%3)*6}" r="20" fill="${sun}"/>${land}</svg>`;
+}
+function tp54Dday(t){
+  const now=todayISO();
+  if(now>t.end)return {text:'다녀온 여행',past:true};
+  if(now>=t.start)return {text:`여행 ${nights(t.start,now)+1}일차`};
+  return {text:`D-${nights(now,t.start)}`};
+}
+function tp54Dates(t){
+  const f=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}.${x.getDate()}`};
+  return t.start===t.end?f(t.start):`${f(t.start)} – ${f(t.end)}`;
+}
+function tp54Place(t){return esc([t.country,t.city].filter(Boolean).join(' '))}
+function tp54Stub(t){
+  return `<div class="ticket-stub"><div><span>${esc(String(t.start).slice(0,4))}년</span><b>${tp54Dates(t)}</b></div><div><span>기간</span><b>${nights(t.start,t.end)}박 ${tripDays(t.start,t.end)}일</b></div><div><span>인원</span><b>${esc(String(t.people||1))}명</b></div></div>`;
+}
+function tripCard(t){
+  const d=tp54Dday(t);
+  return `<button type="button" class="ticket" onclick="openTrip('${t.id}')"><div class="ticket-scene">${tp54Scene(t)}<span class="dday ${d.past?'past':''}">${d.text}</span></div><div class="ticket-main"><div><h3>${esc(t.name)}</h3><div class="ticket-place">${tp54Place(t)}</div></div><span class="ticket-go">${TP54_CHEVRON}</span></div>${tp54Stub(t)}</button>`;
+}
+function renderTripList(){
+  const now=todayISO(),all=[...state.trips].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+  const next=all.filter(t=>t.end>=now),past=all.filter(t=>t.end<now).reverse(),first=next[0],visited=getVisitedArchive().length;
+  let title='어디로 떠나볼까요?',sub='가고 싶은 곳을 모으고, 날짜별 코스로 정리해보세요.';
+  if(first){
+    const place=esc(first.city||first.name),left=nights(now,first.start);
+    title=first.start<=now?`${place} 여행 중이에요`:`${place} 여행까지 ${left}일 남았어요`;
+    const pool=(first.pool||[]).length,plans=(first.plans||[]).length;
+    sub=plans?`일정 ${plans}곳을 정해두었어요.`:pool?`모아둔 ${pool}곳을 날짜에 넣어보세요.`:'가고 싶은 곳부터 하나씩 모아보세요.';
+  }
+  $('#view').innerHTML=`<section class="list-head"><h1>${title}</h1><p>${sub}</p></section>
+    ${next.length?`<section class="trip-grid" aria-label="다가오는 여행">${next.map(tripCard).join('')}</section>`
+      :`<section class="first-trip"><div class="ticket-scene">${tp54Scene({city:'제주'})}</div><div><b>${past.length?'다음 여행을 준비해보세요':'첫 여행을 만들어보세요'}</b><p>여행지와 날짜만 정하면 바로 시작할 수 있어요.</p><button class="primary" onclick="openTripForm()">여행 만들기</button></div></section>`}
+    ${past.length?`<h2 class="list-title">다녀온 여행</h2><div class="list-rows">${past.map(t=>`<button type="button" class="list-row" onclick="openTrip('${t.id}')"><div class="list-thumb scene">${tp54Scene(t)}</div><div><b>${esc(t.name)}</b><small>${tp54Place(t)}, ${esc(String(t.start).slice(0,4))}년 ${tp54Dates(t)}</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button>`).join('')}</div>`:''}
+    ${visited?`<h2 class="list-title">여행 기록</h2><div class="list-rows"><button type="button" class="list-row" onclick="openArchive()"><div class="list-thumb">${tp54Svg(TP54_CATS['기타'])}</div><div><b>내가 갔던 곳</b><small>일정에 넣은 장소 ${visited}곳을 나라와 도시별로 볼 수 있어요.</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button></div>`:''}`;
+  $('#fab').innerHTML=next.length?`<button class="primary" onclick="openTripForm()">＋ 새 여행</button>`:'';
+}
+function renderTrip(){
+  const t=tp25EnsureRateSettings(normalizeTrip(trip()));if(!t){currentTripId=null;return render()}
+  tp23EnsureSettlementState(t);
+  const home=currentTab==='home',d=tp54Dday(t);
+  const edit=`<button class="trip-edit-icon" onclick="openTripEditForm()" aria-label="여행 정보 수정" title="여행 정보 수정">${tp54Svg('<path d="m4.500 19.500 3.800-.8L18.800 8.200a1.800 1.800 0 0 0 0-2.600l-.4-.4a1.800 1.800 0 0 0-2.600 0L5.300 15.700l-.8 3.800ZM14.700 6.300l3 3"/>')}</button>`;
+  const tabs=[['home','홈'],['plan','일정'],['pool','가고 싶은 곳'],['flight','항공'],['hotel','숙소'],['packing','준비물'],['expense','정산']];
+  $('#view').innerHTML=`<section class="trip-shell">
+    <div class="trip-page-nav"><button class="trip-page-back" onclick="currentTripId=null;archiveMode=false;render()"><span class="arr" aria-hidden="true">‹</span><span>여행 목록</span></button></div>
+    <div class="ticket trip-hero ${home?'':'compact'}"><div class="ticket-scene">${tp54Scene(t)}${home?`<span class="dday ${d.past?'past':''}">${d.text}</span>`:''}</div>
+      <div class="ticket-main"><div><h2>${esc(t.name)}</h2><div class="ticket-place">${home?tp54Place(t):`${tp54Dates(t)} (${nights(t.start,t.end)}박 ${tripDays(t.start,t.end)}일)`}</div></div>${edit}</div>${home?tp54Stub(t):''}</div>
+    <nav class="tab-grid" aria-label="여행 메뉴">${tabs.map(([k,n])=>`<button class="tab ${currentTab===k?'active':''}" ${currentTab===k?'aria-current="page"':''} onclick="setTab('${k}')">${n}</button>`).join('')}</nav>
+    ${currentTab==='expense'?tp23ExpenseSettingsStrip(t):''}<section id="tabContent"></section>
+  </section>`;
+  $('#fab').innerHTML='';renderTab();
+}
+function renderPoolCards(arr){
+  const t=trip();
+  return `<div class="pool-grid">${arr.map(p=>{
+    tp38EnsureReservation(p);
+    const scheduled=tp38IsPoolScheduled(p,t);
+    return `<article class="item pool-card ${scheduled?'scheduled':''}"><div class="pool-head">${tp54CatIcon(p.category)}<div><div class="pool-title">${esc(p.placeName)}</div><div class="pool-meta">${esc(p.category||'기타')}</div><div class="pool-status-row-v38">${scheduled?tp40ScheduledBadge(p,t):''}${tp38ReservationBadge(p)}</div></div></div>
+      ${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
+      <div class="row-actions">${scheduled?'':`<button class="main" onclick="tp38OpenAssignPool(['${p.id}'])">일정에 추가</button>`}<a target="_blank" rel="noopener" href="${esc(tp40PoolMapUrl(p,t))}">지도</a><button onclick="openPoolForm('${p.id}')">수정</button><button class="del" onclick="deletePool('${p.id}')">삭제</button></div></article>`;
+  }).join('')}</div>`;
+}
+const tp54RenderClustersBase=renderClusters;
+renderClusters=function(clusters,mode){return `<div class="cluster-grid">${tp54RenderClustersBase(clusters,mode)}</div>`};
+const tp54PlanCardBase=planCard;
+planCard=function(p){return tp54PlanCardBase(p).replace('<span class="badge">',`<span class="badge ${tp54CatClass(p.category)}">`)};
+
+function tp20RenderFlights(){
+  const t=trip(),flights=[...t.flights].sort((a,b)=>String((a.date||'')+(a.departTime||'')).localeCompare(String((b.date||'')+(b.departTime||''))));
+  const plane=tp54Svg('<path d="m3 13 18-8-5.500 15-3.500-6-9-1Zm9 1 4-4"/>');
+  return `<div class="section-card transport-tab-card"><div class="section-head"><h3>항공편</h3><div class="actions"><button class="mini-btn" onclick="openFlightForm()">＋ 항공편 추가</button></div></div>
+    ${flights.length?`<div class="transport-list">${flights.map(f=>`<article class="transport-row"><div class="row-head"><b>${esc([f.airline||'항공편',f.flightNo].filter(Boolean).join(' '))}</b><span>${fmt(f.date)}</span></div>
+      <div class="flight-pass"><div><b>${esc(f.from||'출발')}</b><span>${esc(tp34FormatFlightTime(f.departTime))}</span></div>${plane}<div><b>${esc(f.to||'도착')}</b><span>${esc(tp34FormatFlightTime(f.arriveTime))}</span></div></div>
+      <div class="row-actions"><button onclick="openFlightForm(${esc(JSON.stringify(f.id))})">수정</button><button class="del" onclick="deleteItem('flights',${esc(JSON.stringify(f.id))})">삭제</button></div></article>`).join('')}</div>`:`<div class="empty-note2">타고 갈 항공편을 추가하면<br>홈에서 바로 확인할 수 있어요.</div>`}</div>`;
+}
+function tp20RenderHotels(){
+  const t=trip(),items=[...t.hotels].sort((a,b)=>String(a.checkin).localeCompare(String(b.checkin)));
+  return `<div class="section-card transport-tab-card"><div class="section-head"><h3>숙소</h3><div class="actions"><button class="mini-btn" onclick="openHotelForm()">＋ 숙소 추가</button></div></div>
+    ${items.length?`<div class="transport-list">${items.map(h=>`<article class="transport-row"><div class="row-head"><b>${esc(h.name||'숙소')}</b><span>${tp20NightCount(h.checkin,h.checkout)}박</span></div>${h.address?`<div class="itemline">${esc(h.address)}</div>`:''}
+      <div class="itemline">${fmt(h.checkin)} 체크인, ${fmt(h.checkout)} 체크아웃</div>
+      <div class="row-actions"><a class="main" href="${esc(tp36HotelMapUrl(h,t))}" target="_blank" rel="noopener">지도</a><button onclick="openHotelForm(${esc(JSON.stringify(h.id))})">수정</button><button class="del" onclick="deleteItem('hotels',${esc(JSON.stringify(h.id))})">삭제</button></div></article>`).join('')}</div>`:`<div class="empty-note2">머물 숙소를 추가하면<br>홈에서 체크인 날짜를 바로 볼 수 있어요.</div>`}</div>`;
+}
+function openHotelForm(id=null){
+  const t=trip(),h=id?t.hotels.find(x=>x.id===id):null;
+  openSheet(`<h2>${h?'숙소 수정':'숙소 추가'}</h2><form id="hotelForm"><div class="field"><label>숙소명</label><input name="name" required value="${esc(h?.name||'')}"></div><div class="grid2"><div class="field"><label>체크인</label><input type="date" name="checkin" value="${esc(h?.checkin||t.start)}" required></div><div class="field"><label>체크아웃</label><input type="date" name="checkout" value="${esc(h?.checkout||t.end)}" required></div></div><div class="field"><label>주소/지역</label><input name="address" value="${esc(h?.address||'')}"></div><div class="form-actions"><button type="button" class="ghost" onclick="closeSheet()">취소</button><button class="primary">저장</button></div></form>`);
+  $('#hotelForm').onsubmit=e=>{
+    e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget)),cur=trip();
+    if(d.checkout<d.checkin)return toast('체크아웃 날짜를 확인해주세요');
+    const target=h?cur.hotels.find(x=>x.id===h.id):null,moved=!target||target.name!==d.name||(target.address||'')!==d.address;
+    if(moved)d.mapsUrl=mapsSearch(d.name+' '+(d.address||cur.destination));
+    if(target)Object.assign(target,d);else cur.hotels.push({id:uid(),...d});
+    save();closeSheet();renderTab();toast(target?'숙소를 수정했어요':'숙소를 추가했어요');
+  };
+}
+function openSettings(){
+  const connected=!!getApiKey();
+  openSheet(`<h2>설정</h2><div class="setting-list">
+    <button type="button" class="setting-row" onclick="closeSheet();tpOpenCloudModal()"><span><b>계정과 여행 공유</b><small>${tpCloudSession?esc(tpCloudSession.user?.email||'로그인됨'):'로그인하면 여행이 저장되고 함께 쓸 수 있어요.'}</small></span><span>${tpCloudSession?'관리':'로그인'}</span></button>
+    <div class="setting-row"><span><b>Google 지도</b><small>${connected?'장소 검색과 지도, 이동시간 계산을 쓸 수 있어요.':'로그인하면 자동으로 연결돼요.'}${tripPocketGoogleMapsKeyError?`<br>${esc(tripPocketGoogleMapsKeyError)}`:''}</small></span><span>${connected?'연결됨':'연결 안 됨'}</span></div>
+    <button type="button" class="setting-row" onclick="closeSheet();openBackupModal()"><span><b>데이터 백업</b><small>여행 데이터를 파일로 저장하거나 다시 불러와요.</small></span><span>열기</span></button>
+  </div>`);
+}
+$('#settingsBtn').onclick=()=>openSettings();
+const tp54CloudButtonBase=tpCloudUpdateButton;
+tpCloudUpdateButton=function(){tp54CloudButtonBase();const el=document.getElementById('cloudBtnLabel');if(el)el.textContent=tpCloudSession?'공유':'로그인'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheetBack').classList.contains('open'))closeSheet()});
+tpCloudUpdateButton();
+if(!$('#sheetBack').classList.contains('open'))render();
 </script>
 
 </body>
