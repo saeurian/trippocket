@@ -2202,6 +2202,27 @@ button.flow-main[aria-expanded=true] small{white-space:normal}
 .flow-row.is-done .flow-main b,.flow-row.is-done .flow-time{color:var(--muted);font-weight:500}.flow-row.is-done .flow-dot{background:#e4f5ea;color:#24693f}
 .done-reset{border:0;background:transparent;color:var(--muted);font-size:13px;min-height:40px;padding:0;margin-top:4px}
 @media(min-width:760px){.today-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.flow-day.with-map .course-map{height:440px}}
+/* v58 후기와 즐겨찾기 */
+.review-box{background:#f6f8fb;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#2c3a55}
+.review-box b{display:block;font-size:13px;font-weight:600;color:var(--muted);white-space:normal}.review-box span{color:var(--muted)}
+.review-box.past{background:#fff7e0}.review-box.past b{color:#7a5600}
+.pool-card>.review-box{margin:12px 0 0}.candidate .review-box{margin:8px 0 0;text-align:left}
+.fav-check{display:block;position:relative;margin:0 0 4px;cursor:pointer}.fav-check input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;margin:0;cursor:pointer}
+.fav-check span{display:flex;align-items:center;gap:8px;min-height:50px;border:1px solid #cfd7e5;border-radius:12px;padding:0 14px;font-size:15px;font-weight:600}
+.fav-check svg,.star svg,.star-on svg,.suggest-link svg{fill:none;color:#8592a8}
+.fav-check input:checked+span{background:#fff7e0;border-color:#e0a100}.fav-check input:checked+span svg,.star.on svg,.star-on svg{fill:#f5b400;color:#d99a00}
+.fav-check input:focus-visible+span{outline:3px solid #a9bcf8;outline-offset:2px}
+.star{margin:-6px -8px 0 auto;width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;flex:none}.star:hover{background:#f2f5fa}
+.archive-head{padding:12px 0 18px}.archive-filter{margin-bottom:16px;display:grid;gap:12px}.archive-filter .grid2{grid-template-columns:1fr 1fr!important}
+.archive-card .pool-head>div:nth-child(2){min-width:0;flex:1}
+.visits{margin-top:12px;border-top:1px solid var(--line)}.visit{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0}.visit+.visit{border-top:1px solid var(--line)}
+.visit>div{min-width:0;padding-top:4px}.visit small{font-size:13px;color:var(--muted);line-height:1.5}.visit p{margin:4px 0 0;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.visit button{flex:none;border:0;background:transparent;color:var(--blue);font-size:14px;font-weight:600;min-height:44px;margin:-8px 0;padding:0 4px}
+.archive-card .row-actions{margin-top:0}
+.suggest-link{border:1px solid var(--line)!important;border-radius:16px;margin:0 0 14px}.suggest-link .list-thumb{background:#fff7e0}.suggest-link .list-thumb svg{fill:#f5b400;color:#d99a00}
+.setting-row.suggest{align-items:flex-start}.setting-row.suggest>span{min-width:0}.suggest em{display:block;font-style:normal;font-size:14px;line-height:1.55;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.suggest .mini-btn{flex:none}.suggest .mini-btn:disabled{background:#eef1f7;color:var(--muted)}.star-on svg{width:17px;height:17px;vertical-align:-3px;margin-right:3px}
+.setting-row:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -5178,7 +5199,7 @@ function tp53OpenReassign(d){
     });
     if(cur.plans.some(p=>!target.get(p.id)))return toast('모든 일정의 날짜를 선택해주세요');
     const removed=[...target.values()].filter(x=>x==='remove').length;
-    if(removed&&!confirm(`${removed}곳을 일정에서 뺄까요?\n\n장소는 가고 싶은 곳에 남고, 일정에 적어둔 시간과 메모는 사라집니다.`))return;
+    if(removed&&!confirm(`${removed}곳을 일정에서 뺄까요?\n\n장소는 가고 싶은 곳에 남고, 일정에 적어둔 시간, 메모, 후기는 사라집니다.`))return;
     tp53CommitTripEdit(d,target);
   };
 }
@@ -7996,7 +8017,7 @@ function renderTripList(){
     ${next.length?`<section class="trip-grid" aria-label="다가오는 여행">${next.map(tripCard).join('')}</section>`
       :`<section class="first-trip"><div class="ticket-scene">${tp54Scene({city:'제주'})}</div><div><b>${past.length?'다음 여행을 준비해보세요':'첫 여행을 만들어보세요'}</b><p>여행지와 날짜만 정하면 바로 시작할 수 있어요.</p><button class="primary" onclick="openTripForm()">여행 만들기</button></div></section>`}
     ${past.length?`<h2 class="list-title">다녀온 여행</h2><div class="list-rows">${past.map(t=>`<button type="button" class="list-row" onclick="openTrip('${t.id}')"><div class="list-thumb scene">${tp54Scene(t)}</div><div><b>${esc(t.name)}</b><small>${tp54Place(t)}, ${esc(String(t.start).slice(0,4))}년 ${tp54Dates(t)}</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button>`).join('')}</div>`:''}
-    ${visited?`<h2 class="list-title">여행 기록</h2><div class="list-rows"><button type="button" class="list-row" onclick="openArchive()"><div class="list-thumb">${tp54Svg(TP54_CATS['기타'])}</div><div><b>내가 갔던 곳</b><small>일정에 넣은 장소 ${visited}곳을 나라와 도시별로 볼 수 있어요.</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button></div>`:''}`;
+    ${all.length?`<h2 class="list-title">여행 기록</h2><div class="list-rows"><button type="button" class="list-row" onclick="openArchive()"><div class="list-thumb">${tp54Svg(TP54_CATS['기타'])}</div><div><b>내가 갔던 곳</b><small>${visited?`다녀온 곳 ${visited}곳의 후기와 즐겨찾기를 볼 수 있어요.`:'다녀온 곳과 후기가 여기에 모여요.'}</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button></div>`:''}`;
   $('#fab').innerHTML=next.length?`<button class="primary" onclick="openTripForm()">＋ 새 여행</button>`:'';
 }
 function renderTrip(){
@@ -8121,8 +8142,8 @@ function tp55FlowRows(t,d,mini=false){
     return `<div class="plan-row flow-row ${tp57Done(p)?'is-done':''}" data-plan="${p.id}" data-date="${p.date}">${gap}
       <button type="button" class="flow-time ${p.time?'':'none'}" onclick="openPlanForm('${p.id}')" aria-label="${esc(p.placeName||'일정')} 시간 ${p.time?'수정':'정하기'}">${esc(p.time||'미정')}</button>${dot}
       <div class="flow-cell"><button type="button" class="flow-main" aria-expanded="${open}" onclick="tp55Toggle(this,'${p.id}')">${name}</button>${meta}</div>${tp41DragHandle()}
-      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}
-        <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a><button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
+      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}${p.review?`<div class="review-box"><b>내 후기</b>${esc(p.review)}</div>`:''}${tp58PastBox(p,t)}
+        <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a><button onclick="tp58OpenReview('${t.id}','${p.id}')">후기</button><button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
   }).join('');
 }
 function tp55Toggle(btn,id){
@@ -8211,7 +8232,7 @@ function renderPoolCards(arr){
     tp38EnsureReservation(p);
     const plans=tp38PoolPlanMatches(p,t);
     return `<article class="item pool-card ${plans.length?'scheduled':''}"><div class="pool-head">${tp54CatIcon(p.category)}<div><div class="pool-title">${esc(p.placeName)}</div><div class="pool-meta">${esc(p.category||'기타')}</div><div class="pool-status-row-v38">${plans.length?tp40ScheduledBadge(p,t):''}${tp38ReservationBadge(p)}</div></div></div>
-      ${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
+      ${tp58PastBox(p,t)}${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
       ${plans.length?'':`<div class="assign"><span>언제 갈까요?</span><div class="assign-days">${range.map((d,i)=>`<button type="button" onclick="tp38CommitPoolPlans(['${p.id}'],'${d}')" aria-label="${esc(p.placeName)} ${i+1}일차 ${fmt(d)}에 넣기">${i+1}일차${counts[d]?`<small>${counts[d]}곳</small>`:''}</button>`).join('')}</div></div>`}
       <div class="row-actions">${plans.length?`<button class="main" onclick="tp38OpenPlanAt('${plans[0].date}')">일정 보기</button>`:''}<a target="_blank" rel="noopener" href="${esc(tp40PoolMapUrl(p,t))}">지도</a><button onclick="openPoolForm('${p.id}')">수정</button><button class="del" onclick="deletePool('${p.id}')">삭제</button></div></article>`;
   }).join('')}</div>`;
@@ -8294,7 +8315,7 @@ function tp57SetDone(id,done){
   const t=trip(),p=t?.plans.find(x=>x.id===id);if(!p)return;const tripId=t.id;
   if(done)p.doneDate=p.date;else delete p.doneDate;
   save();const y=window.scrollY;renderTab();window.scrollTo(0,y);
-  if(done)tp55Undo(`${p.placeName||'일정'}에 다녀왔어요`,()=>{if(trip()?.id===tripId)tp57SetDone(id,false);else{const q=state.trips.find(x=>x.id===tripId)?.plans.find(x=>x.id===id);if(q){delete q.doneDate;save()}}});
+  if(done)tp58OpenReview(tripId,id,true);
 }
 const tp57RenderHomeBase=renderHome;
 renderHome=function(){
@@ -8320,6 +8341,132 @@ function tp57Refresh(){
 }
 setInterval(tp57Refresh,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tp57Refresh()});
+
+/* ===== v58 내가 갔던 곳: 후기, 즐겨찾기, 다음 여행에서 다시 보기 =====
+   후기(plan.review)와 즐겨찾기(plan.favorite)는 일정에 저장해 여행과 함께 동기화한다. */
+let tp58FavOnly=false;
+const TP58_STAR='<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8L12 3.500Z"/></svg>';
+const tp58Visited=p=>!!p.review||tp57Done(p)||(!!p.date&&p.date<todayISO());
+const tp58Name=x=>String(x.placeName||'').trim().toLowerCase();
+const tp58City=x=>[x.country,x.city].map(v=>String(v||'').trim().toLowerCase()).join('|');
+const tp58Date=d=>{const [y,m,n]=String(d).split('-').map(Number);return `${y}년 ${m}월 ${n}일`};
+/* 체인점처럼 이름만 같은 다른 장소는 묶지 않는다. */
+function tp58Same(a,ca,b,cb){
+  if(a.googlePlaceId&&b.googlePlaceId)return a.googlePlaceId===b.googlePlaceId;
+  if(!tp58Name(a)||tp58Name(a)!==tp58Name(b))return false;
+  if(tp48HasCoords(a)&&tp48HasCoords(b))return distanceKm(+a.lat,+a.lng,+b.lat,+b.lng)<.15;
+  return ca===cb;
+}
+function getVisitedArchive(){
+  const out=[];
+  (state.trips||[]).forEach(t=>{normalizeTrip(t);const c=tp58City(t);t.plans.forEach(p=>{
+    if(!tp58Visited(p))return;
+    let rec=out.find(x=>tp58Same(x,x.cityKey,p,c));
+    if(!rec){rec={key:p.id,cityKey:c,country:t.country||'',city:t.city||'',placeName:p.placeName||'일정',category:p.category||'기타',address:'',lat:null,lng:null,mapsUrl:'',googlePlaceId:'',weekdayHours:[],openingPeriods:[],visits:[],favorite:false};out.push(rec)}
+    ['address','mapsUrl','googlePlaceId'].forEach(k=>{if(!rec[k]&&p[k])rec[k]=p[k]});
+    if(!tp48HasCoords(rec)&&tp48HasCoords(p)){rec.lat=p.lat;rec.lng=p.lng}
+    if(p.openingPeriods?.length)rec.openingPeriods=p.openingPeriods;if(p.weekdayHours?.length)rec.weekdayHours=p.weekdayHours;
+    rec.visits.push({tripId:t.id,tripName:t.name,plan:p});if(p.favorite)rec.favorite=true;
+  })});
+  out.forEach(x=>{x.visits.sort((a,b)=>String(b.plan.date).localeCompare(String(a.plan.date)));if(!x.mapsUrl)x.mapsUrl=mapsSearch([x.placeName,x.country,x.city].join(' '))});
+  return out.sort((a,b)=>String(b.visits[0].plan.date).localeCompare(String(a.visits[0].plan.date)));
+}
+function tp58Past(p,t){
+  const rec=getVisitedArchive().find(x=>tp58Same(x,x.cityKey,p,tp58City(t)));if(!rec)return null;
+  const visits=rec.visits.filter(v=>v.plan.id!==p.id&&v.tripId!==t.id);
+  return visits.length?{rec,visits}:null;
+}
+function tp58PastBox(p,t){
+  const past=tp58Past(p,t);if(!past)return '';
+  const v=past.visits.find(x=>x.plan.review)||past.visits[0];
+  return `<div class="review-box past"><b>${past.rec.favorite?'즐겨찾기한 곳, ':''}${tp58Date(v.plan.date)}에 갔어요</b>${v.plan.review?esc(v.plan.review):'<span>남긴 후기가 없어요.</span>'}</div>`;
+}
+function tp58Refresh(){const y=window.scrollY;if(archiveMode)renderArchive();else if(trip())renderTab();else render();window.scrollTo(0,y)}
+function tp58SetFav(rec,on){
+  rec.visits.forEach(v=>{delete v.plan.favorite});if(on)rec.visits[0].plan.favorite=true;
+}
+function tp58ToggleFav(key){
+  const rec=getVisitedArchive().find(x=>x.key===key);if(!rec)return;const on=!rec.favorite;
+  tp58SetFav(rec,on);save();tp58Refresh();toast(on?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요');
+}
+function tp58OpenReview(tripId,planId,justDone=false){
+  const find=()=>state.trips.find(x=>x.id===tripId)?.plans.find(x=>x.id===planId),p=find();if(!p)return;
+  const rec=()=>getVisitedArchive().find(x=>x.visits.some(v=>v.plan.id===planId));
+  openSheet(`<h2>${justDone?`${esc(p.placeName||'이곳')}, 어땠어요?`:`${esc(p.placeName||'일정')} 후기`}</h2><form id="reviewForm">
+    <div class="field"><label for="reviewText">후기</label><textarea id="reviewText" name="review" maxlength="1000" rows="4" placeholder="좋았던 메뉴, 대기 시간, 다음에 알아두면 좋은 점">${esc(p.review||'')}</textarea></div>
+    <label class="fav-check"><input type="checkbox" name="favorite" ${rec()?.favorite||p.favorite?'checked':''}><span>${TP58_STAR}즐겨찾기에 넣기</span></label>
+    ${justDone?'<button type="button" class="text-danger" id="reviewUndo">잘못 눌렀어요. 다녀온 표시 취소</button>':''}
+    <div class="form-actions"><button type="button" class="ghost" onclick="closeSheet()">${justDone?'건너뛰기':'취소'}</button><button class="primary">저장</button></div></form>`);
+  const undo=document.getElementById('reviewUndo');
+  if(undo)undo.onclick=()=>{const q=find();if(q){delete q.doneDate;save()}closeSheet();tp58Refresh();toast('다녀온 표시를 취소했어요')};
+  document.getElementById('reviewForm').onsubmit=e=>{
+    e.preventDefault();const q=find();if(!q){closeSheet();return toast('일정이 삭제되어 저장하지 못했어요')}
+    const fd=new FormData(e.currentTarget),text=String(fd.get('review')||'').trim(),fav=fd.has('favorite');
+    if(text)q.review=text;else delete q.review;
+    const r=rec();if(r)tp58SetFav(r,fav);else if(fav)q.favorite=true;else delete q.favorite;
+    save();closeSheet();tp58Refresh();toast(text?'후기를 저장했어요':fav?'즐겨찾기에 넣었어요':'저장했어요');
+  };
+}
+function deletePlan(id){
+  const t=trip(),p=t?.plans.find(x=>x.id===id);if(!p)return;
+  if(!confirm(p.review||p.favorite?`「${p.placeName||'일정'}」 일정을 삭제할까요?\n\n적어둔 후기와 즐겨찾기도 함께 삭제됩니다.`:'삭제할까요?'))return;
+  t.plans=t.plans.filter(x=>x.id!==id);save();renderTab();
+}
+
+/* 갔던 곳을 다음 여행의 가고 싶은 곳에 담는다. */
+function tp58Has(t,rec){const c=tp58City(t);return (t.pool||[]).some(x=>tp58Same(x,c,rec,rec.cityKey))||(t.plans||[]).some(x=>tp58Same(x,c,rec,rec.cityKey))}
+function tp58Put(tripId,key){
+  const t=state.trips.find(x=>x.id===tripId),rec=getVisitedArchive().find(x=>x.key===key);if(!t||!rec)return false;
+  if(tp58Has(t,rec)){toast('이미 담겨 있어요');return false}
+  t.pool.push(tp38EnsureReservation({id:uid(),createdAt:Date.now(),placeName:rec.placeName,category:rec.category,memo:'',reserved:false,reservationRequired:false,reservationDone:false,googlePlaceId:rec.googlePlaceId,address:rec.address,lat:rec.lat,lng:rec.lng,mapsUrl:rec.mapsUrl,weekdayHours:rec.weekdayHours,openingPeriods:rec.openingPeriods,distanceClusterId:null,smartClusterId:null}));
+  refreshLocationGroupsAfterPoolChange(t);return true;
+}
+function tp58OpenAdd(key){
+  const rec=getVisitedArchive().find(x=>x.key===key);if(!rec)return;
+  const trips=state.trips.filter(t=>t.end>=todayISO()).sort((a,b)=>(tp58City(b)===rec.cityKey)-(tp58City(a)===rec.cityKey)||String(a.start).localeCompare(String(b.start)));
+  openSheet(`<h2>어느 여행에 담을까요?</h2>${trips.length?`<div class="setting-list">${trips.map(t=>{const has=tp58Has(t,rec);return `<button type="button" class="setting-row" ${has?'disabled':''} onclick="if(tp58Put('${t.id}','${rec.key}')){closeSheet();toast('가고 싶은 곳에 담았어요')}"><span><b>${esc(t.name)}</b><small>${tp54Place(t)}, ${tp54Dates(t)}</small></span><span>${has?'담겨 있음':'담기'}</span></button>`}).join('')}</div>`:'<div class="empty-note2">예정된 여행이 없어요.<br>새 여행을 만들면 바로 담을 수 있어요.</div>'}`);
+}
+function tp58Suggest(t){const c=tp58City(t);return getVisitedArchive().filter(x=>x.cityKey===c&&x.visits.some(v=>v.tripId!==t.id)&&!tp58Has(t,x)).sort((a,b)=>b.favorite-a.favorite)}
+function tp58OpenSuggest(){
+  const t=trip(),list=tp58Suggest(t);
+  openSheet(`<h2>${esc(t.city||'이 도시')}에서 가본 곳</h2>${list.length?`<div class="setting-list">${list.map(x=>{const v=x.visits.find(y=>y.plan.review)||x.visits[0];return `<div class="setting-row suggest"><span><b>${x.favorite?`<i class="star-on">${TP58_STAR}</i>`:''}${esc(x.placeName)}</b><small>${esc(x.category)}, ${tp58Date(v.plan.date)}</small>${v.plan.review?`<em>${esc(v.plan.review)}</em>`:''}</span><button type="button" class="mini-btn" onclick="if(tp58Put('${t.id}','${x.key}')){this.disabled=true;this.textContent='담았어요';tp58Refresh()}">담기</button></div>`}).join('')}</div>`:'<div class="empty-note2">모두 담았어요.</div>'}`);
+}
+const tp58RenderPoolBase=renderPool;
+renderPool=function(){
+  const html=tp58RenderPoolBase(),list=tp58Suggest(trip());if(!list.length)return html;
+  const fav=list.filter(x=>x.favorite).length;
+  return html.replace('<div class="view-tabs">',`<button type="button" class="list-row suggest-link" onclick="tp58OpenSuggest()"><div class="list-thumb">${TP58_STAR}</div><div><b>${esc(trip().city||'이 도시')}에서 가본 곳 ${list.length}곳</b><small>${fav?`즐겨찾기 ${fav}곳, `:''}후기를 보고 다시 담아보세요.</small></div><span class="ticket-go">${TP54_CHEVRON}</span></button><div class="view-tabs">`);
+};
+/* 장소 검색 결과에도 가본 곳인지 알려준다. */
+const tp58CandidatesBase=showPlaceCandidates;
+showPlaceCandidates=function(places,mode,editId){
+  tp58CandidatesBase(places,mode,editId);const all=getVisitedArchive();
+  document.querySelectorAll('#sheetContent .candidate').forEach((el,i)=>{
+    const rec=places[i]?.id&&all.find(x=>x.googlePlaceId===places[i].id);if(!rec)return;
+    const v=rec.visits.find(x=>x.plan.review)||rec.visits[0];
+    el.insertAdjacentHTML('beforeend',`<div class="review-box past"><b>${rec.favorite?'즐겨찾기한 곳, ':''}${tp58Date(v.plan.date)}에 갔어요</b>${esc(v.plan.review||'')}</div>`);
+  });
+};
+function renderArchive(){
+  const all=getVisitedArchive(),uniq=a=>['전체',...new Set(a.filter(Boolean))];
+  const countries=uniq(all.map(x=>x.country));if(!countries.includes(archiveCountry))archiveCountry='전체';
+  const cities=uniq(all.filter(x=>archiveCountry==='전체'||x.country===archiveCountry).map(x=>x.city));if(!cities.includes(archiveCity))archiveCity='전체';
+  const base=all.filter(x=>(archiveCountry==='전체'||x.country===archiveCountry)&&(archiveCity==='전체'||x.city===archiveCity));
+  const cats=uniq(base.map(x=>x.category));if(!cats.includes(archiveCategory))archiveCategory='전체';
+  const rows=base.filter(x=>(archiveCategory==='전체'||x.category===archiveCategory)&&(!tp58FavOnly||x.favorite)),opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+  $('#view').innerHTML=`<div class="trip-page-nav"><button class="trip-page-back" onclick="archiveMode=false;render()"><span class="arr" aria-hidden="true">‹</span><span>여행 목록</span></button></div>
+    <section class="list-head archive-head"><h1>내가 갔던 곳</h1><p>일정에 넣은 곳 중 날짜가 지났거나 다녀왔다고 표시한 곳만 모여요.</p></section>
+    ${all.length?`<div class="archive-filter"><div class="grid2"><select aria-label="나라" onchange="setArchiveCountry(this.value)">${opt(countries,archiveCountry).replace('>전체<','>모든 나라<').replace('<option','<option value="전체"')}</select><select aria-label="도시" onchange="setArchiveCity(this.value)">${opt(cities,archiveCity).replace('>전체<','>모든 도시<').replace('<option','<option value="전체"')}</select></div>
+      <div class="filter-chips"><button class="filter-chip ${tp58FavOnly?'active':''}" aria-pressed="${tp58FavOnly}" onclick="tp58FavOnly=!tp58FavOnly;renderArchive()">★ 즐겨찾기 ${base.filter(x=>x.favorite).length}</button>${cats.map(x=>`<button class="filter-chip ${x===archiveCategory?'active':''}" onclick="setArchiveCategory('${esc(x)}')">${esc(x)}</button>`).join('')}</div></div>
+    ${rows.length?`<div class="pool-grid">${rows.map(tp58ArchiveCard).join('')}</div>`:`<div class="empty-note2">${tp58FavOnly?'즐겨찾기한 곳이 없어요.<br>별을 누르면 여기에 모여요.':'조건에 맞는 곳이 없어요.'}</div>`}`
+    :'<div class="empty-note2">아직 다녀온 곳이 없어요.<br>여행 중 홈에서 ‘다녀왔어요’를 누르거나<br>일정 날짜가 지나면 여기에 모여요.</div>'}`;
+  $('#fab').innerHTML='';
+}
+function tp58ArchiveCard(x){
+  return `<article class="item pool-card archive-card"><div class="pool-head">${tp54CatIcon(x.category)}<div><div class="pool-title">${esc(x.placeName)}</div><div class="pool-meta">${esc([x.country,x.city].filter(Boolean).join(' '))}, ${esc(x.category)}${x.visits.length>1?`, ${x.visits.length}번 방문`:''}</div></div><button type="button" class="star ${x.favorite?'on':''}" aria-pressed="${x.favorite}" aria-label="${esc(x.placeName)} 즐겨찾기" onclick="tp58ToggleFav('${x.key}')">${TP58_STAR}</button></div>
+    <div class="visits">${x.visits.map(v=>`<div class="visit"><div><small>${tp58Date(v.plan.date)}, ${esc(v.tripName||'여행')}</small>${v.plan.review?`<p>${esc(v.plan.review)}</p>`:''}</div><button type="button" onclick="tp58OpenReview('${v.tripId}','${v.plan.id}')">${v.plan.review?'수정':'후기 쓰기'}</button></div>`).join('')}</div>
+    <div class="row-actions"><button class="main" onclick="tp58OpenAdd('${x.key}')">다음 여행에 담기</button><a target="_blank" rel="noopener" href="${esc(x.mapsUrl)}">지도</a></div></article>`;
+}
 if(!$('#sheetBack').classList.contains('open'))render();
 </script>
 
