@@ -2170,6 +2170,17 @@ button.flow-main[aria-expanded=true] small{white-space:normal}
 .pool-grid,.cluster-grid,.transport-list{grid-template-columns:minmax(0,1fr)}
 .pool-grid>*,.cluster-grid>*{min-width:0}
 @media(min-width:760px){.pool-grid,.cluster-grid,.transport-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v56 예약은 작은 표시만, 자세한 내용은 시트에서 */
+.flow-cell{min-width:0;padding-bottom:8px}.flow-cell .flow-main{display:block;width:100%;min-height:0;padding:7px 4px 0}
+.flow-meta{display:flex;align-items:flex-start;gap:6px;padding:1px 4px 0;min-height:24px}.flow-meta small{flex:1;min-width:0;font-size:13px;line-height:24px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-main[aria-expanded]+.flow-meta small{cursor:pointer}.flow-main[aria-expanded=true]+.flow-meta small{white-space:pre-line;line-height:1.6}
+.flow-cell .flow-tags{padding:0 4px}
+.flow-res{flex:none;border:0;background:transparent;padding:10px 0;margin:-10px 0;min-height:44px;display:flex;align-items:center;position:relative;z-index:1}
+.flow-res span{font-size:12px;font-weight:600;border-radius:6px;padding:4px 7px;background:#fff2df;color:#8f5306;white-space:nowrap}.flow-res.done span{background:#e4f5ea;color:#24693f}
+.res-state{display:inline-block;font-size:14px;font-weight:600;border-radius:8px;padding:7px 12px;background:#fff2df;color:#8f5306}.res-state.done{background:#e4f5ea;color:#24693f}
+.res-info{margin:14px 0 0}.res-info>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}.res-info>div:first-child{border-top:0}
+.res-info dt{color:var(--muted)}.res-info dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.res-info a{color:var(--blue)}
+.sheet .form-actions .res-undo{flex:1 1 0}
 </style>
 </head>
 <body>
@@ -8082,15 +8093,16 @@ function tp55FlowRows(t,d,mini=false){
     if(x.kind==='hotel'){prev=null;return `<div class="flow-row flow-fixed"><span class="flow-time"></span><span class="flow-dot">${tp54Svg(TP55_BED)}</span><div class="flow-main"><b>${esc(x.h.name||'숙소')}</b><small>${x.label}</small></div></div>`}
     if(x.kind==='flight'){prev=null;return `<div class="flow-row flow-fixed"><span class="flow-time">${esc(x.f.departTime||'')}</span><span class="flow-dot">${tp54Svg(TP55_PLANE)}</span><div class="flow-main"><b>${esc(x.f.from||'출발')}에서 ${esc(x.f.to||'도착')}</b><small>${esc([x.f.airline,x.f.flightNo].filter(Boolean).join(' ')||'항공편')}${x.f.arriveTime?`, ${esc(x.f.arriveTime)} 도착`:''}</small></div></div>`}
     const p=tp38EnsureReservation(x.p),gap=prev?tp55Gap(prev,p,lastMin):'';prev=p;lastMin=tp55Min(p.time)??lastMin;
-    const tags=`${next===x?'<span class="flow-tag next">다음 일정</span>':''}${p.reservationRequired?`<span class="flow-tag ${p.reservationDone?'done':''}" data-res-tag="${esc(p.id)}">${p.reservationDone?'예약 완료':'예약 필요'}</span>`:''}${tp55Closed(p)?'<span class="flow-tag closed">이날 휴무</span>':''}`;
-    const main=`<b>${esc(p.placeName||'일정')}</b><small>${esc(p.category||'기타')}${p.memo?', '+esc(p.memo):''}</small><div class="flow-tags">${tags}</div>`;
+    const tags=`${next===x?'<span class="flow-tag next">다음 일정</span>':''}${tp55Closed(p)?'<span class="flow-tag closed">이날 휴무</span>':''}`;
+    const res=p.reservationRequired?`<button type="button" class="flow-res ${p.reservationDone?'done':''}" data-res-tag="${esc(p.id)}" onclick="tp56OpenReservation('${p.id}')" aria-label="${esc(p.placeName||'일정')} 예약 정보 보기"><span>${p.reservationDone?'예약됨':'예약 전'}</span></button>`:'';
+    const name=`<b>${esc(p.placeName||'일정')}</b>`,meta=`<div class="flow-meta">${res}<small ${mini?'':`onclick="tp55Toggle(this.closest('.flow-cell').querySelector('.flow-main'),'${p.id}')"`}>${esc(p.category||'기타')}${p.memo?', '+esc(p.memo):''}</small></div><div class="flow-tags">${tags}</div>`;
     const dot=`<span class="flow-dot ${tp54CatClass(p.category)}">${x.n}</span>`;
-    if(mini)return `<div class="flow-row">${gap}<span class="flow-time ${p.time?'':'none'}">${esc(p.time||'미정')}</span>${dot}<div class="flow-main">${main}</div></div>`;
+    if(mini)return `<div class="flow-row">${gap}<span class="flow-time ${p.time?'':'none'}">${esc(p.time||'미정')}</span>${dot}<div class="flow-cell"><div class="flow-main">${name}</div>${meta}</div></div>`;
     const open=tp55Open.has(p.id),h=hoursForDate(p.date,p.weekdayHours||[],p.openingPeriods||[]);
     return `<div class="plan-row flow-row" data-plan="${p.id}" data-date="${p.date}">${gap}
       <button type="button" class="flow-time ${p.time?'':'none'}" onclick="openPlanForm('${p.id}')" aria-label="${esc(p.placeName||'일정')} 시간 ${p.time?'수정':'정하기'}">${esc(p.time||'미정')}</button>${dot}
-      <button type="button" class="flow-main" aria-expanded="${open}" onclick="tp55Toggle(this,'${p.id}')">${main}</button>${tp41DragHandle()}
-      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}${tp38ReservationPanel(p)}${tp38ReservationBadge(p)}
+      <div class="flow-cell"><button type="button" class="flow-main" aria-expanded="${open}" onclick="tp55Toggle(this,'${p.id}')">${name}</button>${meta}</div>${tp41DragHandle()}
+      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}
         <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a><button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
   }).join('');
 }
@@ -8102,7 +8114,7 @@ function tp55Toggle(btn,id){
 function tp55DaySummary(d){
   const arr=plansForDate(d),times=arr.map(p=>p.time).filter(Boolean).sort(),need=arr.filter(p=>{tp38EnsureReservation(p);return p.reservationRequired&&!p.reservationDone}).length,none=arr.length-times.length;
   if(!arr.length)return '아직 일정이 없어요';
-  return [`${arr.length}곳`,times.length>1?`${times[0]}부터 ${times[times.length-1]}까지`:times.length?`${times[0]} 시작`:'',none&&times.length?`시간 미정 ${none}곳`:'',need?`예약 필요 ${need}곳`:''].filter(Boolean).join(', ');
+  return [`${arr.length}곳`,times.length>1?`${times[0]}부터 ${times[times.length-1]}까지`:times.length?`${times[0]} 시작`:'',none&&times.length?`시간 미정 ${none}곳`:'',need?`예약 전 ${need}곳`:''].filter(Boolean).join(', ');
 }
 function renderPlans(){
   const t=trip();normalizeTrip(t);const range=dateRange(t.start,t.end),selected=tp38EnsurePlanDate(t),all=selected==='all',dates=all?range:[selected];
@@ -8111,7 +8123,7 @@ function renderPlans(){
   ${dates.map(d=>{
     const i=range.indexOf(d),arr=plansForDate(d),rows=tp55FlowRows(t,d),coords=arr.some(tp48HasCoords),name=t.courseNames?.[d],map=!all&&arr.length;
     return `<section class="flow-day ${map&&(getApiKey()||tpCloudSession)&&coords?'with-map':''}" data-date="${d}">
-    <div class="flow-top"><div><h3>${all?`${tp48DayName(i)}${name?' '+esc(name):''}`:esc(name||`${tp48DayName(i)} 코스`)}</h3><p>${all?fmt(d)+', ':''}${tp55DaySummary(d)}</p></div>${all?`<button class="ghost-mini" onclick="tp38SetPlanDate('${d}')">자세히</button>`:`<button class="ghost-mini" onclick="tp48EditCourse('${d}')">이름 수정</button>`}</div>
+    <div class="flow-top"><div><h3>${all?`${tp48DayName(i)}${name?' '+esc(name):''}`:esc(name||`${tp48DayName(i)} 코스`)}</h3><p>${all?fmt(d)+', ':''}<span data-day-summary="${d}">${tp55DaySummary(d)}</span></p></div>${all?`<button class="ghost-mini" onclick="tp38SetPlanDate('${d}')">자세히</button>`:`<button class="ghost-mini" onclick="tp48EditCourse('${d}')">이름 수정</button>`}</div>
     ${rows?`<div class="flow-list">${rows}</div>`:''}
     ${arr.length?(t.planManualOrderDates?.[d]?`<div class="flow-empty"><button class="ghost-mini" onclick="tp38ResetPlanOrder('${d}')">시간순으로 정렬</button></div>`:''):`<div class="flow-empty">가고 싶은 곳에서 골라 넣거나 직접 추가해보세요.<div><button class="mini-btn" onclick="tp38PlanDate='${d}';setTab('pool')">가고 싶은 곳에서 고르기</button><button class="line-btn" onclick="tp38PlanDate='${d}';openPlanForm()">직접 추가</button></div></div>`}
     ${map?`<div class="course-map-col"><div class="course-map ${coords?'':'is-empty'}" id="course-map-${d}" data-course-date="${d}"><div class="course-map-message">지도를 준비하고 있어요…</div></div><div class="course-map-caption">번호는 방문 순서예요<button class="ghost-mini" onclick="openPlanDayMap('${d}')" ${coords?'':'disabled'}>크게 보기</button></div></div>`:''}
@@ -8123,8 +8135,20 @@ function tp20RenderPlanSnippet(t,d,isDuring){
 const tp55ToggleReservationBase=tp38ToggleReservationDone;
 tp38ToggleReservationDone=function(id){
   tp55ToggleReservationBase(id);const p=trip()?.plans.find(x=>x.id===id);
-  document.querySelectorAll('[data-res-tag]').forEach(el=>{if(p&&el.dataset.resTag===id){el.textContent=p.reservationDone?'예약 완료':'예약 필요';el.classList.toggle('done',p.reservationDone)}});
+  document.querySelectorAll('[data-res-tag]').forEach(el=>{if(p&&el.dataset.resTag===id){el.querySelector('span').textContent=p.reservationDone?'예약됨':'예약 전';el.classList.toggle('done',p.reservationDone)}});
+  if(p)document.querySelectorAll(`[data-day-summary="${p.date}"]`).forEach(el=>{el.textContent=tp55DaySummary(p.date)});
 };
+
+/* 일정에는 예약 여부만 보이고, 자세한 내용은 눌러서 본다. */
+function tp56OpenReservation(id){
+  const p=trip()?.plans.find(x=>x.id===id);if(!p)return;tp38EnsureReservation(p);
+  const link=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  const rows=[['방문',`${fmt(p.date)} ${p.time?displayTime(p.time):'시간 미정'}`],['예약 시점',p.reservationWhen],['예약처',p.reservationWhere],['메모',p.reservationHow]].filter(x=>x[1]);
+  openSheet(`<h2>${esc(p.placeName||'일정')} 예약</h2><div class="res-state ${p.reservationDone?'done':''}">${p.reservationDone?'예약을 마쳤어요':'아직 예약하지 않았어요'}</div>
+    <dl class="res-info">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${link(v)}</dd></div>`).join('')}</dl>
+    ${p.reservationHow||p.reservationWhere?'':'<p class="inline-note">예약 번호나 링크를 메모해두면 여기서 바로 볼 수 있어요.</p>'}
+    <div class="form-actions"><button type="button" class="ghost" onclick="openPlanForm('${p.id}')">수정</button><button type="button" class="${p.reservationDone?'ghost res-undo':'primary'}" onclick="closeSheet();tp38ToggleReservationDone('${p.id}')">${p.reservationDone?'예약 전으로 되돌리기':'예약 완료로 표시'}</button></div>`);
+}
 
 /* 장소 목록에 머문 채 날짜를 배정하고, 잘못 눌렀으면 바로 되돌린다. */
 let tp55UndoTimer=null;
