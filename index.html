@@ -817,6 +817,14 @@ textarea{min-height:86px;resize:vertical}
 .flight-time-fields select{height:43px;border-radius:12px}
 .flight-time-fields .colon{text-align:center;font-weight:900;color:var(--muted)}
 .trip-edit-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:8px}
+.tp53-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.tp53-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px}
+.tp53-head span{font-size:12px;color:var(--muted)}
+.tp53-places{font-size:13px;line-height:1.5;margin:6px 0 10px;overflow-wrap:anywhere}
+.tp53-day summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--blue);padding:12px 0 2px}
+.tp53-place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;margin:10px 0 0}
+.tp53-place span{overflow-wrap:anywhere}
+.tp53-place small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 @media(max-width:520px){
   .triphead2-top{gap:10px}
   .trip-head-actions{gap:5px}
@@ -4708,19 +4716,20 @@ function tp20RenderHotels(){
     ${items.length?`<div class="transport-list">${items.map(h=>{const url=h.mapsUrl||mapsSearch(`${h.name||'숙소'} ${h.address||t.destination||''}`);return `<div class="transport-row"><div class="transport-title">${esc(h.name||'숙소')}</div><div class="transport-meta">${fmt(h.checkin)} → ${fmt(h.checkout)} · ${tp20NightCount(h.checkin,h.checkout)}박${h.address?`<br>${esc(h.address)}`:''}</div><div class="transport-actions"><a class="transport-link" href="${esc(url)}" target="_blank" rel="noopener">위치 보기</a></div></div>`}).join('')}</div>`:`<div class="empty-note2">등록한 숙소가 없습니다.</div>`}
   </div>`;
 }
-function openTripEditForm(){
+function openTripEditForm(draft=null){
   const t=trip();if(!t)return;
+  const v={name:t.name,country:t.country,city:t.city,start:t.start,end:t.end,people:t.people||1,...(draft||{})};
   const countries=[...new Set(state.trips.map(x=>x.country).filter(Boolean))];
   const cities=[...new Set(state.trips.map(x=>x.city).filter(Boolean))];
   const countryOpts=[...new Set([...countries,'일본','대한민국','대만','태국','베트남','미국','프랑스','이탈리아','스페인','영국'])].map(x=>`<option value="${esc(x)}">`).join('');
   const cityOpts=[...new Set([...cities,'도쿄','오사카','교토','후쿠오카','삿포로','서울','부산','타이베이','방콕','파리','로마','런던'])].map(x=>`<option value="${esc(x)}">`).join('');
   openSheet(`<h2>여행 정보 수정</h2><form id="tripEditForm">
-    <div class="field"><label>여행명</label><input name="name" required value="${esc(t.name||'')}"></div>
-    <div class="grid2"><div class="field"><label>나라</label><input list="tripEditCountryList" name="country" required value="${esc(t.country||'')}"><datalist id="tripEditCountryList">${countryOpts}</datalist></div><div class="field"><label>도시</label><input list="tripEditCityList" name="city" required value="${esc(t.city||'')}"><datalist id="tripEditCityList">${cityOpts}</datalist></div></div>
-    <div class="grid2"><div class="field"><label>시작일</label><input type="date" name="start" required value="${esc(t.start||'')}"></div><div class="field"><label>종료일</label><input type="date" name="end" required value="${esc(t.end||'')}"></div></div>
-    <div class="field"><label>인원수</label><input type="number" min="1" name="people" required value="${esc(String(t.people||1))}"></div>
-    <div id="tripEditDuration" class="inline-note">${tp20NightCount(t.start,t.end)}박 ${tp20NightCount(t.start,t.end)+1}일 여행</div>
-    <div class="trip-edit-note">기간을 수정해도 이미 등록한 일정·항공·숙소는 자동 삭제하지 않습니다. 새 여행 기간 밖으로 벗어나는 항목이 있으면 저장 전에 알려드릴게요.</div>
+    <div class="field"><label>여행명</label><input name="name" required value="${esc(v.name||'')}"></div>
+    <div class="grid2"><div class="field"><label>나라</label><input list="tripEditCountryList" name="country" required value="${esc(v.country||'')}"><datalist id="tripEditCountryList">${countryOpts}</datalist></div><div class="field"><label>도시</label><input list="tripEditCityList" name="city" required value="${esc(v.city||'')}"><datalist id="tripEditCityList">${cityOpts}</datalist></div></div>
+    <div class="grid2"><div class="field"><label>시작일</label><input type="date" name="start" required value="${esc(v.start||'')}"></div><div class="field"><label>종료일</label><input type="date" name="end" required value="${esc(v.end||'')}"></div></div>
+    <div class="field"><label>인원수</label><input type="number" min="1" name="people" required value="${esc(String(v.people||1))}"></div>
+    <div id="tripEditDuration" class="inline-note">${tp20NightCount(v.start,v.end)}박 ${tp20NightCount(v.start,v.end)+1}일 여행</div>
+    <div class="trip-edit-note">날짜를 바꾸면 등록된 일정을 어느 날에 넣을지 다음 화면에서 고를 수 있어요. 가고 싶은 곳은 그대로 유지되고, 항공·숙소 날짜는 자동으로 바뀌지 않습니다.</div>
     <div class="form-actions"><button type="button" class="ghost" onclick="closeSheet()">취소</button><button class="primary">수정 저장</button></div>
   </form>`);
   const f=document.getElementById('tripEditForm');
@@ -4735,22 +4744,131 @@ function openTripEditForm(){
     e.preventDefault();
     const d=Object.fromEntries(new FormData(f));
     if(d.end<d.start)return toast('종료일을 확인해주세요');
-    const outsidePlans=(t.plans||[]).filter(p=>p.date&&(p.date<d.start||p.date>d.end)).length;
-    const outsideFlights=(t.flights||[]).filter(x=>x.date&&(x.date<d.start||x.date>d.end)).length;
-    const outsideHotels=(t.hotels||[]).filter(h=>(h.checkin&&h.checkin<d.start)||(h.checkout&&h.checkout>d.end)).length;
-    const affected=outsidePlans+outsideFlights+outsideHotels;
-    if(affected){
-      const details=[outsidePlans?`일정 ${outsidePlans}개`:'',outsideFlights?`항공 ${outsideFlights}개`:'',outsideHotels?`숙소 ${outsideHotels}개`:''].filter(Boolean).join(', ');
-      if(!confirm(`새 여행 기간 밖에 있는 기존 항목이 있습니다. (${details})\n\n기존 항목은 삭제하지 않고 여행 정보만 수정할까요?`))return;
-    }
-    t.name=d.name.trim();
-    t.country=d.country.trim();
-    t.city=d.city.trim();
-    t.destination=[t.country,t.city].filter(Boolean).join(' ');
-    t.start=d.start;t.end=d.end;t.people=Math.max(1,Number(d.people)||1);
-    (t.expenses||[]).forEach(x=>x.dayLabel=tp20DayLabel(x.date,t));
-    save();closeSheet();renderTrip();toast('여행 정보를 수정했어요');
+    const cur=trip();if(!cur)return closeSheet();
+    const datesChanged=d.start!==cur.start||d.end!==cur.end;
+    const hasOutside=(cur.plans||[]).some(p=>!p.date||p.date<d.start||p.date>d.end);
+    if((cur.plans||[]).length&&(datesChanged||hasOutside))return tp53OpenReassign(d);
+    tp53CommitTripEdit(d,null);
   };
+}
+
+/* ===== v53 여행 날짜 변경 시 기존 일정 재배정 ===== */
+/* 기간 길이가 같으면 N일차 기준, 길이가 달라도 일정이 모두 기간 안이면 같은 날짜 기준으로 추천한다. */
+function tp53DefaultDates(t,d){
+  const oldRange=dateRange(t.start,t.end),range=dateRange(d.start,d.end);
+  const keepDate=oldRange.length!==range.length&&(t.plans||[]).every(p=>range.includes(p.date));
+  return date=>{
+    const i=oldRange.indexOf(date),byDay=i>=0?(range[i]||''):'',same=range.includes(date)?date:'';
+    return keepDate?(same||byDay):(byDay||same);
+  };
+}
+function tp53PlanSignature(t){return JSON.stringify([t.start,t.end,(t.plans||[]).map(p=>[p.id,p.date]).sort()])}
+function tp53OpenReassign(d){
+  const t=trip();if(!t)return;
+  const range=dateRange(d.start,d.end),oldRange=dateRange(t.start,t.end),suggest=tp53DefaultDates(t,d),signature=tp53PlanSignature(t);
+  const days=[...new Set(t.plans.map(p=>p.date||''))].sort();
+  const options=sel=>`<option value="" disabled ${sel?'':'selected'}>날짜를 선택해주세요</option>${range.map((x,i)=>`<option value="${x}" ${sel===x?'selected':''}>${i+1}일차 · ${fmt(x)}</option>`).join('')}<option value="remove">일정에서 빼기</option>`;
+  const outside=(t.flights||[]).some(x=>x.date&&(x.date<d.start||x.date>d.end))||(t.hotels||[]).some(h=>(h.checkin&&h.checkin<d.start)||(h.checkout&&h.checkout>d.end));
+  openSheet(`<h2>기존 일정을 어디에 넣을까요?</h2><form id="tp53Form">
+    <div class="info-note"><b>${fmt(t.start)} → ${fmt(t.end)}</b>에서 <b>${fmt(d.start)} → ${fmt(d.end)}</b>로 바뀝니다.<br>날짜별로 옮길 날을 골라주세요. 가고 싶은 곳의 장소는 그대로 유지됩니다.</div>
+    ${days.map(day=>{
+      const i=oldRange.indexOf(day),arr=plansForDate(day),sel=suggest(day),course=t.courseNames?.[day];
+      return `<section class="tp53-day" data-day="${esc(day)}">
+        <div class="tp53-head"><b>${i>=0?`${i+1}일차`:day?'기간 밖':'날짜 미정'}</b><span>${fmt(day)}${course?' · '+esc(course):''} · ${arr.length}곳</span></div>
+        <div class="tp53-places">${arr.map(p=>esc(p.placeName||'일정')).join(', ')}</div>
+        <select class="tp53-day-select" aria-label="${i>=0?`${i+1}일차`:'기존'} 일정을 옮길 날짜" required>${options(sel)}</select>
+        ${arr.length>1?`<details><summary>장소별로 따로 정하기</summary>${arr.map(p=>`<label class="tp53-place"><span>${esc(p.placeName||'일정')}${p.time?`<small>${esc(displayTime(p.time))}</small>`:''}</span><select data-plan-id="${esc(p.id)}">${options(sel)}</select></label>`).join('')}</details>`:''}
+      </section>`;
+    }).join('')}
+    ${outside?'<div class="trip-edit-note">새 기간을 벗어나는 항공·숙소가 있어요. 저장한 뒤 해당 탭에서 날짜를 확인해주세요.</div>':''}
+    <div class="form-actions"><button type="button" class="ghost" id="tp53Back">이전</button><button class="primary">이대로 저장</button></div>
+  </form>`);
+  const f=document.getElementById('tp53Form');
+  f.querySelectorAll('.tp53-day').forEach(box=>{
+    const main=box.querySelector('.tp53-day-select'),each=[...box.querySelectorAll('[data-plan-id]')];
+    main.onchange=()=>{main.required=true;main.options[0].textContent='날짜를 선택해주세요';each.forEach(s=>s.value=main.value)};
+    each.forEach(s=>s.onchange=()=>{
+      const same=each.every(x=>x.value===each[0].value),done=each.every(x=>x.value);
+      main.options[0].textContent=done&&!same?'장소별로 따로 지정함':'날짜를 선택해주세요';
+      main.required=!(done&&!same);
+      main.value=same?each[0].value:'';
+    });
+  });
+  document.getElementById('tp53Back').onclick=()=>openTripEditForm(d);
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const cur=trip();if(!cur)return closeSheet();
+    /* 공유 여행이 그사이 바뀌었으면 최신 일정으로 다시 묻는다. */
+    if(tp53PlanSignature(cur)!==signature){toast('일정이 변경되어 다시 불러왔어요');return cur.plans.length?tp53OpenReassign(d):openTripEditForm(d)}
+    const target=new Map();
+    f.querySelectorAll('.tp53-day').forEach(box=>{
+      const each=[...box.querySelectorAll('[data-plan-id]')],main=box.querySelector('.tp53-day-select').value;
+      if(each.length)each.forEach(s=>target.set(s.dataset.planId,s.value));
+      else plansForDate(box.dataset.day).forEach(p=>target.set(p.id,main));
+    });
+    if(cur.plans.some(p=>!target.get(p.id)))return toast('모든 일정의 날짜를 선택해주세요');
+    const removed=[...target.values()].filter(x=>x==='remove').length;
+    if(removed&&!confirm(`${removed}곳을 일정에서 뺄까요?\n\n장소는 가고 싶은 곳에 남고, 일정에 적어둔 시간과 메모는 사라집니다.`))return;
+    tp53CommitTripEdit(d,target);
+  };
+}
+function tp53PlanToPool(p){
+  const {id,date,time,order,sourcePoolId,...rest}=p;
+  return {...rest,id:uid(),createdAt:Date.now(),distanceClusterId:null,smartClusterId:null};
+}
+function tp53ApplyAssignments(t,d,target){
+  const suggest=tp53DefaultDates(t,d),newRange=dateRange(d.start,d.end);
+  const days=[...new Set(t.plans.map(p=>p.date||''))].sort(),oldManual=t.planManualOrderDates||{},oldNames=t.courseNames||{};
+  const placed=new Map(),sources=new Map(),dayMoves=new Map(),removed=[];
+  days.forEach(day=>plansForDate(day).slice().forEach(p=>{
+    const to=target.get(p.id);
+    if(to==='remove'){removed.push(p);return}
+    if(!placed.has(to)){placed.set(to,[]);sources.set(to,new Set())}
+    placed.get(to).push(p);sources.get(to).add(day);
+    if(!dayMoves.has(day))dayMoves.set(day,new Map());
+    dayMoves.get(day).set(to,(dayMoves.get(day).get(to)||0)+1);
+  }));
+  /* 코스 이름은 그날 일정이 가장 많이 옮겨간 날을 따라간다. */
+  const mainTarget=day=>{
+    if(!days.includes(day))return suggest(day);
+    const moves=[...(dayMoves.get(day)||[])].sort((a,b)=>b[1]-a[1]);
+    return moves.length?moves[0][0]:'';
+  };
+  const names={};
+  Object.keys(oldNames).sort().forEach(day=>{
+    const to=mainTarget(day);
+    if(to)names[to]=names[to]?`${names[to]} · ${oldNames[day]}`.slice(0,80):oldNames[day];
+    else if(!days.includes(day)&&!newRange.includes(day))names[day]=oldNames[day];
+  });
+  const manual={};
+  placed.forEach((arr,to)=>{
+    arr.forEach((p,i)=>{p.date=to;p.order=i});
+    const from=[...sources.get(to)];
+    manual[to]=from.length===1&&!!oldManual[from[0]];
+  });
+  t.courseNames=names;t.planManualOrderDates=manual;
+  const gone=new Set(removed.map(p=>p.id));
+  t.plans=t.plans.filter(p=>!gone.has(p.id));
+  /* 가고 싶은 곳에 없던 장소만 새로 남긴다. 이미 있는 장소는 건드리지 않는다. */
+  let poolAdded=false;
+  removed.forEach(p=>{if(!t.pool.some(x=>tp38PlanMatchesPool(p,x))){t.pool.push(tp53PlanToPool(p));poolAdded=true}});
+  if(tp38PlanDate!=='all')tp38PlanDate=mainTarget(tp38PlanDate)||'';
+  if(window.tp52PlanDates&&window.tp52PlanDates[t.id]!=='all')delete window.tp52PlanDates[t.id];
+  return poolAdded;
+}
+function tp53CommitTripEdit(d,target){
+  const t=trip();if(!t)return closeSheet();
+  const datesChanged=d.start!==t.start||d.end!==t.end;
+  const poolAdded=target?tp53ApplyAssignments(t,d,target):false;
+  t.name=d.name.trim();
+  t.country=d.country.trim();
+  t.city=d.city.trim();
+  t.destination=[t.country,t.city].filter(Boolean).join(' ');
+  t.start=d.start;t.end=d.end;t.people=Math.max(1,Number(d.people)||1);
+  (t.expenses||[]).forEach(x=>x.dayLabel=tp20DayLabel(x.date,t));
+  if(poolAdded)refreshLocationGroupsAfterPoolChange(t);
+  save();closeSheet();renderTrip();tp38SaveUIState();
+  toast(target?'여행 날짜와 일정을 옮겼어요':datesChanged?'여행 날짜를 변경했어요':'여행 정보를 수정했어요');
 }
 function renderTrip(){
   const t=tp25EnsureRateSettings(normalizeTrip(trip()));if(!t){currentTripId=null;return render()}
