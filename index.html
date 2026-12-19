@@ -2104,6 +2104,73 @@ button.ticket:hover .ticket-go{color:var(--blue)}
 .batch-submit:has(button:disabled){position:static;box-shadow:none}
 @media(max-width:374px){.tab-grid .tab,.tab-grid .tab.active{flex:1 0 auto;padding:0 5px!important;font-size:13.5px!important}}
 </style>
+<style>
+/* ===== v55 하루 흐름, 장소 바로 배정, 간단 결제 입력 ===== */
+.flow-day{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:clip;display:flex;flex-direction:column}
+.flow-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 12px}
+.flow-top>div{min-width:0}.flow-top h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere}
+.flow-top p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.flow-top .ghost-mini{flex:none}
+.flow-list{padding:4px 12px 16px 16px}
+.flow-row{display:grid;grid-template-columns:44px 30px minmax(0,1fr) auto;column-gap:8px;position:relative}
+.flow-row:before{content:"";position:absolute;left:66px;top:0;bottom:0;width:2px;background:#dbe2ee}
+.flow-list>.flow-row:first-child:before{top:26px}.flow-list>.flow-row:last-child:before{bottom:auto;height:26px}.flow-list>.flow-row:only-child:before{display:none}
+.flow-gap{grid-column:3/-1;font-size:13px;color:var(--muted);padding:2px 0 4px;line-height:1.5}.flow-gap.warn{color:#b4470f}
+.flow-time{align-self:start;min-height:52px;border:0;background:transparent;padding:0;font-size:15px;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:flex-end}
+.flow-time.none{font-size:13px;font-weight:500;color:var(--muted)}button.flow-time.none{text-decoration:underline;text-underline-offset:3px}
+.flow-dot{align-self:start;margin-top:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;position:relative;box-shadow:0 0 0 4px #fff}.flow-dot svg{width:17px;height:17px}
+.flow-fixed .flow-dot{background:#fff;color:var(--muted);border:2px solid #dbe2ee}
+.flow-main{border:0;background:transparent;text-align:left;padding:7px 4px;min-height:52px;color:var(--ink);min-width:0;border-radius:8px}
+.flow-main b{display:block;font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.flow-main small{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-fixed .flow-main b{font-weight:500;font-size:15px}
+button.flow-main[aria-expanded=true] small{white-space:normal}
+.flow-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.flow-tags:empty{display:none}
+.flow-tag{font-size:12px;font-weight:600;border-radius:6px;padding:3px 7px;background:#fff2df;color:#8f5306}.flow-tag.done{background:#e4f5ea;color:#24693f}.flow-tag.closed{background:#fde9e7;color:#a93126}.flow-tag.next{background:var(--blue);color:#fff}
+.flow-row .plan-drag-handle-v41{width:40px;height:52px;min-height:52px;border:0;background:transparent;color:#8592a8;padding:0}.flow-row .plan-drag-copy-v41{display:none}
+.flow-detail{grid-column:3/-1;padding:2px 4px 10px}.flow-detail[hidden]{display:none}
+.flow-detail .itemline{margin:0 0 8px;overflow-wrap:anywhere}.flow-detail .memo,.flow-detail .hours,.flow-detail .reservation-note-v52{margin:0 0 8px}
+.flow-detail .reservation-toggle-v52{margin-bottom:8px}
+.flow-detail .row-actions{margin:4px 0 0}
+.flow-row.drag-active-v41{background:#f2f5ff;border-radius:12px}.flow-row.drag-active-v41 .flow-gap{visibility:hidden}
+.flow-empty{padding:8px 20px 24px;color:var(--muted);font-size:14px;line-height:1.6}.flow-empty div{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.flow-day .course-map{height:240px}.flow-day .course-map.is-empty{height:auto}
+.flow-day .course-map-caption{font-size:13px}
+.flow-mini .flow-list,.flow-mini{padding:0}.flow-mini{margin:-4px -4px 0}
+/* 바로 배정 */
+.assign{border-top:1px solid var(--line);margin:14px -16px 0;padding:12px 16px 0}
+.assign span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.assign-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.assign-days::-webkit-scrollbar{display:none}
+.assign-days button{flex:none;border:1px solid #cbd6f7;background:#fff;color:var(--blue);border-radius:10px;min-height:44px;padding:0 14px;font-size:14px;font-weight:700}
+.assign-days button:hover{background:var(--blue3)}
+.assign-days small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.undo-bar{position:fixed;z-index:300;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;display:none;align-items:center;gap:8px;padding:6px 8px 6px 18px;font-size:14px;max-width:calc(100% - 32px);width:max-content}
+.undo-bar.show{display:flex}.undo-bar span{min-width:0;overflow-wrap:anywhere}.undo-bar button{flex:none;border:0;background:transparent;color:#b9c9ff;font-weight:700;font-size:14px;min-height:44px;padding:0 10px}
+/* 간단 결제 입력 */
+.amount-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:start}
+.amount-row .field{margin-bottom:0}.amount-row+.field{margin-top:18px}
+.amount-row input{font-size:22px!important;font-weight:700;min-height:56px}.amount-row select{min-height:56px!important}.amount-row .rate-help{display:none}
+.amount-preview:empty{display:none}
+.member-chips{display:flex;flex-wrap:wrap;gap:8px}
+.member-chips label{position:relative;margin:0;padding:0;min-height:0;cursor:pointer}
+.member-chips input{position:absolute;opacity:0;width:100%!important;height:100%!important;inset:0;margin:0;cursor:pointer}
+.member-chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfd7e5;font-size:15px;font-weight:500;background:#fff}
+.member-chips input:checked+span{background:var(--blue3);border-color:var(--blue);color:#2246bd;font-weight:700}
+.member-chips input:focus-visible+span{outline:3px solid #a9bcf8;outline-offset:2px}
+.more-fields{border-top:1px solid var(--line);margin-top:4px}
+.more-fields>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;cursor:pointer;font-size:15px;font-weight:600}.more-fields>summary::-webkit-details-marker{display:none}
+.more-fields>summary small{font-size:13px;font-weight:500;color:var(--muted);text-align:right}
+.more-fields[open]>summary small{display:none}.more-fields>summary:after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;flex:none}.more-fields[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
+.more-fields>summary small{margin-left:auto}
+@media(min-width:760px){
+  .flow-day.with-map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+  .flow-day.with-map>*{grid-column:1}.flow-day.with-map>.course-map-col{grid-column:2;grid-row:1/3;border-left:1px solid var(--line);position:sticky;top:calc(var(--top) + 50px);align-self:start}
+  .flow-day.with-map .course-map{height:440px}
+}
+.pool-grid,.cluster-grid,.transport-list{grid-template-columns:minmax(0,1fr)}
+.pool-grid>*,.cluster-grid>*{min-width:0}
+@media(min-width:760px){.pool-grid,.cluster-grid,.transport-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -7970,6 +8037,175 @@ const tp54CloudButtonBase=tpCloudUpdateButton;
 tpCloudUpdateButton=function(){tp54CloudButtonBase();const el=document.getElementById('cloudBtnLabel');if(el)el.textContent=tpCloudSession?'공유':'로그인'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheetBack').classList.contains('open'))closeSheet()});
 tpCloudUpdateButton();
+if(!$('#sheetBack').classList.contains('open'))render();
+</script>
+
+<script>
+/* ===== v55 하루 흐름, 장소 바로 배정, 간단 결제 입력 ===== */
+const tp55Open=new Set();
+const TP55_BED='<path d="M3 19v-13M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M7 12.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z"/>';
+const TP55_PLANE='<path d="m3 13 18-8-5.500 15-3.500-6-9-1Zm9 1 4-4"/>';
+const tp55Min=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const tp55Closed=p=>/휴무|closed|定休日/i.test(hoursForDate(p.date,p.weekdayHours||[],p.openingPeriods||[]));
+function tp55Gap(a,b,lastMin){
+  const ta=tp55Min(a.time),tb=tp55Min(b.time),out=[];let warn=false;
+  if(tb!=null&&lastMin!=null){
+    if(tb<lastMin){out.push('앞 일정보다 시간이 일러요');warn=true}
+    else if(ta!=null&&tb>ta){const m=tb-ta;out.push(`${m>=60?Math.floor(m/60)+'시간 ':''}${m%60?m%60+'분 ':''}뒤`.trim())}
+  }
+  if(tp48HasCoords(a)&&tp48HasCoords(b)){
+    const km=distanceKm(+a.lat,+a.lng,+b.lat,+b.lng);
+    if(km>=.05)out.push(`직선거리 ${km<1?Math.round(km*100)*10+'m':km.toFixed(1)+'km'}`);
+  }
+  return out.length?`<div class="flow-gap ${warn?'warn':''}">${out.join(', ')}</div>`:'';
+}
+/* 하루를 숙소 → 일정·항공 → 숙소 순서로 잇는다. 일정의 순서는 저장된 방문 순서를 그대로 쓴다. */
+function tp55DayItems(t,d){
+  const items=plansForDate(d).map((p,i)=>({kind:'plan',p,n:i+1}));
+  (t.flights||[]).filter(f=>f.date===d).sort((a,b)=>String(a.departTime||'').localeCompare(String(b.departTime||''))).forEach(f=>{
+    const tm=tp55Min(f.departTime);
+    let at=tm==null?-1:items.findIndex(x=>{const v=tp55Min(x.kind==='plan'?x.p.time:x.f.departTime);return v!=null&&v>tm});
+    items.splice(at<0?items.length:at,0,{kind:'flight',f});
+  });
+  if(!items.length)return items;
+  const hotels=(t.hotels||[]).filter(h=>h.checkin&&h.checkout);
+  const from=hotels.find(h=>h.checkin<d&&d<=h.checkout),to=hotels.find(h=>h.checkin<=d&&d<h.checkout);
+  if(from)items.unshift({kind:'hotel',h:from,label:from.checkout===d?'체크아웃':'숙소에서 출발'});
+  if(to)items.push({kind:'hotel',h:to,label:to.checkin===d?'체크인':'숙소로 돌아가기'});
+  return items;
+}
+function tp55FlowRows(t,d,mini=false){
+  const items=tp55DayItems(t,d),now=new Date(),cur=now.getHours()*60+now.getMinutes();
+  const next=d===todayISO()?items.find(x=>x.kind==='plan'&&tp55Min(x.p.time)!=null&&tp55Min(x.p.time)>=cur):null;
+  let prev=null,lastMin=null;
+  return items.map(x=>{
+    if(x.kind==='hotel'){prev=null;return `<div class="flow-row flow-fixed"><span class="flow-time"></span><span class="flow-dot">${tp54Svg(TP55_BED)}</span><div class="flow-main"><b>${esc(x.h.name||'숙소')}</b><small>${x.label}</small></div></div>`}
+    if(x.kind==='flight'){prev=null;return `<div class="flow-row flow-fixed"><span class="flow-time">${esc(x.f.departTime||'')}</span><span class="flow-dot">${tp54Svg(TP55_PLANE)}</span><div class="flow-main"><b>${esc(x.f.from||'출발')}에서 ${esc(x.f.to||'도착')}</b><small>${esc([x.f.airline,x.f.flightNo].filter(Boolean).join(' ')||'항공편')}${x.f.arriveTime?`, ${esc(x.f.arriveTime)} 도착`:''}</small></div></div>`}
+    const p=tp38EnsureReservation(x.p),gap=prev?tp55Gap(prev,p,lastMin):'';prev=p;lastMin=tp55Min(p.time)??lastMin;
+    const tags=`${next===x?'<span class="flow-tag next">다음 일정</span>':''}${p.reservationRequired?`<span class="flow-tag ${p.reservationDone?'done':''}" data-res-tag="${esc(p.id)}">${p.reservationDone?'예약 완료':'예약 필요'}</span>`:''}${tp55Closed(p)?'<span class="flow-tag closed">이날 휴무</span>':''}`;
+    const main=`<b>${esc(p.placeName||'일정')}</b><small>${esc(p.category||'기타')}${p.memo?', '+esc(p.memo):''}</small><div class="flow-tags">${tags}</div>`;
+    const dot=`<span class="flow-dot ${tp54CatClass(p.category)}">${x.n}</span>`;
+    if(mini)return `<div class="flow-row">${gap}<span class="flow-time ${p.time?'':'none'}">${esc(p.time||'미정')}</span>${dot}<div class="flow-main">${main}</div></div>`;
+    const open=tp55Open.has(p.id),h=hoursForDate(p.date,p.weekdayHours||[],p.openingPeriods||[]);
+    return `<div class="plan-row flow-row" data-plan="${p.id}" data-date="${p.date}">${gap}
+      <button type="button" class="flow-time ${p.time?'':'none'}" onclick="openPlanForm('${p.id}')" aria-label="${esc(p.placeName||'일정')} 시간 ${p.time?'수정':'정하기'}">${esc(p.time||'미정')}</button>${dot}
+      <button type="button" class="flow-main" aria-expanded="${open}" onclick="tp55Toggle(this,'${p.id}')">${main}</button>${tp41DragHandle()}
+      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}${tp38ReservationPanel(p)}${tp38ReservationBadge(p)}
+        <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a><button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
+  }).join('');
+}
+function tp55Toggle(btn,id){
+  const open=btn.getAttribute('aria-expanded')!=='true';
+  btn.setAttribute('aria-expanded',String(open));btn.closest('.flow-row').querySelector('.flow-detail').hidden=!open;
+  if(open)tp55Open.add(id);else tp55Open.delete(id);
+}
+function tp55DaySummary(d){
+  const arr=plansForDate(d),times=arr.map(p=>p.time).filter(Boolean).sort(),need=arr.filter(p=>{tp38EnsureReservation(p);return p.reservationRequired&&!p.reservationDone}).length,none=arr.length-times.length;
+  if(!arr.length)return '아직 일정이 없어요';
+  return [`${arr.length}곳`,times.length>1?`${times[0]}부터 ${times[times.length-1]}까지`:times.length?`${times[0]} 시작`:'',none&&times.length?`시간 미정 ${none}곳`:'',need?`예약 필요 ${need}곳`:''].filter(Boolean).join(', ');
+}
+function renderPlans(){
+  const t=trip();normalizeTrip(t);const range=dateRange(t.start,t.end),selected=tp38EnsurePlanDate(t),all=selected==='all',dates=all?range:[selected];
+  return `<div class="section-title"><h3>${all?'전체 일정':'하루 일정'}</h3><button class="addmini" onclick="openPlanForm()">＋ 일정 추가</button></div>
+  <nav class="course-days" aria-label="여행 날짜"><button class="${all?'active':''}" aria-pressed="${all}" onclick="tp38SetPlanDate('all')">전체<small>${range.length}일</small></button>${range.map((d,i)=>`<button class="${selected===d?'active':''}" aria-pressed="${selected===d}" onclick="tp38SetPlanDate('${d}')">${tp48DayName(i)}<small>${fmt(d)}</small></button>`).join('')}</nav>
+  ${dates.map(d=>{
+    const i=range.indexOf(d),arr=plansForDate(d),rows=tp55FlowRows(t,d),coords=arr.some(tp48HasCoords),name=t.courseNames?.[d],map=!all&&arr.length;
+    return `<section class="flow-day ${map&&(getApiKey()||tpCloudSession)&&coords?'with-map':''}" data-date="${d}">
+    <div class="flow-top"><div><h3>${all?`${tp48DayName(i)}${name?' '+esc(name):''}`:esc(name||`${tp48DayName(i)} 코스`)}</h3><p>${all?fmt(d)+', ':''}${tp55DaySummary(d)}</p></div>${all?`<button class="ghost-mini" onclick="tp38SetPlanDate('${d}')">자세히</button>`:`<button class="ghost-mini" onclick="tp48EditCourse('${d}')">이름 수정</button>`}</div>
+    ${rows?`<div class="flow-list">${rows}</div>`:''}
+    ${arr.length?(t.planManualOrderDates?.[d]?`<div class="flow-empty"><button class="ghost-mini" onclick="tp38ResetPlanOrder('${d}')">시간순으로 정렬</button></div>`:''):`<div class="flow-empty">가고 싶은 곳에서 골라 넣거나 직접 추가해보세요.<div><button class="mini-btn" onclick="tp38PlanDate='${d}';setTab('pool')">가고 싶은 곳에서 고르기</button><button class="line-btn" onclick="tp38PlanDate='${d}';openPlanForm()">직접 추가</button></div></div>`}
+    ${map?`<div class="course-map-col"><div class="course-map ${coords?'':'is-empty'}" id="course-map-${d}" data-course-date="${d}"><div class="course-map-message">지도를 준비하고 있어요…</div></div><div class="course-map-caption">번호는 방문 순서예요<button class="ghost-mini" onclick="openPlanDayMap('${d}')" ${coords?'':'disabled'}>크게 보기</button></div></div>`:''}
+  </section>`}).join('')}`;
+}
+function tp20RenderPlanSnippet(t,d,isDuring){
+  return plansForDate(d).length?`<div class="flow-mini"><div class="flow-list">${tp55FlowRows(t,d,true)}</div></div>`:`<div class="empty-note2">${isDuring?'오늘은':'1일차에'} 아직 일정이 없어요.<br>가고 싶은 곳에서 날짜를 골라 넣어보세요.</div>`;
+}
+const tp55ToggleReservationBase=tp38ToggleReservationDone;
+tp38ToggleReservationDone=function(id){
+  tp55ToggleReservationBase(id);const p=trip()?.plans.find(x=>x.id===id);
+  document.querySelectorAll('[data-res-tag]').forEach(el=>{if(p&&el.dataset.resTag===id){el.textContent=p.reservationDone?'예약 완료':'예약 필요';el.classList.toggle('done',p.reservationDone)}});
+};
+
+/* 장소 목록에 머문 채 날짜를 배정하고, 잘못 눌렀으면 바로 되돌린다. */
+let tp55UndoTimer=null;
+function tp55Undo(message,undo){
+  let bar=document.getElementById('undoBar');
+  if(!bar){bar=document.createElement('div');bar.id='undoBar';bar.className='undo-bar';bar.setAttribute('role','status');document.body.appendChild(bar)}
+  bar.innerHTML=`<span>${esc(message)}</span><button type="button">되돌리기</button>`;bar.classList.add('show');
+  clearTimeout(tp55UndoTimer);const hide=()=>bar.classList.remove('show');tp55UndoTimer=setTimeout(hide,5000);
+  bar.querySelector('button').onclick=()=>{clearTimeout(tp55UndoTimer);hide();undo()};
+}
+function tp38CommitPoolPlans(ids,date){
+  const t=trip(),tripId=t.id,added=[];let order=t.plans.filter(p=>p.date===date).length;
+  ids.forEach(id=>{
+    const p=t.pool.find(x=>x.id===id);if(!p||tp38IsPoolScheduled(p,t))return;
+    tp38EnsureReservation(p);
+    const plan={
+      id:uid(),sourcePoolId:p.id,placeName:p.placeName,category:p.category,memo:p.memo||'',
+      reservationRequired:p.reservationRequired,reservationDone:p.reservationDone,reserved:p.reservationDone,
+      reservationWhen:p.reservationWhen||'',reservationWhere:p.reservationWhere||'',reservationHow:p.reservationHow||'',
+      date,time:'',order:order++,address:p.address||'',lat:p.lat,lng:p.lng,mapsUrl:p.mapsUrl||'',
+      weekdayHours:p.weekdayHours||[],openingPeriods:p.openingPeriods||[],googlePlaceId:p.googlePlaceId||''
+    };
+    t.plans.push(plan);added.push(plan);
+  });
+  ids.forEach(id=>tp38PoolSelection.delete(id));
+  tp38PlanDate=date;save();closeSheet();
+  const y=window.scrollY;renderTab();window.scrollTo(0,y);
+  if(!added.length)return toast('이미 일정에 들어가 있어요');
+  const closed=added.filter(tp55Closed).length;
+  tp55Undo(`${added.length===1?added[0].placeName:added.length+'곳'}, ${tp38DayLabel(date,t)}에 넣었어요${closed?' (이날 휴무)':''}`,()=>{
+    const cur=state.trips.find(x=>x.id===tripId),gone=new Set(added.map(p=>p.id));if(!cur)return;
+    cur.plans=cur.plans.filter(p=>!gone.has(p.id));save();
+    if(trip()?.id===tripId){const top=window.scrollY;renderTab();window.scrollTo(0,top)}
+    toast('일정에서 다시 뺐어요');
+  });
+}
+function renderPoolCards(arr){
+  const t=trip(),range=dateRange(t.start,t.end),counts=Object.fromEntries(range.map(d=>[d,t.plans.filter(p=>p.date===d).length]));
+  return `<div class="pool-grid">${arr.map(p=>{
+    tp38EnsureReservation(p);
+    const plans=tp38PoolPlanMatches(p,t);
+    return `<article class="item pool-card ${plans.length?'scheduled':''}"><div class="pool-head">${tp54CatIcon(p.category)}<div><div class="pool-title">${esc(p.placeName)}</div><div class="pool-meta">${esc(p.category||'기타')}</div><div class="pool-status-row-v38">${plans.length?tp40ScheduledBadge(p,t):''}${tp38ReservationBadge(p)}</div></div></div>
+      ${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
+      ${plans.length?'':`<div class="assign"><span>언제 갈까요?</span><div class="assign-days">${range.map((d,i)=>`<button type="button" onclick="tp38CommitPoolPlans(['${p.id}'],'${d}')" aria-label="${esc(p.placeName)} ${i+1}일차 ${fmt(d)}에 넣기">${i+1}일차${counts[d]?`<small>${counts[d]}곳</small>`:''}</button>`).join('')}</div></div>`}
+      <div class="row-actions">${plans.length?`<button class="main" onclick="tp38OpenPlanAt('${plans[0].date}')">일정 보기</button>`:''}<a target="_blank" rel="noopener" href="${esc(tp40PoolMapUrl(p,t))}">지도</a><button onclick="openPoolForm('${p.id}')">수정</button><button class="del" onclick="deletePool('${p.id}')">삭제</button></div></article>`;
+  }).join('')}</div>`;
+}
+
+/* 저장 방식은 그대로 두고 입력 순서와 기본값만 정리한다. */
+const tp55ExpenseFormBase=tp20OpenExpenseForm;
+tp20OpenExpenseForm=function(id=null){
+  tp55ExpenseFormBase(id);
+  const form=$('#expenseForm');if(!form)return;
+  const t=trip(),field=n=>form.querySelector(`[name="${n}"]`).closest('.field'),actions=form.querySelector('.form-actions'),el=n=>form.querySelector(`[name="${n}"]`);
+  const label=(n,s)=>{field(n).querySelector('label').textContent=s};
+  label('amount','금액');label('currency','통화');label('merchant','결제한 곳');
+  const boxes=[...form.querySelectorAll('input[name="members"]')],memberField=boxes[0]?.closest('.field');
+  if(!id){
+    const last=[...(t.expenses||[])].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).pop();
+    if(last){['payer','currency','payMethod'].forEach(n=>{if([...el(n).options].some(o=>o.value===last[n]))el(n).value=last[n]})}
+    const who=(last?.members||[]).filter(m=>boxes.some(b=>b.value===m));
+    boxes.forEach(b=>{b.checked=who.length?who.includes(b.value):true});
+    const cat=el('category');cat.required=true;cat.insertAdjacentHTML('afterbegin','<option value="" disabled selected>선택</option>');cat.value='';
+  }
+  if(memberField){
+    const details=memberField.querySelector('details'),chips=document.createElement('div');chips.className='member-chips';
+    memberField.querySelector('label').textContent='함께 나눌 사람';
+    boxes.forEach(b=>chips.appendChild(b.closest('label')));details.hidden=true;details.style.display='none';memberField.appendChild(chips);
+  }
+  const row=document.createElement('div');row.className='amount-row';row.append(field('amount'),field('currency'));
+  const pair=document.createElement('div');pair.className='grid2';pair.style.marginTop='18px';pair.append(field('merchant'),field('category'));
+  const more=document.createElement('details');more.className='more-fields';more.innerHTML='<summary><span>날짜, 결제수단, 나누는 방식</span><small></small></summary>';
+  more.append(field('date'),field('payMethod'),field('splitMode'),$('#shareField'),field('memo'));
+  form.prepend(row,pair,field('payer'));if(memberField)form.insertBefore(memberField,actions);form.insertBefore(more,actions);
+  const sum=()=>{more.querySelector('small').textContent=`${el('date').value===todayISO()?'오늘':fmt(el('date').value)}, ${el('payMethod').value}, ${el('splitMode').value==='custom'?'직접 나누기':'똑같이'}`};
+  more.addEventListener('change',sum);form.addEventListener('invalid',e=>{if(more.contains(e.target))more.open=true},true);
+  if(el('splitMode').value==='custom')more.open=true;
+  sum();boxes[0]?.onchange?.();$('#expCurrency').onchange?.();
+  const amt=$('#expenseAmountInput'),hint=()=>{if(!amt.value)$('#amountPreview').textContent=''};amt.addEventListener('input',hint);$('#expCurrency').addEventListener('change',hint);hint();
+  $('#expenseAmountInput').inputMode='decimal';if(!id)$('#expenseAmountInput').focus({preventScroll:true});
+};
 if(!$('#sheetBack').classList.contains('open'))render();
 </script>
 
