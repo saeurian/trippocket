@@ -4207,7 +4207,7 @@ function tp25SetTripRateMode(mode){
   if(!['historic','current','custom'].includes(mode))mode='historic';
   t.expenseRateMode=mode;save();renderTrip();
 }
-state.trips.forEach(t=>{tp25EnsureRateSettings(t);if(t.expenseRateMode==='saved')t.expenseRateMode='historic'});save();
+state.trips.forEach(t=>{typeof tp25EnsureRateSettings==='function'&&tp25EnsureRateSettings(t);if(t.expenseRateMode==='saved')t.expenseRateMode='historic'});save();
 
 </script>
 
@@ -8474,6 +8474,199 @@ function tp58ArchiveCard(x){
     <div class="visits">${x.visits.map(v=>`<div class="visit"><div><small>${tp58Date(v.plan.date)}, ${esc(v.tripName||'여행')}</small>${v.plan.review?`<p>${esc(v.plan.review)}</p>`:''}</div><button type="button" onclick="tp58OpenReview('${v.tripId}','${v.plan.id}')">${v.plan.review?'수정':'후기 쓰기'}</button></div>`).join('')}</div>
     <div class="row-actions"><button class="main" onclick="tp58OpenAdd('${x.key}')">다음 여행에 담기</button><a target="_blank" rel="noopener" href="${esc(x.mapsUrl)}">지도</a></div></article>`;
 }
+
+/* ===== v60 저장 안정화 =====
+   이전에는 클라우드에서 새 내용이 오면 여행 객체를 통째로 바꿔서, 열려 있던 입력 창의 저장과
+   아직 올리지 못한 수정이 사라졌다. 이제 객체를 유지한 채 바뀐 값만 반영하고, 양쪽 수정을 합친다. */
+const TP60_PENDING_KEY='tripPocket_pending_v1';
+function tpCloudJson(v){
+  const sort=x=>Array.isArray(x)?x.map(sort):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>[k,sort(x[k])])):x;
+  try{return JSON.stringify(sort(v))}catch(_){return ''}
+}
+const tp60Snap=t=>tpCloudJson(tpCloudSafeTrip(t));
+const tp60Eq=(a,b)=>tpCloudJson(a)===tpCloudJson(b);
+const tp60Obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const tp60Ids=a=>Array.isArray(a)&&a.every(x=>tp60Obj(x)&&x.id!=null);
+/* base 이후 한쪽만 바꾼 값은 그쪽을, 둘 다 바꾼 값은 항목 단위로 합치고 끝까지 겹치면 이 기기 값을 쓴다. */
+function tp60Merge(base,mine,theirs){
+  if(tp60Eq(mine,theirs)||tp60Eq(mine,base))return theirs;
+  if(tp60Eq(theirs,base))return mine;
+  if(tp60Ids(mine)&&tp60Ids(theirs)){
+    const b=new Map((tp60Ids(base)?base:[]).map(x=>[x.id,x])),m=new Map(mine.map(x=>[x.id,x])),r=new Map(theirs.map(x=>[x.id,x])),out=[];
+    new Set([...mine.map(x=>x.id),...theirs.map(x=>x.id)]).forEach(id=>{
+      const bi=b.get(id),mi=m.get(id),ri=r.get(id);
+      if(mi&&ri)out.push(tp60Merge(bi,mi,ri));
+      else if(mi){if(!bi||!tp60Eq(mi,bi))out.push(mi)}
+      else if(!bi||!tp60Eq(ri,bi))out.push(ri);
+    });
+    return out;
+  }
+  if(tp60Obj(mine)&&tp60Obj(theirs)){
+    const out={};new Set([...Object.keys(theirs),...Object.keys(mine)]).forEach(k=>{const v=tp60Merge(tp60Obj(base)?base[k]:undefined,mine[k],theirs[k]);if(v!==undefined)out[k]=v});
+    return out;
+  }
+  return mine;
+}
+/* 같은 id의 객체를 재사용해, 열려 있는 입력 창이 가리키는 항목이 끊기지 않게 한다. */
+function tp60Assign(target,src){
+  Object.keys(target).forEach(k=>{if(!(k in src))delete target[k]});
+  Object.keys(src).forEach(k=>{target[k]=tp60Reuse(target[k],src[k])});
+  return target;
+}
+function tp60Reuse(old,val){
+  if(old===val)return val;
+  if(tp60Ids(val)&&Array.isArray(old)){
+    const map=new Map(old.filter(x=>tp60Obj(x)&&x.id!=null).map(x=>[x.id,x])),next=val.map(x=>map.has(x.id)?tp60Reuse(map.get(x.id),x):x);
+    old.length=0;old.push(...next);return old;
+  }
+  if(tp60Obj(old)&&tp60Obj(val))return tp60Assign(old,val);
+  return val;
+}
+function tp60Put(trip){
+  const cur=(state.trips||[]).find(t=>t.id===trip.id);
+  if(cur)tp60Assign(cur,JSON.parse(JSON.stringify(trip)));else state.trips.push(trip);
+  normalizeTrip(cur||trip);
+}
+
+/* 아직 올리지 못한 여행은 수정 전 내용을 기억해, 새로 열어도 클라우드 내용과 합칠 수 있게 한다. */
+let tp60Pending={};try{tp60Pending=JSON.parse(localStorage.getItem(TP60_PENDING_KEY)||'{}')||{}}catch(_){tp60Pending={}}
+const tp60Boot=new Map((state.trips||[]).map(t=>[t.id,tp60Snap(t)]));
+function tp60StorePending(){try{localStorage.setItem(TP60_PENDING_KEY,JSON.stringify(tp60Pending))}catch(_){}}
+function tp60MarkPending(){
+  let changed=false;
+  (state.trips||[]).forEach(t=>{
+    const base=tpCloudBaseline.get(t.id)||tp60Boot.get(t.id);if(!base)return;
+    const dirty=tp60Snap(t)!==base;
+    if(dirty&&!tp60Pending[t.id]){tp60Pending[t.id]=base;changed=true}
+    else if(!dirty&&tp60Pending[t.id]&&tpCloudBaseline.has(t.id)){delete tp60Pending[t.id];changed=true}
+  });
+  if(changed)tp60StorePending();
+}
+const tp60Base=id=>{const s=tpCloudBaseline.get(id)||tp60Pending[id];try{return s?JSON.parse(s):undefined}catch(_){return undefined}};
+
+const tp60Sent=new Map();
+function tp60Remember(id,snap){const a=(tp60Sent.get(id)||[]).filter(x=>Date.now()-x.at<30000);a.push({snap,at:Date.now()});tp60Sent.set(id,a)}
+const tp60IsEcho=(id,snap)=>(tp60Sent.get(id)||[]).some(x=>x.snap===snap&&Date.now()-x.at<30000);
+let tp60Again=false,tp60RetryTimer=null,tp60Warned=false;
+
+window.tpCloudQueueSync=function(delay=700){
+  if(tpCloudApplyingRemote)return;
+  tp60MarkPending();
+  if(!tpCloudSession||!tpCloudReadyForAutoSync)return;
+  clearTimeout(tpCloudSyncTimer);
+  tpCloudSyncTimer=setTimeout(()=>tpCloudSyncDirtyTrips(),delay);
+};
+async function tpCloudSyncOne(t){
+  if(!tpCloudSession)return;
+  if(tpCloudBaseline.get(t.id)===tp60Snap(t))return;
+  const {data:existing,error:readErr}=await tpSb.from('trips').select('id,owner_id,data').eq('id',t.id).maybeSingle();
+  if(readErr)throw readErr;
+  if(existing?.data){
+    const theirs=tpCloudSafeTrip(existing.data),theirSnap=tpCloudJson(theirs),baseSnap=tpCloudBaseline.get(t.id);
+    if(baseSnap&&theirSnap!==baseSnap&&!tp60IsEcho(t.id,theirSnap))tp60Put(tp60Merge(tp60Base(t.id),tpCloudSafeTrip(t),theirs));
+  }
+  const data=tpCloudSafeTrip(t),snap=tpCloudJson(data);
+  tp60Remember(t.id,snap);
+  if(existing){
+    const {data:done,error}=await tpSb.from('trips').update({name:data.name||'',data}).eq('id',t.id).select('id');
+    if(error)throw error;
+    if(Array.isArray(done)&&!done.length)throw new Error('이 여행을 수정할 권한이 없어요.');
+    tpCloudMeta.set(t.id,{...(tpCloudMeta.get(t.id)||{}),owner_id:existing.owner_id});
+  }else{
+    const {data:created,error}=await tpSb.from('trips').insert({id:t.id,name:data.name||'',data}).select('id,owner_id,updated_at').single();
+    if(error)throw error;
+    if(created)tpCloudMeta.set(t.id,created);
+  }
+  tpCloudBaseline.set(t.id,snap);delete tp60Pending[t.id];tp60StorePending();
+}
+async function tpCloudSyncDirtyTrips(){
+  if(!tpCloudSession||!tpCloudReadyForAutoSync)return;
+  if(tpCloudSyncing){tp60Again=true;return}
+  tpCloudSyncing=true;tpCloudLastError='';tpCloudUpdateButton();
+  try{
+    let changed=0;
+    for(const t of [...(state.trips||[])]){
+      if(tpCloudBaseline.get(t.id)!==tp60Snap(t)){await tpCloudSyncOne(t);changed++}
+    }
+    tpCloudStoreLocalOnly();
+    tpCloudLastMessage=changed?`${changed}개 여행을 클라우드에 저장했어요.`:'모든 여행이 최신 상태예요.';
+    tp60Warned=false;
+  }catch(err){
+    console.error('Cloud sync failed',err);
+    tpCloudLastError=err?.message||String(err);tpCloudLastMessage='동기화에 실패했어요.';
+    if(!tp60Warned){tp60Warned=true;toast('아직 이 기기에만 저장됐어요. 곧 다시 올릴게요')}
+    clearTimeout(tp60RetryTimer);tp60RetryTimer=setTimeout(()=>tpCloudSyncDirtyTrips(),15000);
+  }finally{
+    tpCloudSyncing=false;tpCloudUpdateButton();
+    const more=tp60Again||(!tpCloudLastError&&(state.trips||[]).some(t=>tpCloudBaseline.get(t.id)!==tp60Snap(t)));tp60Again=false;
+    if(more&&!tpCloudLastError)window.tpCloudQueueSync(300);
+    if(document.getElementById('cloudBack')?.classList.contains('show'))tpCloudRenderModal();
+  }
+}
+function tp60RenderKeep(){
+  if(currentTripId&&!trip())currentTripId=null;
+  const y=window.scrollY;render();window.scrollTo(0,y);
+}
+function tpCloudApplyRemoteRow(row){
+  if(!row?.id||!row?.data)return;
+  const incoming=tpCloudSafeTrip(row.data),snap=tpCloudJson(incoming);
+  tpCloudMeta.set(row.id,{owner_id:row.owner_id,updated_at:row.updated_at,name:row.name});
+  if(tpCloudBaseline.get(row.id)===snap||tp60IsEcho(row.id,snap))return;
+  const cur=(state.trips||[]).find(t=>t.id===row.id),before=cur?tp60Snap(cur):'';
+  const merged=cur?tp60Merge(tp60Base(row.id),tpCloudSafeTrip(cur),incoming):incoming;
+  tpCloudBaseline.set(row.id,snap);tp60Put(merged);
+  tpCloudApplyingRemote=true;tpCloudStoreLocalOnly();tpCloudApplyingRemote=false;
+  window.tpCloudQueueSync();
+  if(before!==tpCloudJson(merged)){tp60RenderKeep();toast('공유 여행이 업데이트됐어요')}
+}
+async function tpCloudLoadRemote({manual=false}={}){
+  if(!tpCloudSession)return;
+  if(manual&&!getApiKey())await tpCloudLoadGoogleMapsKey();
+  if(tpCloudSyncing)for(let i=0;i<40&&tpCloudSyncing;i++)await new Promise(r=>setTimeout(r,250));
+  tpCloudSyncing=true;tpCloudLastError='';tpCloudUpdateButton();
+  try{
+    const hadLocal=(state.trips||[]).length>0,rows=await tpCloudFetchRows();
+    if(!rows.length&&hadLocal&&!tpCloudIsMigrated()){
+      tpCloudReadyForAutoSync=false;
+      tpCloudLastMessage='기존 로컬 여행이 있어요. 「로컬 데이터 올리기」를 눌러 처음 한 번 업로드해주세요.';
+      return;
+    }
+    const was=tpCloudJson(state.trips);
+    rows.forEach(r=>{
+      if(!r?.data)return;
+      const theirs=tpCloudSafeTrip(r.data),snap=tpCloudJson(theirs),cur=(state.trips||[]).find(t=>t.id===r.id),base=tp60Base(r.id);
+      tp60Put(cur&&base&&!tp60IsEcho(r.id,snap)?tp60Merge(base,tpCloudSafeTrip(cur),theirs):cur&&base?tpCloudSafeTrip(cur):theirs);
+      tpCloudBaseline.set(r.id,snap);tpCloudMeta.set(r.id,{owner_id:r.owner_id,updated_at:r.updated_at,name:r.name});
+    });
+    tpCloudApplyingRemote=true;tpCloudStoreLocalOnly();tpCloudApplyingRemote=false;
+    tpCloudReadyForAutoSync=true;
+    if(!tpCloudIsMigrated()&&hadLocal&&rows.length){
+      const ids=new Set(rows.map(r=>r.id)),localOnly=(state.trips||[]).filter(t=>!ids.has(t.id)).length;
+      if(localOnly){tpCloudReadyForAutoSync=false;tpCloudLastMessage=`클라우드 데이터를 불러왔어요. 로컬에만 있는 여행 ${localOnly}개가 있어 「로컬 데이터 올리기」가 필요합니다.`}
+      else{tpCloudMarkMigrated();tpCloudLastMessage='클라우드 데이터를 불러왔어요.'}
+    }else tpCloudLastMessage=manual?'클라우드에서 최신 데이터를 불러왔어요.':'클라우드에 연결했어요.';
+    if(was!==tpCloudJson(state.trips)||manual)tp60RenderKeep();
+  }catch(err){
+    console.error('Cloud load failed',err);
+    tpCloudLastError=err?.message||String(err);tpCloudLastMessage='클라우드 데이터를 불러오지 못했어요.';
+  }finally{
+    tpCloudSyncing=false;tp60Again=false;tpCloudUpdateButton();window.tpCloudQueueSync();
+    if(document.getElementById('cloudBack')?.classList.contains('show'))tpCloudRenderModal();
+  }
+}
+/* 다른 앱으로 넘어가거나 닫기 전에는 기다리지 않고 바로 올린다. */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tpCloudSyncDirtyTrips()});
+window.addEventListener('pagehide',()=>tpCloudSyncDirtyTrips());
+window.addEventListener('online',()=>tpCloudSyncDirtyTrips());
+
+/* 필수 칸이 비어 저장되지 않을 때 어느 칸인지 알려준다. */
+let tp60InvalidAt=0;
+document.addEventListener('invalid',e=>{
+  if(Date.now()-tp60InvalidAt<300)return;tp60InvalidAt=Date.now();
+  const el=e.target,name=el.closest('.field')?.querySelector('label')?.textContent.trim();
+  toast(`${name?`「${name}」`:'필수'} 칸을 ${el.value?'확인':'입력'}해주세요`);
+  setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),50);
+},true);
 if(!$('#sheetBack').classList.contains('open'))render();
 </script>
 
