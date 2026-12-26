@@ -2242,11 +2242,8 @@ input[type=date]::-webkit-calendar-picker-indicator{position:absolute;right:0;to
 .review-box b .stars{margin-left:4px}
 .rate-line{display:block;margin-top:2px}
 .rate-row{display:flex;align-items:center;gap:14px}
-.rate-input{display:flex;gap:4px;border-radius:10px}
-.rs{position:relative;width:40px;height:40px;display:block}
-.rs .st{width:40px;height:40px}
-.rs button{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;padding:0;margin:0;min-height:0;cursor:pointer}
-.rs button:first-of-type{left:0}.rs button:last-of-type{right:0}
+.rate-input{display:flex;gap:6px;border-radius:10px;padding:4px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.rate-input .st{width:40px;height:40px;pointer-events:none}
 .rate-num{font-size:15px;font-weight:600;color:var(--muted)}
 </style>
 </head>
@@ -8705,14 +8702,19 @@ function tp61Stars(v){
 }
 function tp61RatingField(v){
   v=Number(v)||0;let o='';
-  for(let i=1;i<=5;i++)o+=`<span class="rs"><i class="st" aria-hidden="true"></i><button type="button" data-v="${i-.5}" tabindex="-1" aria-label="${i-.5}점"></button><button type="button" data-v="${i}" tabindex="-1" aria-label="${i}점"></button></span>`;
+  for(let i=1;i<=5;i++)o+=`<i class="st" aria-hidden="true"></i>`;
   return `<div class="field"><label id="rateLabel">별점</label><div class="rate-row"><div class="rate-input" role="slider" tabindex="0" aria-labelledby="rateLabel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}">${o}</div><b class="rate-num"></b></div><input type="hidden" name="rating" value="${v||''}"></div>`;
 }
 function tp61BindRating(form){
   const box=form.querySelector('.rate-input'),inp=form.querySelector('[name=rating]'),num=form.querySelector('.rate-num');if(!box)return;
   const set=v=>{v=Math.max(0,Math.min(5,Math.round(v*2)/2));inp.value=v||'';box.setAttribute('aria-valuenow',v);box.setAttribute('aria-valuetext',v?`${v}점`:'별점 없음');
     box.querySelectorAll('.st').forEach((s,i)=>s.className='st '+(v>=i+1?'full':v>=i+.5?'half':''));num.textContent=v?`${v}점`:'눌러서 선택'};
-  box.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=Number(b.dataset.v);set(Number(inp.value)===v?0:v)});
+  /* 작은 버튼 대신 누른 위치로 점수를 정한다. 아이폰 Safari에서도 확실히 눌린다. */
+  const pick=x=>{const st=[...box.querySelectorAll('.st')];for(let i=0;i<st.length;i++){const b=st[i].getBoundingClientRect(),gap=i<st.length-1?(st[i+1].getBoundingClientRect().left-b.right)/2:99;if(x<=b.right+gap)return i+(x<b.left+b.width/2?.5:1)}return 5};
+  let last=0;
+  const act=e=>{const now=Date.now();if(now-last<350)return;last=now;const x=e.changedTouches?e.changedTouches[0].clientX:e.clientX,v=pick(x);set(Number(inp.value)===v?0:v)};
+  box.addEventListener('touchend',e=>{e.preventDefault();act(e)},{passive:false});
+  box.addEventListener('click',act);
   box.addEventListener('keydown',e=>{const v=Number(inp.value)||0,m={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];
     if(m!=null){e.preventDefault();set(v+m)}else if(e.key==='Home'){e.preventDefault();set(0)}else if(e.key==='End'){e.preventDefault();set(5)}});
   set(Number(inp.value)||0);
