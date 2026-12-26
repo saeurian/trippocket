@@ -2230,6 +2230,24 @@ input[type=date],input[type=time],input[type=datetime-local],input[type=month]{-
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
 input[type=date]::-webkit-calendar-picker-indicator{position:absolute;right:0;top:0;width:44px;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 @media(max-width:374px){.sheet .grid2{grid-template-columns:minmax(0,1fr)}}
+/* v61 지난 일정 체크와 별점 */
+.flow-check{border:0;padding:0;cursor:pointer;position:relative;z-index:1}
+.flow-check:after{content:"";position:absolute;inset:-7px}
+.flow-check[aria-pressed=false]{outline:2px dashed #b9c4d8;outline-offset:2px}
+.flow-check[aria-pressed=true]{background:#e4f5ea;color:#24693f}
+.flow-rate{flex:none;font-size:12px;font-weight:700;color:#9a6a00;line-height:24px}
+.stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.st{display:inline-block;width:16px;height:16px;background:#d5dce8;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9Z'/%3E%3C/svg%3E")}
+.st.full{background:#f5b400}.st.half{background:linear-gradient(90deg,#f5b400 50%,#d5dce8 50%)}
+.review-box b .stars{margin-left:4px}
+.rate-line{display:block;margin-top:2px}
+.rate-row{display:flex;align-items:center;gap:14px}
+.rate-input{display:flex;gap:4px;border-radius:10px}
+.rs{position:relative;width:40px;height:40px;display:block}
+.rs .st{width:40px;height:40px}
+.rs button{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;padding:0;margin:0;min-height:0;cursor:pointer}
+.rs button:first-of-type{left:0}.rs button:last-of-type{right:0}
+.rate-num{font-size:15px;font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -8142,15 +8160,15 @@ function tp55FlowRows(t,d,mini=false){
     const p=tp38EnsureReservation(x.p),gap=prev?tp55Gap(prev,p,lastMin):'';prev=p;lastMin=tp55Min(p.time)??lastMin;
     const tags=`${nextId===p.id?'<span class="flow-tag next">다음 일정</span>':''}${tp55Closed(p)?'<span class="flow-tag closed">이날 휴무</span>':''}`;
     const res=p.reservationRequired?`<button type="button" class="flow-res ${p.reservationDone?'done':''}" data-res-tag="${esc(p.id)}" onclick="tp56OpenReservation('${p.id}')" aria-label="${esc(p.placeName||'일정')} 예약 정보 보기"><span>${p.reservationDone?'예약됨':'예약 전'}</span></button>`:'';
-    const name=`<b>${esc(p.placeName||'일정')}</b>`,meta=`<div class="flow-meta">${res}<small ${mini?'':`onclick="tp55Toggle(this.closest('.flow-cell').querySelector('.flow-main'),'${p.id}')"`}>${esc(p.category||'기타')}${p.memo?', '+esc(p.memo):''}</small></div><div class="flow-tags">${tags}</div>`;
+    const name=`<b>${esc(p.placeName||'일정')}</b>`,meta=`<div class="flow-meta">${res}${p.rating?`<span class="flow-rate">★ ${p.rating}</span>`:''}<small ${mini?'':`onclick="tp55Toggle(this.closest('.flow-cell').querySelector('.flow-main'),'${p.id}')"`}>${esc(p.category||'기타')}${p.memo?', '+esc(p.memo):''}</small></div><div class="flow-tags">${tags}</div>`;
     const dot=`<span class="flow-dot ${tp54CatClass(p.category)}">${tp57Done(p)?tp54Svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>'):x.n}</span>`;
     if(mini)return `<div class="flow-row ${tp57Done(p)?'is-done':''}">${gap}<span class="flow-time ${p.time?'':'none'}">${esc(p.time||'미정')}</span>${dot}<div class="flow-cell"><div class="flow-main">${name}</div>${meta}</div></div>`;
     const open=tp55Open.has(p.id),h=hoursForDate(p.date,p.weekdayHours||[],p.openingPeriods||[]);
     return `<div class="plan-row flow-row ${tp57Done(p)?'is-done':''}" data-plan="${p.id}" data-date="${p.date}">${gap}
-      <button type="button" class="flow-time ${p.time?'':'none'}" onclick="openPlanForm('${p.id}')" aria-label="${esc(p.placeName||'일정')} 시간 ${p.time?'수정':'정하기'}">${esc(p.time||'미정')}</button>${dot}
+      <button type="button" class="flow-time ${p.time?'':'none'}" onclick="openPlanForm('${p.id}')" aria-label="${esc(p.placeName||'일정')} 시간 ${p.time?'수정':'정하기'}">${esc(p.time||'미정')}</button>${tp61Due(p)?`<button type="button" class="flow-dot flow-check ${tp54CatClass(p.category)}" aria-pressed="${tp57Done(p)}" aria-label="${esc(p.placeName||'일정')} ${tp57Done(p)?'다녀온 표시 취소':'다녀왔어요 표시'}" onclick="tp61Check('${p.id}')">${tp57Done(p)?tp54Svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>'):x.n}</button>`:dot}
       <div class="flow-cell"><button type="button" class="flow-main" aria-expanded="${open}" onclick="tp55Toggle(this,'${p.id}')">${name}</button>${meta}</div>${tp41DragHandle()}
-      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}${p.review?`<div class="review-box"><b>내 후기</b>${esc(p.review)}</div>`:''}${tp58PastBox(p,t)}
-        <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a><button onclick="tp58OpenReview('${t.id}','${p.id}')">후기</button><button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
+      <div class="flow-detail" ${open?'':'hidden'}>${p.address?`<div class="itemline">${esc(p.address)}</div>`:''}${h?`<div class="hours">${esc(h)}</div>`:''}${p.review||p.rating?`<div class="review-box"><b>내 후기${p.rating?` ${tp61Stars(p.rating)}`:''}</b>${esc(p.review||'')}</div>`:''}${tp58PastBox(p,t)}
+        <div class="row-actions"><a class="main" target="_blank" rel="noopener" href="${esc(p.mapsUrl||mapsSearch((p.address||p.placeName)+' '+t.destination))}">지도</a>${tp61Due(p)?`<button onclick="tp58OpenReview('${t.id}','${p.id}')">${p.review||p.rating?'후기 수정':'후기'}</button>`:''}<button onclick="openPlanForm('${p.id}')">수정</button><button class="del" onclick="deletePlan('${p.id}')">삭제</button></div></div></div>`;
   }).join('');
 }
 function tp55Toggle(btn,id){
@@ -8161,7 +8179,7 @@ function tp55Toggle(btn,id){
 function tp55DaySummary(d){
   const arr=plansForDate(d),times=arr.map(p=>p.time).filter(Boolean).sort(),need=arr.filter(p=>{tp38EnsureReservation(p);return p.reservationRequired&&!p.reservationDone}).length,none=arr.length-times.length;
   if(!arr.length)return '아직 일정이 없어요';
-  return [`${arr.length}곳`,times.length>1?`${times[0]}부터 ${times[times.length-1]}까지`:times.length?`${times[0]} 시작`:'',none&&times.length?`시간 미정 ${none}곳`:'',need?`예약 전 ${need}곳`:''].filter(Boolean).join(', ');
+  return [`${arr.length}곳`,times.length>1?`${times[0]}부터 ${times[times.length-1]}까지`:times.length?`${times[0]} 시작`:'',none&&times.length?`시간 미정 ${none}곳`:'',need?`예약 전 ${need}곳`:'',d<=todayISO()?`다녀옴 ${arr.filter(tp57Done).length}/${arr.length}`:''].filter(Boolean).join(', ');
 }
 function renderPlans(){
   const t=trip();normalizeTrip(t);const range=dateRange(t.start,t.end),selected=tp38EnsurePlanDate(t),all=selected==='all',dates=all?range:[selected];
@@ -8353,7 +8371,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tp57Refres
    후기(plan.review)와 즐겨찾기(plan.favorite)는 일정에 저장해 여행과 함께 동기화한다. */
 let tp58FavOnly=false;
 const TP58_STAR='<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8L12 3.500Z"/></svg>';
-const tp58Visited=p=>!!p.review||tp57Done(p)||(!!p.date&&p.date<todayISO());
+const tp58Visited=p=>tp57Done(p)||!!p.review||Number(p.rating)>0;
 const tp58Name=x=>String(x.placeName||'').trim().toLowerCase();
 const tp58City=x=>[x.country,x.city].map(v=>String(v||'').trim().toLowerCase()).join('|');
 const tp58Date=d=>{const [y,m,n]=String(d).split('-').map(Number);return `${y}년 ${m}월 ${n}일`};
@@ -8400,18 +8418,22 @@ function tp58OpenReview(tripId,planId,justDone=false){
   const find=()=>state.trips.find(x=>x.id===tripId)?.plans.find(x=>x.id===planId),p=find();if(!p)return;
   const rec=()=>getVisitedArchive().find(x=>x.visits.some(v=>v.plan.id===planId));
   openSheet(`<h2>${justDone?`${esc(p.placeName||'이곳')}, 어땠어요?`:`${esc(p.placeName||'일정')} 후기`}</h2><form id="reviewForm">
+    ${tp61RatingField(p.rating)}
     <div class="field"><label for="reviewText">후기</label><textarea id="reviewText" name="review" maxlength="1000" rows="4" placeholder="좋았던 메뉴, 대기 시간, 다음에 알아두면 좋은 점">${esc(p.review||'')}</textarea></div>
     <label class="fav-check"><input type="checkbox" name="favorite" ${rec()?.favorite||p.favorite?'checked':''}><span>${TP58_STAR}즐겨찾기에 넣기</span></label>
     ${justDone?'<button type="button" class="text-danger" id="reviewUndo">잘못 눌렀어요. 다녀온 표시 취소</button>':''}
     <div class="form-actions"><button type="button" class="ghost" onclick="closeSheet()">${justDone?'건너뛰기':'취소'}</button><button class="primary">저장</button></div></form>`);
+  tp61BindRating(document.getElementById('reviewForm'));
   const undo=document.getElementById('reviewUndo');
   if(undo)undo.onclick=()=>{const q=find();if(q){delete q.doneDate;save()}closeSheet();tp58Refresh();toast('다녀온 표시를 취소했어요')};
   document.getElementById('reviewForm').onsubmit=e=>{
     e.preventDefault();const q=find();if(!q){closeSheet();return toast('일정이 삭제되어 저장하지 못했어요')}
-    const fd=new FormData(e.currentTarget),text=String(fd.get('review')||'').trim(),fav=fd.has('favorite');
+    const fd=new FormData(e.currentTarget),text=String(fd.get('review')||'').trim(),fav=fd.has('favorite'),rate=Number(fd.get('rating'))||0;
     if(text)q.review=text;else delete q.review;
+    if(rate)q.rating=rate;else delete q.rating;
+    if((text||rate)&&q.date<=todayISO()&&!tp57Done(q))q.doneDate=q.date;
     const r=rec();if(r)tp58SetFav(r,fav);else if(fav)q.favorite=true;else delete q.favorite;
-    save();closeSheet();tp58Refresh();toast(text?'후기를 저장했어요':fav?'즐겨찾기에 넣었어요':'저장했어요');
+    save();closeSheet();tp58Refresh();toast(text||rate?'후기를 저장했어요':fav?'즐겨찾기에 넣었어요':'저장했어요');
   };
 }
 function deletePlan(id){
@@ -8462,16 +8484,16 @@ function renderArchive(){
   const cats=uniq(base.map(x=>x.category));if(!cats.includes(archiveCategory))archiveCategory='전체';
   const rows=base.filter(x=>(archiveCategory==='전체'||x.category===archiveCategory)&&(!tp58FavOnly||x.favorite)),opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
   $('#view').innerHTML=`<div class="trip-page-nav"><button class="trip-page-back" onclick="archiveMode=false;render()"><span class="arr" aria-hidden="true">‹</span><span>여행 목록</span></button></div>
-    <section class="list-head archive-head"><h1>내가 갔던 곳</h1><p>일정에 넣은 곳 중 날짜가 지났거나 다녀왔다고 표시한 곳만 모여요.</p></section>
+    <section class="list-head archive-head"><h1>내가 갔던 곳</h1><p>일정에서 다녀왔다고 체크했거나 후기를 남긴 곳만 모여요.</p></section>
     ${all.length?`<div class="archive-filter"><div class="grid2"><select aria-label="나라" onchange="setArchiveCountry(this.value)">${opt(countries,archiveCountry).replace('>전체<','>모든 나라<').replace('<option','<option value="전체"')}</select><select aria-label="도시" onchange="setArchiveCity(this.value)">${opt(cities,archiveCity).replace('>전체<','>모든 도시<').replace('<option','<option value="전체"')}</select></div>
       <div class="filter-chips"><button class="filter-chip ${tp58FavOnly?'active':''}" aria-pressed="${tp58FavOnly}" onclick="tp58FavOnly=!tp58FavOnly;renderArchive()">★ 즐겨찾기 ${base.filter(x=>x.favorite).length}</button>${cats.map(x=>`<button class="filter-chip ${x===archiveCategory?'active':''}" onclick="setArchiveCategory('${esc(x)}')">${esc(x)}</button>`).join('')}</div></div>
     ${rows.length?`<div class="pool-grid">${rows.map(tp58ArchiveCard).join('')}</div>`:`<div class="empty-note2">${tp58FavOnly?'즐겨찾기한 곳이 없어요.<br>별을 누르면 여기에 모여요.':'조건에 맞는 곳이 없어요.'}</div>`}`
-    :'<div class="empty-note2">아직 다녀온 곳이 없어요.<br>여행 중 홈에서 ‘다녀왔어요’를 누르거나<br>일정 날짜가 지나면 여기에 모여요.</div>'}`;
+    :'<div class="empty-note2">아직 다녀온 곳이 없어요.<br>일정에서 지난 장소의 번호를 눌러<br>다녀왔다고 체크하면 여기에 모여요.</div>'}`;
   $('#fab').innerHTML='';
 }
 function tp58ArchiveCard(x){
   return `<article class="item pool-card archive-card"><div class="pool-head">${tp54CatIcon(x.category)}<div><div class="pool-title">${esc(x.placeName)}</div><div class="pool-meta">${esc([x.country,x.city].filter(Boolean).join(' '))}, ${esc(x.category)}${x.visits.length>1?`, ${x.visits.length}번 방문`:''}</div></div><button type="button" class="star ${x.favorite?'on':''}" aria-pressed="${x.favorite}" aria-label="${esc(x.placeName)} 즐겨찾기" onclick="tp58ToggleFav('${x.key}')">${TP58_STAR}</button></div>
-    <div class="visits">${x.visits.map(v=>`<div class="visit"><div><small>${tp58Date(v.plan.date)}, ${esc(v.tripName||'여행')}</small>${v.plan.review?`<p>${esc(v.plan.review)}</p>`:''}</div><button type="button" onclick="tp58OpenReview('${v.tripId}','${v.plan.id}')">${v.plan.review?'수정':'후기 쓰기'}</button></div>`).join('')}</div>
+    <div class="visits">${x.visits.map(v=>`<div class="visit"><div><small>${tp58Date(v.plan.date)}, ${esc(v.tripName||'여행')}</small>${v.plan.rating?`<span class="rate-line">${tp61Stars(v.plan.rating)}</span>`:''}${v.plan.review?`<p>${esc(v.plan.review)}</p>`:''}</div><button type="button" onclick="tp58OpenReview('${v.tripId}','${v.plan.id}')">${v.plan.review||v.plan.rating?'수정':'후기 쓰기'}</button></div>`).join('')}</div>
     <div class="row-actions"><button class="main" onclick="tp58OpenAdd('${x.key}')">다음 여행에 담기</button><a target="_blank" rel="noopener" href="${esc(x.mapsUrl)}">지도</a></div></article>`;
 }
 
@@ -8667,6 +8689,34 @@ document.addEventListener('invalid',e=>{
   toast(`${name?`「${name}」`:'필수'} 칸을 ${el.value?'확인':'입력'}해주세요`);
   setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),50);
 },true);
+
+/* ===== v61 지난 일정 체크, 별점(0.5점 단위) ===== */
+const tp61Due=p=>!!p.date&&p.date<=todayISO();
+function tp61Check(id){
+  const t=trip(),p=t?.plans.find(x=>x.id===id);if(!p)return;
+  if(!tp57Done(p))return tp57SetDone(id,true);
+  if(p.review||p.rating){if(!confirm('다녀온 표시를 취소할까요?\n\n남긴 후기와 별점은 그대로 둡니다.'))return}
+  tp57SetDone(id,false);toast('다녀온 표시를 취소했어요');
+}
+function tp61Stars(v){
+  v=Number(v)||0;let o='';
+  for(let i=1;i<=5;i++)o+=`<i class="st ${v>=i?'full':v>=i-.5?'half':''}" aria-hidden="true"></i>`;
+  return `<span class="stars" role="img" aria-label="별점 ${v}점">${o}</span>`;
+}
+function tp61RatingField(v){
+  v=Number(v)||0;let o='';
+  for(let i=1;i<=5;i++)o+=`<span class="rs"><i class="st" aria-hidden="true"></i><button type="button" data-v="${i-.5}" tabindex="-1" aria-label="${i-.5}점"></button><button type="button" data-v="${i}" tabindex="-1" aria-label="${i}점"></button></span>`;
+  return `<div class="field"><label id="rateLabel">별점</label><div class="rate-row"><div class="rate-input" role="slider" tabindex="0" aria-labelledby="rateLabel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}">${o}</div><b class="rate-num"></b></div><input type="hidden" name="rating" value="${v||''}"></div>`;
+}
+function tp61BindRating(form){
+  const box=form.querySelector('.rate-input'),inp=form.querySelector('[name=rating]'),num=form.querySelector('.rate-num');if(!box)return;
+  const set=v=>{v=Math.max(0,Math.min(5,Math.round(v*2)/2));inp.value=v||'';box.setAttribute('aria-valuenow',v);box.setAttribute('aria-valuetext',v?`${v}점`:'별점 없음');
+    box.querySelectorAll('.st').forEach((s,i)=>s.className='st '+(v>=i+1?'full':v>=i+.5?'half':''));num.textContent=v?`${v}점`:'눌러서 선택'};
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=Number(b.dataset.v);set(Number(inp.value)===v?0:v)});
+  box.addEventListener('keydown',e=>{const v=Number(inp.value)||0,m={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];
+    if(m!=null){e.preventDefault();set(v+m)}else if(e.key==='Home'){e.preventDefault();set(0)}else if(e.key==='End'){e.preventDefault();set(5)}});
+  set(Number(inp.value)||0);
+}
 if(!$('#sheetBack').classList.contains('open'))render();
 </script>
 
